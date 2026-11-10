@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Helteix.Tools;
 using Helteix.Tools.Phases;
 using PFE.Core.Scripts.DataMapping;
@@ -69,7 +69,6 @@ namespace PFE.Gameplay.Generators
 
         void IPhaseListener<CleanupPhase>.OnPhaseBegin(CleanupPhase phase)
         {
-            phase.context.NpcManager.Clear();
             pendingNpcs.Clear();
             phase.SetResult(true);
         }
@@ -172,21 +171,16 @@ namespace PFE.Gameplay.Generators
                 return null;
             }
 
-            // Every check passed: nothing is created before this point, so a failed check can't leave an orphan instance
-            if (!context.npcManager.TryAdd(npcData, context, out INpcInstance npcInstance))
-                return null;
-
             //création du transform runtime
             Transform runtimeNpc = npcData.Prefab.InstantiatePrefab();
             runtimeNpc.SetPositionAndRotation(anchor.position, anchor.rotation);
             runtimeNpc.SetParent(container);
 
-            // The instance just created goes straight to its own runtime: no lookup, so no possible mix-up
-            var gameModeContext = new CrossRoadGameModeContext(context.crossRoadGameMode);
-            if (!npcContainer.TrySetupRuntime(npcData, gameModeContext, npcInstance, runtimeNpc))
+            // Every check passed: nothing is created before this point, so a failed check can't leave an orphan instance
+            if (runtimeNpc.TryGetComponent<IRuntimeEntity>(out var runtimeEntity) 
+                && !context.npcManager.TryAdd(npcData, runtimeEntity))
             {
                 Debug.LogError($"[NpcGenerator] '{runtimeNpc.name}' has no runtime matching the instance of '{npcData.GetType().Name}'.", this);
-                context.npcManager.TryRemove(npcInstance);
                 Destroy(runtimeNpc.gameObject);
                 return null;
             }

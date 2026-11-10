@@ -13,9 +13,8 @@ using PFE.Gameplay.CrossRoadGameModes;
 namespace PFE.Gameplay.Npcs
 {
     // Base of NPC runtimes: receives its typed instance through Npc<TData, TInstance>.CreateInstance
-    public abstract class RuntimeNpc<TInstance, TData> : RuntimeNpc, IRuntimeNpc<TInstance>
-        where TInstance : NpcInstance<TData>
-        where TData : NpcData
+    public abstract class RuntimeNpc<TData> : RuntimeNpc
+        where TData : NpcData 
     {
         [SerializeField, BoxGroup("Attacks")]
         private HitboxAnchors hitboxAnchors;
@@ -23,10 +22,7 @@ namespace PFE.Gameplay.Npcs
         [SerializeField, BoxGroup("Attacks")]
         private LayerMask hitMask;
         
-        private TInstance instance;
-        public TInstance Instance => instance;
-
-        public override AnimationRunner AnimationRunner { get; protected set; }
+        public override HitboxRunner HitboxRunner { get; protected set; }
         public override EntityAddress Address { get; protected set; }
 
         protected virtual void OnEnable()
