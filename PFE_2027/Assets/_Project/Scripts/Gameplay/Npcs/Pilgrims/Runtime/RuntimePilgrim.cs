@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Helteix.Tools.Phases;
 using Sirenix.OdinInspector;
 using Unity.Cinemachine;
@@ -12,7 +12,7 @@ using PFE.Gameplay.Interactions;
 
 namespace PFE.Gameplay.Npcs.Pilgrims
 {
-    public class RuntimePilgrim : RuntimeNpc<PilgrimInstance, PilgrimData>, IInteractable,
+    public class RuntimePilgrim : RuntimeNpc<PilgrimData>, IInteractable,
         IPhaseListener<ProtectPilgrimPhase>, 
         IPhaseListener<CampPhase>,
         IPhaseListener<DebugWaitingDialoguePhase>
@@ -77,11 +77,7 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         
         private void FixedUpdate()
         {
-            if (Instance != null)
-            {
-                Instance.UpdatePosition(transform.position);
-            }
-            
+            //TODO faire l'update de la position du pilgrim
         }
         
         //--------------------------------------------------
@@ -138,13 +134,12 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         {
             interaction = BattleInteraction;
             protectPhase =  phase;
-            phase.pilgrimInstance.OnPilgrimFinalPosition += LaunchCampfirePhase;
         }
 
 
         public void OnPhaseEnd(ProtectPilgrimPhase phase)
         {
-            phase.pilgrimInstance.OnPilgrimFinalPosition -= LaunchCampfirePhase;
+            Debug.Log($"ProtectPhase is finish");
         }
 
         public void OnPhaseBegin(CampPhase phase)
