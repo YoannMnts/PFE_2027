@@ -10,45 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 506ed4621dc2442c8522935176533742, type: 3}
-  m_Name: StaffAttackP2
+  m_Name: BasicAttackP2
   m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Enemy.Attacks.BasicAttacks.BasicAttackData
   guidText: 7a62d3e6-85a8-405b-ad92-6c6e2e494ed5
-  <AnimationClip>k__BackingField: {fileID: 7400000, guid: 5e4ef4c2a3404ab48a48be81e61bb155, type: 2}
+  <AnimationClip>k__BackingField: {fileID: 7400000, guid: 1a22b4adb1839474baa7ceca0ee6622f, type: 2}
   flags:
-  - rid: 4376917799354236985
-  - rid: 4376917799354236971
+  - rid: 4376917844571979862
   - rid: 4376917799354236995
   - rid: 4376917799354237000
   <AttackRange>k__BackingField: 0
   references:
     version: 2
     RefIds:
-    - rid: 4376917799354236971
-      type: {class: Hitbox, ns: PFE.Core.Scripts.Enemy.Attacks, asm: PFE.Core}
-      data:
-        <Window>k__BackingField:
-          <Start>k__BackingField: 0
-          <End>k__BackingField: 1
-        <Anchor>k__BackingField: {fileID: 11400000, guid: daff74a5bcbe2c44b8dd0c107d5f335e, type: 2}
-        <Shape>k__BackingField: 2
-        <Offset>k__BackingField: {x: 0, y: 0, z: 0}
-        <Size>k__BackingField: {x: 0.5, y: 2, z: 0.5}
-        <Rotation>k__BackingField: {x: 0, y: 0, z: 0}
-        <Damage>k__BackingField: 10
-        <Strength>k__BackingField: 0.5
-    - rid: 4376917799354236985
-      type: {class: Hitbox, ns: PFE.Core.Scripts.Enemy.Attacks, asm: PFE.Core}
-      data:
-        <Window>k__BackingField:
-          <Start>k__BackingField: 0.45
-          <End>k__BackingField: 0.55
-        <Anchor>k__BackingField: {fileID: 11400000, guid: 986baf6aaab4268409fbd936ed68c5e3, type: 2}
-        <Shape>k__BackingField: 0
-        <Offset>k__BackingField: {x: 0, y: 0, z: 0}
-        <Size>k__BackingField: {x: 0.25, y: 0.5, z: 0.25}
-        <Rotation>k__BackingField: {x: 0, y: 0, z: 0}
-        <Damage>k__BackingField: 10
-        <Strength>k__BackingField: 0.5
     - rid: 4376917799354236995
       type: {class: MovementLock, ns: PFE.Core.Scripts.Enemy.Attacks, asm: PFE.Core}
       data:
@@ -60,7 +33,7 @@ MonoBehaviour:
       data:
         <Window>k__BackingField:
           <Start>k__BackingField: 0
-          <End>k__BackingField: 0.48333332
+          <End>k__BackingField: 0.5
         <Distance>k__BackingField: 1
         <ProgressOverWindow>k__BackingField:
           serializedVersion: 2
@@ -86,3 +59,16 @@ MonoBehaviour:
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
+    - rid: 4376917844571979862
+      type: {class: Hitbox, ns: PFE.Core.Scripts.Enemy.Attacks, asm: PFE.Core}
+      data:
+        <Window>k__BackingField:
+          <Start>k__BackingField: 0.46666667
+          <End>k__BackingField: 0.6666667
+        <Anchor>k__BackingField: {fileID: 11400000, guid: 986baf6aaab4268409fbd936ed68c5e3, type: 2}
+        <Shape>k__BackingField: 1
+        <Offset>k__BackingField: {x: 0, y: 0, z: 0}
+        <Size>k__BackingField: {x: 0.3, y: 0.3, z: 0.3}
+        <Rotation>k__BackingField: {x: 0, y: 0, z: 0}
+        <Damage>k__BackingField: 0
+        <Strength>k__BackingField: 0
