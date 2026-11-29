@@ -30,7 +30,6 @@ namespace PFE.Core.Audio
             {
                 transform.position = currentCam.transform.position;
                 transform.rotation = currentCam.transform.rotation;
-                Debug.Log($"{name} was updated at {transform.position} with {transform.rotation}");
             }
             else
             {
