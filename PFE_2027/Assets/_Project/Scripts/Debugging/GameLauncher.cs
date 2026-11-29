@@ -62,6 +62,10 @@ namespace PFE.Debugging._Project.Scripts.Debugging
                         }
                     }
                 }
+                
+                if (startLaunchIndex == int.MaxValue && currentAreaData.TryGet(out IAreaContainer areaContainer))
+                    await areaContainer.LaunchPhase(currentAreaData, context);
+                
 
                 return true;
             }

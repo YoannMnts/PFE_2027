@@ -45,3 +45,5 @@ MonoBehaviour:
   - <AnchorId>k__BackingField: Anchor_9
     <Npc>k__BackingField: {fileID: 11400000, guid: 2a828251229189c4aaf5a3719ed23868, type: 2}
     <Progression>k__BackingField: 0
+  <GlobalSfx>k__BackingField: {fileID: 8300000, guid: ec93994ee6d584843a67aec1b0bcd669, type: 3}
+  <GlobalSfxVolume>k__BackingField: 0

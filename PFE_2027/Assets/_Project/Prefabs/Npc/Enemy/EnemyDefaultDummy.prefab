@@ -130,3 +130,9 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 8
+  <debugFocusModeUI>k__BackingField: {fileID: 9136759084028242391}
+--- !u!4 &9136759084028242391 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1300879692810455306, guid: d7d5fea745c40e742951c5dcaaf33a79, type: 3}
+  m_PrefabInstance: {fileID: 7836807379037397213}
+  m_PrefabAsset: {fileID: 0}
