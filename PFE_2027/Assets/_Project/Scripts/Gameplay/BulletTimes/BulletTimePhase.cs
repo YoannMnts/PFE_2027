@@ -1,12 +1,9 @@
 ﻿using System.Threading;
-using Helteix.ChanneledProperties;
 using Helteix.Tools.Phases;
-using PFE.Core.Scripts.GameSettings;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
-using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
+using PFE.Core.GameSettings;
 
-namespace PFE.Gameplay.Scripts.BulletTimes
+namespace PFE.Gameplay.BulletTimes
 {
     public class BulletTimePhase : PhaseCompletionSource<bool>
     {

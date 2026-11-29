@@ -1,11 +1,10 @@
-﻿using System;
-using Helteix.Tools.Phases;
+﻿using Helteix.Tools.Phases;
 using Helteix.Tools.Phases.Listeners;
-using PFE.Core.Scripts.Dialogues;
-using PFE.Utilities.Scripts;
 using UnityEngine;
+using PFE.Core.Dialogues;
+using PFE.Utilities;
 
-namespace PFE.Gameplay.Scripts.CampfireGameModes.Phases
+namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues.Choices
 {
     public class ChoicePhaseUI : MonoPhaseListener<ChoicePhase>
     {

@@ -1,10 +1,11 @@
-using PFE.Gameplay.Scripts.NPCs;
+
 using System;
 using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.AI;
 using Action = Unity.Behavior.Action;
 using Unity.Properties;
+using PFE.Gameplay.Npcs;
 
 [Serializable, GeneratePropertyBag]
 [NodeDescription(name: "Move To", 

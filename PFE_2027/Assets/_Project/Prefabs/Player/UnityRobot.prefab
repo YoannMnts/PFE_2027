@@ -1894,7 +1894,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c2aba86a10b643f3af1cfec23fe5cb11, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Enemy.Attacks.HitboxAnchors
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.ConnectAnimations.HitboxAnchors
   entries:
   - <Anchor>k__BackingField: {fileID: 11400000, guid: 986baf6aaab4268409fbd936ed68c5e3, type: 2}
     <Bone>k__BackingField: {fileID: 8416636969941881637}
@@ -1913,7 +1913,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f6f1b2e600d432c488283da32b850049, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Scripts.Animations.ActionAnimator
+  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Animations.ActionAnimator
 --- !u!1 &5965795078211804496
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,10 +1,4 @@
-using System;
-using PFE.Core.Scripts.Enemy.Attacks;
-using PFE.Core.Scripts.NPCs;
-using Sirenix.OdinInspector;
-using UnityEngine;
-
-namespace PFE.Core.Scripts.Enemy
+namespace PFE.Core.NPCs.Enemy
 {
     // Shared fields (Name, MaxHealth, Prefab) live in NpcData,
     // only enemy-specific data goes here

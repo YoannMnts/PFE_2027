@@ -1,8 +1,9 @@
-using PFE.Core.Scripts.Enemy;
-using PFE.Gameplay.Scripts.NPCs;
-using PFE.Gameplay.Scripts.Pilgrims;
+using PFE.Core.NPCs.Enemy;
+using PFE.Gameplay.Npcs.Pilgrims;
 
-namespace PFE.Gameplay.Scripts.Enemy
+
+
+namespace PFE.Gameplay.Npcs.Enemies
 {
     // Health and events are handled by NpcInstance, only enemy-specific state goes here
     public class EnemyInstance : NpcInstance<EnemyData>

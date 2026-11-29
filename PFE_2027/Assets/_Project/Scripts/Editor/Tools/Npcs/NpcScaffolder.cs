@@ -4,11 +4,11 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
-using PFE.Core.Scripts.NPCs;
 using UnityEditor;
 using UnityEngine;
+using PFE.Core.NPCs;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.Npcs
+namespace PFE.Editor.Tools.Npcs
 {
     // Generates a new NPC type: data script + behaviour script right away, data asset once Unity compiled them.
     // The asset can only be created after the domain reload (its class doesn't exist before), so the request

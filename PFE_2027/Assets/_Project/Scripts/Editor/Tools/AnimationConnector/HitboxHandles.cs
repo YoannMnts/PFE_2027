@@ -1,9 +1,10 @@
-using PFE.Core.Scripts.Enemy.Attacks;
+
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
 using UnityEngine;
+using PFE.Core.ConnectAnimations;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.AnimationConnector
+namespace PFE.Editor.Tools.AnimationConnector
 {
     // Edit handles of the selected hitbox, following Unity's active tool (W / E / R),
     // and the Local/Global setting of the toolbar.

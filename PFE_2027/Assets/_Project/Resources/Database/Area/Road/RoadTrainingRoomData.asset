@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dd155e160c2e46e4997b0a562ada0108, type: 3}
   m_Name: RoadTrainingRoomData
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.RoadAreaData
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.RoadAreaData
   guidText: a485392f-1635-479b-8190-b8416c0025a7
   <AreaPrefab>k__BackingField: {fileID: 8187781064993512320, guid: 5c1a1be9df8f4da4095402a56b55e251, type: 3}
   <SpawnPoints>k__BackingField:

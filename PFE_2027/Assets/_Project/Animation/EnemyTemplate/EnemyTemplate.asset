@@ -11,6 +11,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13ee4ed7439f413498dde5d574cc1983, type: 3}
   m_Name: EnemyTemplate
-  m_EditorClassIdentifier: PFE.Editor::PFE.Editor._Project.Scripts.Editor.Tools.Animation.AnimationProfile
+  m_EditorClassIdentifier: PFE.Editor::PFE.Editor.Tools.Animation.AnimationProfile
   character: {fileID: 6819327862645414425, guid: 4755e3232c7cd894591a6eb2d0ccd9b5, type: 3}
   umotionProject: {fileID: 11400000, guid: 9a52e3205726f6f43a1b9db2c08c8f7a, type: 2}

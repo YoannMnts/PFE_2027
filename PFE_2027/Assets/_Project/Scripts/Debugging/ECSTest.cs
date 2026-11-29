@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
 using Helteix.Tools.Phases.Listeners;
-using PFE.Core.Scripts.ECS;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Pool;
+using PFE.Core.ECS;
+using PFE.Gameplay.CrossRoadGameModes;
 
-namespace PFE.Debugging._Project.Scripts.Debugging
+namespace PFE.Debugging
 {
     public class ECSTest : MonoPhaseListener<CrossRoadGameMode>
     {

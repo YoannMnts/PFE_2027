@@ -11,6 +11,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3d4f8dfe01f23684482c731b95babb5c, type: 3}
   m_Name: AnimationEditorSettings
-  m_EditorClassIdentifier: PFE.Editor::PFE.Editor._Project.Scripts.Editor.Tools.Animation.AnimationEditorSettings
+  m_EditorClassIdentifier: PFE.Editor::PFE.Editor.Tools.Animation.AnimationEditorSettings
   umotionTemplate: {fileID: 11400000, guid: 66b1a37d94086c14f8623729f860a5ba, type: 2}
   environmentPrefab: {fileID: 0}

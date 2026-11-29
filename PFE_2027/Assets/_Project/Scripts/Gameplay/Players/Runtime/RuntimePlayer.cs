@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
-using PFE.Core.Scripts.Enemy.Attacks;
 using UnityEngine;
+using PFE.Gameplay.ConnectAnimations;
 
-namespace PFE.Gameplay.Scripts.Players.Runtime
+namespace PFE.Gameplay.Players
 {
     public abstract class RuntimePlayer : MonoBehaviour
     {

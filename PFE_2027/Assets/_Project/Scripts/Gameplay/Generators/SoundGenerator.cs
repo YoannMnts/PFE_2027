@@ -1,6 +1,4 @@
-﻿using Helteix.Singletons.SceneServices;
-
-namespace PFE.Gameplay.Scripts.Generators
+﻿namespace PFE.Gameplay.Generators
 {
     public class SoundGenerator
     {

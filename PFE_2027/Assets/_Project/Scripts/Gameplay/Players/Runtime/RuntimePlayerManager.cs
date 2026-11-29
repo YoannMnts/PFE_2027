@@ -1,11 +1,11 @@
 ﻿using System.Collections.Generic;
 using Helteix.Tools;
 using Helteix.Tools.Phases.Listeners;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using PFE.Gameplay.CrossRoadGameModes;
 
-namespace PFE.Gameplay.Scripts.Players.Runtime
+namespace PFE.Gameplay.Players
 {
     public class RuntimePlayerManager : MonoPhaseListener<CrossRoadGameMode>
     {

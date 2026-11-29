@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Core.ConnectAnimations
 {
     // No movement while its window is open (0 to 1 = the whole action)
     [Serializable]

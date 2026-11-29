@@ -1,21 +1,15 @@
-﻿using System;
-using Helteix.ChanneledProperties.Formulas;
-using Helteix.Tools.Phases;
-using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.Enemy.Attacks;
-using PFE.Core.Scripts.NPCs;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases.Campfires;
-using PFE.Gameplay.Scripts.Entities;
-using PFE.Gameplay.Scripts.Interactions;
+﻿using Helteix.ChanneledProperties.Formulas;
 using PrimeTween;
 using Sirenix.OdinInspector;
 using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.AI;
+using PFE.Core.ECS;
+using PFE.Gameplay.ConnectAnimations;
+using PFE.Gameplay.CrossRoadGameModes;
+using PFE.Gameplay.Entities;
 
-namespace PFE.Gameplay.Scripts.NPCs
+namespace PFE.Gameplay.Npcs
 {
     [RequireComponent(typeof(BehaviorGraphAgent))]
     public abstract partial class RuntimeNpc : MonoBehaviour, IRuntimeNpc, IRuntimeEntity

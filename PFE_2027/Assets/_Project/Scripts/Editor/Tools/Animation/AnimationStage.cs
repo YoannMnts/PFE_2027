@@ -3,7 +3,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.Animation
+namespace PFE.Editor.Tools.Animation
 {
     /// <summary>
     /// Isolated animation scene, in the spirit of Prefab mode (and Antros' CutsceneStage): an in-memory

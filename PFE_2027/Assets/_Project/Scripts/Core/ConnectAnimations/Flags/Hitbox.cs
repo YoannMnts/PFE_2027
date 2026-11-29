@@ -2,7 +2,7 @@ using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Core.ConnectAnimations
 {
     // Detection volume on a bone (Anchor) while its window is open: every IDamageable it touches is handed
     // once per action to the owner's hit callback (HitboxHit)

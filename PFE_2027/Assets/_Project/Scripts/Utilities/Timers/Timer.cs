@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using UnityEngine;
 
-namespace PFE.Utilities.Scripts.Timers
+namespace PFE.Utilities.Timers
 {
     public class Timer
     {

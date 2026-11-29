@@ -1,15 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using JetBrains.Annotations;
 using PFE.Core.Scripts.DataMapping;
-using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.NPCs;
-using PFE.Core.Scripts.Pilgrims;
-using PFE.Gameplay.Scripts.Components;
-using PFE.Gameplay.Scripts.Entities;
 using UnityEngine;
+using PFE.Core.ECS;
+using PFE.Core.NPCs;
+using PFE.Gameplay.Entities;
 
-namespace PFE.Gameplay.Scripts.NPCs
+namespace PFE.Gameplay.Npcs
 {
     // PAS DE SINGLETON
     // Registry of the battle's living NPCs, subscribes to their death to stay up to date

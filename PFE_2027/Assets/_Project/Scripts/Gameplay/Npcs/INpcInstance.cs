@@ -1,8 +1,8 @@
 ﻿using System;
-using PFE.Core.Scripts.NPCs;
 using UnityEngine;
+using PFE.Core.NPCs;
 
-namespace PFE.Gameplay.Scripts.NPCs
+namespace PFE.Gameplay.Npcs
 {
     // Non-generic handle so every instance can be stored together (NpcManager)
     public interface INpcInstance

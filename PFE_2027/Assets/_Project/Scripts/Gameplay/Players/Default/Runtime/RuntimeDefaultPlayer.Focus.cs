@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using Helteix.ChanneledProperties;
 using Helteix.ChanneledProperties.Priorities;
-using PFE.Gameplay.Scripts.Enemy.Runtime;
 using UnityEngine;
 using UnityEngine.Pool;
+using PFE.Gameplay.Npcs.Enemies;
 
-namespace PFE.Gameplay.Scripts.Players.Default.Runtime
+namespace PFE.Gameplay.Players.Default
 {
     public partial class RuntimeDefaultPlayer
     {

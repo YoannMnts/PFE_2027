@@ -1,4 +1,4 @@
-﻿namespace PFE.Gameplay.Scripts.Players.Runtime
+﻿namespace PFE.Gameplay.Players
 {
     public interface IRuntimePlayer<out T>
     {

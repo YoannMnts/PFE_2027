@@ -1,6 +1,7 @@
-using PFE.Core.Scripts.Enemy.Attacks;
+using PFE.Core.ConnectAnimations;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.AnimationConnector
+
+namespace PFE.Editor.Tools.AnimationConnector
 {
     // Serialized field names of AnimationData and its flags, centralized.
     // nameof(): if a property is renamed, compilation breaks here instead of failing silently.

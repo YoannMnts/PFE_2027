@@ -1,6 +1,6 @@
 using System;
 
-namespace PFE.Core.Scripts.ECS
+namespace PFE.Core.ECS
 {
     public readonly struct QueryResult
     {

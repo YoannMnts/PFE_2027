@@ -1,10 +1,12 @@
-using PFE.Core.Scripts.GameSettings;
-using PFE.Gameplay.Scripts.Pilgrims;
+
+
 using Sirenix.OdinInspector;
 using TraversalPro;
 using UnityEngine;
+using PFE.Core.GameSettings;
+using PFE.Gameplay.Npcs.Pilgrims;
 
-namespace PFE.Gameplay.Scripts.Players.Default.Runtime
+namespace PFE.Gameplay.Players.Default
 {
     public partial class RuntimeDefaultPlayer
     {

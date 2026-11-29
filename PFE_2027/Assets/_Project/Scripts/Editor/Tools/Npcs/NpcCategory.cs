@@ -1,10 +1,10 @@
 ﻿using System;
-using PFE.Core.Scripts.NPCs;
-using PFE.Editor._Project.Scripts.Editor.DatabaseBrowser;
 using UnityEngine;
 using UnityEngine.UIElements;
+using PFE.Core.NPCs;
+using PFE.Editor.DatabaseBrowser;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.Npcs
+namespace PFE.Editor.Tools.Npcs
 {
     // One sub-tab of the Npc tab: the list of one NPC family and how to scaffold a new type of it
     // (data script, behaviour script, data asset). Non-generic base so the tool keeps every family in the same list.

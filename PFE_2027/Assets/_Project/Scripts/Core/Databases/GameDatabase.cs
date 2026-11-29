@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PFE.Core.Scripts.Databases
+namespace PFE.Core.Databases
 {
     public class GameDatabase
     {

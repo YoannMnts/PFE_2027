@@ -4,7 +4,7 @@ using Helteix.Tools.Settings;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace PFE.Core.Scripts.GameSettings
+namespace PFE.Core.GameSettings
 {
     [Serializable, AutoGenerateGameSettings, GameSettingsTitle("Scenes"), GameSettingsPath("PFE/Game Scenes")]
     public class GameSceneSettings : GameSettings<GameSceneSettings>

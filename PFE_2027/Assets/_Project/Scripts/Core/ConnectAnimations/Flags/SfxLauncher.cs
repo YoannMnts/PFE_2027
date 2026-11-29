@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Core.ConnectAnimations
 {
     public struct SfxLauncher : ITimedFlag
     {

@@ -1,16 +1,10 @@
-﻿using System.Collections.Generic;
-using System.Threading;
+﻿using System.Threading;
 using Helteix.Tools.Phases;
-using PFE.Core.Scripts.Area;
-using PFE.Core.Scripts.DataMapping;
-using PFE.Core.Scripts.NPCs;
-using PFE.Core.Scripts.Pilgrims;
-using PFE.Gameplay.Scripts.NPCs;
-using PFE.Gameplay.Scripts.Players;
-using PFE.Gameplay.Scripts.RoadSystem;
 using UnityEngine;
+using PFE.Core.Area;
+using PFE.Gameplay.Areas;
 
-namespace PFE.Gameplay.Scripts.CrossRoadGameModes.Phases
+namespace PFE.Gameplay.CrossRoadGameModes.Phases.Generations
 {
     public class GenerateNpcPhase : PhaseCompletionSource<bool>
     {

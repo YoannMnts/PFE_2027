@@ -3,13 +3,13 @@ using System.Threading;
 using Helteix.ChanneledProperties;
 using Helteix.ChanneledProperties.Priorities;
 using Helteix.Tools.Phases;
-using PFE.Core.Scripts.Area;
-using PFE.Gameplay.Scripts.CampfireGameModes.Phases;
-using PFE.Gameplay.Scripts.Players;
-using PFE.Gameplay.Scripts.RoadSystem;
 using UnityEngine;
+using PFE.Core.Area;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues;
+using PFE.Gameplay.Players;
+using PFE.Gameplay.Areas;
 
-namespace PFE.Gameplay.Scripts.CrossRoadGameModes.Phases.Campfires
+namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires
 {
     public class CampPhase : PhaseCompletionSource<DialoguePhase>
     {

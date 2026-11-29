@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 506ed4621dc2442c8522935176533742, type: 3}
   m_Name: DefaultEnemyAttack
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Enemy.Attacks.BasicAttacks.BasicAttackData
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Fight.BasicAttacks.BasicAttackData
   guidText: 5776006b-39be-403d-a824-c539f20dded9
   <AnimationClip>k__BackingField: {fileID: 7400000, guid: cb28fd5e5f192d44983f1b4690daa7d3, type: 2}
   hitboxes:

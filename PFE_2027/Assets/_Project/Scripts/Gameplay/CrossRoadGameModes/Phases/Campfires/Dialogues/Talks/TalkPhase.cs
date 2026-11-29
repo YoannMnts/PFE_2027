@@ -1,14 +1,10 @@
-﻿using System.Collections.Generic;
-using System.Threading;
+﻿using System.Threading;
 using Helteix.ChanneledProperties;
 using Helteix.ChanneledProperties.Priorities;
 using Helteix.Tools.Phases;
-using PFE.Core.Scripts.Dialogues;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
-using PFE.Gameplay.Scripts.Players;
 using UnityEngine;
 
-namespace PFE.Gameplay.Scripts.CampfireGameModes.Phases
+namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues.Talks
 {
     public class TalkPhase : PhaseCompletionSource<bool>
     { 

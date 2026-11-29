@@ -1,14 +1,14 @@
 ﻿using System.Collections.Generic;
-using PFE.Core.Scripts.Area;
-using PFE.Core.Scripts.Pilgrims;
-using PFE.Gameplay.Scripts.RoadSystem;
 using Unity.Mathematics;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Splines;
+using PFE.Core.Area;
+using PFE.Core.NPCs.Pilgrims;
+using PFE.Gameplay.Areas;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools
+namespace PFE.Editor.Tools
 {
     // Scene view preview of the progressive spawn: for each spawn point of the edited area, a handle on the
     // pilgrim's path where it gets revealed (SpawnPoint.Progression). Dragging it moves the progression along

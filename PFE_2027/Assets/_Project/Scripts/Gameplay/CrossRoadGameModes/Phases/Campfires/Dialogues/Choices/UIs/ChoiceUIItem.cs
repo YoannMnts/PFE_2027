@@ -1,11 +1,10 @@
-﻿using System;
-using Helteix.Tools.UI;
-using PFE.Core.Scripts.Dialogues;
+﻿using Helteix.Tools.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using PFE.Core.Dialogues;
 
-namespace PFE.Gameplay.Scripts.CampfireGameModes.Phases
+namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues.Choices
 {
     public class ChoiceUIItem :  UIItem<ChoiceData>
     {

@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 717a0e77ce1f44f6b3ebe331cb6117f3, type: 3}
   m_Name: FP_ChoiceData_Camp02_02
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Dialogues.ChoiceData
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Dialogues.ChoiceData
   guidText: 60066cde-40e2-49b9-89b2-eb9d20b2d563
   <Text>k__BackingField: "Au moins, on pourra profiter du lev\xE9 de soleil !"
   <NextTalk>k__BackingField: {fileID: 11400000, guid: 4452ece53354f114c89831b815b277a1, type: 2}

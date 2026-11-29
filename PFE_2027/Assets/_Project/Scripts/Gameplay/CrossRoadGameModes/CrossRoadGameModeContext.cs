@@ -1,12 +1,7 @@
-﻿using System.Collections.Generic;
-using Eflatun.SceneReference;
-using PFE.Core.Scripts.Area;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases.Campfires;
-using PFE.Gameplay.Scripts.NPCs;
-using PFE.Gameplay.Scripts.Players;
+﻿using PFE.Gameplay.Npcs;
 
-namespace PFE.Gameplay.Scripts.CrossRoadGameModes
+
+namespace PFE.Gameplay.CrossRoadGameModes
 {
     public struct CrossRoadGameModeContext
     {

@@ -1,11 +1,8 @@
-﻿using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.Pilgrims;
-using PFE.Gameplay.Scripts.Components;
-using PFE.Gameplay.Scripts.NPCs;
-using UnityEngine;
-using UnityEngine.Splines;
+﻿using PFE.Core.ECS;
+using PFE.Core.NPCs.Pilgrims;
+using PFE.Gameplay.Entities;
 
-namespace PFE.Gameplay.Scripts.Pilgrims
+namespace PFE.Gameplay.Npcs.Pilgrims
 {
     // Stateless pilgrim behaviour, its state (position...) lives in PilgrimInstance
     public partial class Pilgrim : Npc<PilgrimData, PilgrimInstance>

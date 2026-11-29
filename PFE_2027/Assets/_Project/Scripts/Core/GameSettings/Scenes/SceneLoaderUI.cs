@@ -1,9 +1,7 @@
-﻿using System.Collections.Generic;
-using PFE.Utilities.Scripts;
-using UnityEngine;
-using UnityEngine.Serialization;
+﻿using UnityEngine;
+using PFE.Utilities;
 
-namespace PFE.Core.Scripts.GameSettings
+namespace PFE.Core.GameSettings
 {
     public class SceneLoaderUI : MonoBehaviour
     {

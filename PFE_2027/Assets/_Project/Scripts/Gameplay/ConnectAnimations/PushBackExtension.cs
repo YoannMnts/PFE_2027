@@ -1,7 +1,8 @@
-﻿using PFE.Gameplay.Scripts.NPCs;
+﻿
 using UnityEngine;
+using PFE.Gameplay.Npcs;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Gameplay.ConnectAnimations
 {
     // Builds every KnockbackRequest. The target turns it into meters: strength * KnockbackDistance.Value
     public static class PushBackExtension

@@ -323,7 +323,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c2aba86a10b643f3af1cfec23fe5cb11, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Enemy.Attacks.HitboxAnchors
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.ConnectAnimations.HitboxAnchors
 --- !u!1 &6584424271493264204 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7742043236931790080, guid: f8037ecdab9236d4581d0f6eee254527, type: 3}
@@ -340,7 +340,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ec37ca6a3992be49a47b280145177ac, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Scripts.NPCs.NpcAnimationEvents
+  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Npcs.NpcAnimationEvents
 --- !u!114 &6385996815229502514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -352,7 +352,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f6f1b2e600d432c488283da32b850049, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Scripts.Animations.ActionAnimator
+  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Animations.ActionAnimator
 --- !u!1001 &6413126583526175165
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -466,7 +466,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b525921f2a1540179fef626572530aa8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Scripts.Pilgrims.RuntimePilgrim
+  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Npcs.Pilgrims.RuntimePilgrim
   <Animator>k__BackingField: {fileID: 3599659618857885055}
   runSpeedToValue:
     serializedVersion: 2

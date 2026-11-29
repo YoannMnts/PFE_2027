@@ -1,10 +1,10 @@
 ﻿using System;
-using PFE.Core.Scripts.Enemy.Attacks;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using PFE.Core.ConnectAnimations;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.AnimationConnector
+namespace PFE.Editor.Tools.AnimationConnector
 {
     // Preview scene used to edit any AnimationData (attack, pushback...) on its animation
     public sealed class AnimationConnectorStage : PreviewSceneStage

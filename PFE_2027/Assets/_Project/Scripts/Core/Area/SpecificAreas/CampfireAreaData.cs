@@ -1,8 +1,7 @@
 ﻿using Sirenix.OdinInspector;
 using UnityEngine;
-using UnityEngine.Serialization;
 
-namespace PFE.Core.Scripts.Area
+namespace PFE.Core.Area
 {
     [CreateAssetMenu(menuName = "PFE/Areas/Campfire", fileName = "Campfire")]
     public class CampfireAreaData : AreaData

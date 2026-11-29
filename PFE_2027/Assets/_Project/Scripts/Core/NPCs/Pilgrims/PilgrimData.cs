@@ -1,10 +1,9 @@
-﻿using PFE.Core.Scripts.Databases;
-using PFE.Core.Scripts.NPCs;
+﻿
+
 using Sirenix.OdinInspector;
 using UnityEngine;
-using UnityEngine.Audio;
 
-namespace PFE.Core.Scripts.Pilgrims
+namespace PFE.Core.NPCs.Pilgrims
 {
     [CreateAssetMenu(menuName = "PFE/Npcs/Pilgrims/Pilgrim", fileName = "Pilgrim")]
     public class PilgrimData : NpcData

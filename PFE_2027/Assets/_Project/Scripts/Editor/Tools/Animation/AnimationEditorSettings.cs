@@ -1,7 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.Animation
+namespace PFE.Editor.Tools.Animation
 {
     /// <summary>
     /// Shared settings of the animation tool: the UMotion project template copied for each new

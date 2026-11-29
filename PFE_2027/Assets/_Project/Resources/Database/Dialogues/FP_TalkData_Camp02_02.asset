@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f0effdb61d554870aba3ea8eafa17f1a, type: 3}
   m_Name: FP_TalkData_Camp02_02
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Dialogues.TalkData
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Dialogues.TalkData
   guidText: e5e69ee7-d9d4-4b14-9a39-4facbb7d8d42
   <Texts>k__BackingField:
   - 'Fe-Ynn : Allez moins de blabla. En marche !'

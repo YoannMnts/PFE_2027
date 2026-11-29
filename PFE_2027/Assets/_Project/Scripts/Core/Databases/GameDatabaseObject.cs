@@ -2,7 +2,7 @@ using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace PFE.Core.Scripts.Databases
+namespace PFE.Core.Databases
 {
     public abstract class GameDatabaseObject : ScriptableObject
     {

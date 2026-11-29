@@ -1,7 +1,9 @@
-using PFE.Core.Scripts.ECS;
-using PFE.Gameplay.Scripts.Entities;
+using PFE.Core.ECS;
+using PFE.Gameplay.Entities;
 
-namespace PFE.Gameplay.Scripts.NPCs
+
+
+namespace PFE.Gameplay.Npcs
 {
     public class RuntimeEntityRegistry : SparseSet<IRuntimeEntity>
     {

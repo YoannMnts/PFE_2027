@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Core.ConnectAnimations
 {
     // Moves the owner while its window lasts: Distance meters along where it faces when the window opens.
     // ProgressOverWindow: X range stretched over the window, Y = part of Distance travelled (last key = 100%).

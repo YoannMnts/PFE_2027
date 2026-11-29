@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dd155e160c2e46e4997b0a562ada0108, type: 3}
   m_Name: TestArea
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.RoadAreaData
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.RoadAreaData
   guidText: 9cd059eb-de40-410d-ae0d-c0988c146572
   <Prefab>k__BackingField: {fileID: 8375614944129119740, guid: 30cc956f13abd4a4c96da88d8359f987, type: 3}
   <SpawnPoints>k__BackingField:

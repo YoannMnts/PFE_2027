@@ -1,11 +1,15 @@
-using PFE.Core.Scripts.Enemy.Attacks;
-using PFE.Core.Scripts.Players;
-using PFE.Gameplay.Scripts.BulletTimes;
-using PFE.Gameplay.Scripts.NPCs;
+
+
 using Sirenix.OdinInspector;
 using UnityEngine;
+using PFE.Core.ConnectAnimations;
+using PFE.Core.Fight;
+using PFE.Gameplay.ConnectAnimations;
+using PFE.Core.Players;
+using PFE.Gameplay.BulletTimes;
+using PFE.Gameplay.Npcs;
 
-namespace PFE.Gameplay.Scripts.Players.Default.Runtime
+namespace PFE.Gameplay.Players.Default
 {
     public partial class RuntimeDefaultPlayer
     {

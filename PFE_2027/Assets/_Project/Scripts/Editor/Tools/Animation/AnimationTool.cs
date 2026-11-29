@@ -1,11 +1,11 @@
 using System.IO;
-using PFE.Editor._Project.Scripts.Editor.DatabaseBrowser;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
+using PFE.Editor.DatabaseBrowser;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.Animation
+namespace PFE.Editor.Tools.Animation
 {
     /// <summary>
     /// Animation tab: list of animation profiles, profile creation (copy of the UMotion template)

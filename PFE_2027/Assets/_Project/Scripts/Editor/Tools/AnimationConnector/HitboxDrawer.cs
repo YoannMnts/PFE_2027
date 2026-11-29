@@ -1,9 +1,9 @@
 ﻿using System;
-using PFE.Core.Scripts.Enemy.Attacks;
 using UnityEditor;
 using UnityEngine;
+using PFE.Core.ConnectAnimations;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.AnimationConnector
+namespace PFE.Editor.Tools.AnimationConnector
 {
     public static class HitboxDrawer
     {

@@ -1,12 +1,11 @@
-﻿using System;
-using Helteix.Tools.Phases;
+﻿using Helteix.Tools.Phases;
 using Helteix.Tools.Phases.Listeners;
-using PFE.Utilities.Scripts;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using PFE.Utilities;
 
-namespace PFE.Gameplay.Scripts.CampfireGameModes.Phases
+namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues.Talks
 {
     public class TalkPhaseUI : MonoPhaseListener<TalkPhase>
     {

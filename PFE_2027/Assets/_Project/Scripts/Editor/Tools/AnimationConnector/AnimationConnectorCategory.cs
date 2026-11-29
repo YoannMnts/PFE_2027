@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using PFE.Core.Scripts.Enemy.Attacks;
-using PFE.Editor._Project.Scripts.Editor.DatabaseBrowser;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+using PFE.Core.ConnectAnimations;
+using PFE.Editor.DatabaseBrowser;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.AnimationConnector
+namespace PFE.Editor.Tools.AnimationConnector
 {
     // One sub-tab of the Animation Connector tab: the list of the assets of one AnimationData type, with an "Edit" button
     // and a "+ New" button that creates an asset of a concrete type deriving from it.

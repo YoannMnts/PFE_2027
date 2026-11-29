@@ -71,7 +71,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c2aba86a10b643f3af1cfec23fe5cb11, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Enemy.Attacks.HitboxAnchors
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.ConnectAnimations.HitboxAnchors
 --- !u!195 &1525749188952560317 stripped
 NavMeshAgent:
   m_CorrespondingSourceObject: {fileID: 8785786234425619040, guid: d7d5fea745c40e742951c5dcaaf33a79, type: 3}
@@ -98,7 +98,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 81de71d813fe4d91b93074de653275e7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Scripts.Enemy.RuntimeDummyEnemy
+  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Npcs.Enemies.RuntimeDummyEnemy
   <Animator>k__BackingField: {fileID: 2185753933152290151}
   runSpeedToValue:
     serializedVersion: 2

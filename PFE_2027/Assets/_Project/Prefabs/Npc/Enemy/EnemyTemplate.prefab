@@ -22,7 +22,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4671010737661876695, guid: 4755e3232c7cd894591a6eb2d0ccd9b5, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.97658163
+      value: 0.34135422
       objectReference: {fileID: 0}
     - target: {fileID: 4671010737661876695, guid: 4755e3232c7cd894591a6eb2d0ccd9b5, type: 3}
       propertyPath: m_LocalRotation.x
@@ -30,7 +30,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4671010737661876695, guid: 4755e3232c7cd894591a6eb2d0ccd9b5, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.21514721
+      value: -0.9399348
       objectReference: {fileID: 0}
     - target: {fileID: 4671010737661876695, guid: 4755e3232c7cd894591a6eb2d0ccd9b5, type: 3}
       propertyPath: m_LocalRotation.z
@@ -83,7 +83,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ec37ca6a3992be49a47b280145177ac, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Scripts.NPCs.NpcAnimationEvents
+  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Npcs.NpcAnimationEvents
 --- !u!114 &5364475496950709312
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95,7 +95,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f6f1b2e600d432c488283da32b850049, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Scripts.Animations.ActionAnimator
+  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Animations.ActionAnimator
 --- !u!4 &6121783003334947803 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4671010737661876695, guid: 4755e3232c7cd894591a6eb2d0ccd9b5, type: 3}

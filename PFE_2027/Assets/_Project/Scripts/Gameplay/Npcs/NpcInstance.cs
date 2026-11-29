@@ -1,10 +1,9 @@
 ﻿using System;
-using Helteix.ChanneledProperties;
 using PFE.Core.Scripts.DataMapping;
-using PFE.Core.Scripts.NPCs;
 using UnityEngine;
+using PFE.Core.NPCs;
 
-namespace PFE.Gameplay.Scripts.NPCs
+namespace PFE.Gameplay.Npcs
 {
     // Runtime state of an NPC, TData typed to access specific fields without casting
     public abstract class NpcInstance<TData> : INpcInstance

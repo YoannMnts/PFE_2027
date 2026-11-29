@@ -1,7 +1,8 @@
-﻿using PFE.Gameplay.Scripts.CrossRoadGameModes;
+﻿
 using UnityEngine.Splines;
+using PFE.Gameplay.CrossRoadGameModes;
 
-namespace PFE.Gameplay.Scripts.NPCs
+namespace PFE.Gameplay.Npcs
 {
     // What a behaviour may need to create the instance of its NPC
     public readonly struct NpcInstanceContext

@@ -1,8 +1,10 @@
-﻿using PFE.Core.Scripts.Enemy.Attacks;
+﻿
 using UnityEditor;
 using UnityEngine;
+using PFE.Core.Fight;
+using PFE.Core.Fight.Pushbacks;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.AnimationConnector
+namespace PFE.Editor.Tools.AnimationConnector
 {
     // Draws and edits the knockback redirect cone of the PushbackData opened in the AnimationConnectorStage.
     // Preview: the character is hit from the front, so the knockback (and the cone) points behind it.

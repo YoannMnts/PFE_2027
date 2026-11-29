@@ -1,10 +1,10 @@
 ﻿using System;
-using PFE.Core.Scripts.Curves;
-using PFE.Core.Scripts.Enemy.Attacks;
 using UnityEditor;
 using UnityEngine;
+using PFE.Core.Curves;
+using PFE.Core.ConnectAnimations;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.AnimationConnector
+namespace PFE.Editor.Tools.AnimationConnector
 {
     // Preview of the Displacement windows in the AnimationConnectorStage: the path on the ground with one tick per physics step
     // (close ticks = slow, spread ticks = fast), a dot at the playhead, and the character moved along it by Sample.

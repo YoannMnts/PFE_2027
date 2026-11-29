@@ -1,8 +1,9 @@
-﻿using PFE.Core.Scripts.Dialogues;
+﻿
 using Sirenix.OdinInspector;
 using UnityEngine;
+using PFE.Core.Dialogues;
 
-namespace PFE.Core.Scripts.Area
+namespace PFE.Core.Area
 {
     [CreateAssetMenu(menuName = "PFE/Areas/Dialogue", fileName = "Dialogue")]
     public class DialogueAreaData : AreaData

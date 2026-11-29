@@ -1,11 +1,12 @@
-﻿using PFE.Core.Scripts.Enemy;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
-using PFE.Gameplay.Scripts.Interactions;
-using PFE.Gameplay.Scripts.NPCs;
-using PFE.Gameplay.Scripts.Pilgrims;
-using UnityEngine;
+﻿
 
-namespace PFE.Gameplay.Scripts.Enemy.Runtime
+using UnityEngine;
+using PFE.Core.NPCs.Enemy;
+using PFE.Gameplay.CrossRoadGameModes;
+using PFE.Gameplay.Interactions;
+using PFE.Gameplay.Npcs.Pilgrims;
+
+namespace PFE.Gameplay.Npcs.Enemies
 {
     public abstract class RuntimeEnemy : RuntimeNpc<EnemyInstance, EnemyData>, IInteractable
     {

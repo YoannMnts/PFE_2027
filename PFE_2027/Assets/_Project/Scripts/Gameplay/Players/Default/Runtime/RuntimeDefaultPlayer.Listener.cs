@@ -1,14 +1,13 @@
-﻿using System;
-using Helteix.Tools;
-using Helteix.Tools.Phases;
-using PFE.Gameplay.Scripts.CampfireGameModes.Phases;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases.Campfires;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases.Campfires.Inventories;
-using PFE.Gameplay.Scripts.Pilgrims;
+﻿using Helteix.Tools.Phases;
 using UnityEngine;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Battles;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Generations;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Inventories;
+using PFE.Gameplay.Npcs.Pilgrims;
 
-namespace PFE.Gameplay.Scripts.Players.Default.Runtime
+namespace PFE.Gameplay.Players.Default
 {
     public partial class RuntimeDefaultPlayer : 
         IPhaseListener<BattlePhase>, 

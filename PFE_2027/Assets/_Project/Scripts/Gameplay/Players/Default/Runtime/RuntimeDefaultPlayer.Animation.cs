@@ -1,11 +1,12 @@
 
-using PFE.Gameplay.Scripts.Animations;
-using PFE.Gameplay.Scripts.BulletTimes;
+
 using Sirenix.OdinInspector;
 using TraversalPro;
 using UnityEngine;
+using PFE.Gameplay.Animations;
+using PFE.Gameplay.BulletTimes;
 
-namespace PFE.Gameplay.Scripts.Players.Default.Runtime
+namespace PFE.Gameplay.Players.Default
 {
     // Locomotion parameters of the controller, sent to the ActionAnimator graph. Same logic as Traversal Pro's
     // CharacterAnimator (which must be disabled on the prefab: its Animator.SetX calls no longer reach the controller).

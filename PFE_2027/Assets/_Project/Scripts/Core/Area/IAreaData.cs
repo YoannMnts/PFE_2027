@@ -3,7 +3,7 @@ using PFE.Core.Scripts.DataMapping.Interfaces;
 using UnityEngine;
 using Transform = UnityEngine.Transform;
 
-namespace PFE.Core.Scripts.Area
+namespace PFE.Core.Area
 {
     public interface IAreaData : IData
     {

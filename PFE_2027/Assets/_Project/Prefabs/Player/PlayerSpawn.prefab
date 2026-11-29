@@ -43,5 +43,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fc84c33e90d346c18d68b5d7595f7d44, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.PlayerSpawn
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.PlayerSpawn
   <Id>k__BackingField: PlayerSpawn

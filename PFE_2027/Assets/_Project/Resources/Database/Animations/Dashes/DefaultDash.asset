@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b632d6a0a9f188343951427d1d0436e1, type: 3}
   m_Name: DefaultDash
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Fight.Dashes.DashData
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Fight.Dashes.DashData
   guidText: d63716d3-be54-4fa1-bf44-e07f435e3ba1
   <AnimationClip>k__BackingField: {fileID: 7400000, guid: 65865a45df233ec48a1d1e090b0ac3eb, type: 2}
   flags:
@@ -24,11 +24,11 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 4376917797697486954
-      type: {class: ChargeUp, ns: PFE.Core.Scripts.Enemy.Attacks, asm: PFE.Core}
+      type: {class: ChargeUp, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:
         <Charge>k__BackingField: {fileID: 11400000, guid: 3ca0b25aaf9a11c4f9efae9b2ba56d7d, type: 2}
     - rid: 4376917799354237137
-      type: {class: Displacement, ns: PFE.Core.Scripts.Enemy.Attacks, asm: PFE.Core}
+      type: {class: Displacement, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:
         <Window>k__BackingField:
           <Start>k__BackingField: 0

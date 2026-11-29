@@ -344,7 +344,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c2aba86a10b643f3af1cfec23fe5cb11, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Enemy.Attacks.HitboxAnchors
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.ConnectAnimations.HitboxAnchors
 --- !u!95 &8256423395153651130 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 4821112770820456299, guid: 1feeafec36291e34081cf2e234487898, type: 3}

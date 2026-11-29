@@ -1,12 +1,9 @@
-﻿using System;
-using Helteix.ChanneledProperties;
-using Helteix.ChanneledProperties.Conditions;
-using Helteix.Tools.Phases;
+﻿using Helteix.Tools.Phases;
 using Helteix.Tools.Phases.Listeners;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases.Campfires.Inventories;
 using UnityEngine;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Inventories;
 
-namespace PFE.Gameplay.Scripts.Interactions.Chests
+namespace PFE.Gameplay.Interactions
 {
     public class RuntimeChest : MonoPhaseListener<InventoryPhase>, IInteractable
     {

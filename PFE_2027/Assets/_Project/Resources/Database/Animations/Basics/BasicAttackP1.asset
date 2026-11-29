@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 506ed4621dc2442c8522935176533742, type: 3}
   m_Name: BasicAttackP1
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Enemy.Attacks.BasicAttacks.BasicAttackData
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Fight.BasicAttacks.BasicAttackData
   guidText: 7a62d3e6-85a8-405b-ad92-6c6e2e494ed5
   <AnimationClip>k__BackingField: {fileID: 7400000, guid: 8b6371cca38713a4d9cdd4d638bd1397, type: 2}
   flags:
@@ -25,7 +25,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 4376917799354236950
-      type: {class: Hitbox, ns: PFE.Core.Scripts.Enemy.Attacks, asm: PFE.Core}
+      type: {class: Hitbox, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:
         <Window>k__BackingField:
           <Start>k__BackingField: 0
@@ -38,13 +38,13 @@ MonoBehaviour:
         <Damage>k__BackingField: 10
         <Strength>k__BackingField: 0.2
     - rid: 4376917799354237014
-      type: {class: MovementLock, ns: PFE.Core.Scripts.Enemy.Attacks, asm: PFE.Core}
+      type: {class: MovementLock, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:
         <Window>k__BackingField:
           <Start>k__BackingField: 0.16666667
           <End>k__BackingField: 1
     - rid: 4376917844571979783
-      type: {class: Hitbox, ns: PFE.Core.Scripts.Enemy.Attacks, asm: PFE.Core}
+      type: {class: Hitbox, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:
         <Window>k__BackingField:
           <Start>k__BackingField: 0.4
@@ -57,7 +57,7 @@ MonoBehaviour:
         <Damage>k__BackingField: 0
         <Strength>k__BackingField: 0
     - rid: 4376917844571979785
-      type: {class: Combo, ns: PFE.Core.Scripts.Enemy.Attacks, asm: PFE.Core}
+      type: {class: Combo, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:
         <Window>k__BackingField:
           <Start>k__BackingField: 0.4

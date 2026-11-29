@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Core.ConnectAnimations
 {
     // Read by the AnimationRunner while a ChargeData plays: after Duration seconds, its Next level takes its place
     // (useless on the last level)

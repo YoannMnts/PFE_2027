@@ -1,9 +1,11 @@
-using PFE.Core.Scripts.Curves;
-using PFE.Core.Scripts.Enemy.Attacks;
+
+
 using TraversalPro;
 using UnityEngine;
+using PFE.Core.Curves;
+using PFE.Core.ConnectAnimations;
 
-namespace PFE.Gameplay.Scripts.Players.Default.Runtime
+namespace PFE.Gameplay.Players.Default
 {
     // Displacement windows of the actions played by the AnimationRunner (dash, lunging attacks...). Started when the
     // window opens, then driven at the physics rate: the CharacterMotor keeps moving the rigidbody (walls, slopes and

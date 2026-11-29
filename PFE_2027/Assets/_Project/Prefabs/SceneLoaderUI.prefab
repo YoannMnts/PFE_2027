@@ -160,7 +160,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 19572d96cd9f4b48abd282211b3551a0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.GameSettings.SceneLoaderUI
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.GameSettings.SceneLoaderUI
   group: {fileID: 2525323623783664677}
   root: {fileID: 4907294114195745019}
   fadeDuration: 0

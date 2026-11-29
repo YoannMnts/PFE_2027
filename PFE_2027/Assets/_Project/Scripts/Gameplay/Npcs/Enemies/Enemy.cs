@@ -1,12 +1,12 @@
-using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.Enemy;
-using PFE.Core.Scripts.Pilgrims;
-using PFE.Gameplay.Scripts.Components;
-using PFE.Gameplay.Scripts.NPCs;
-using PFE.Gameplay.Scripts.Pilgrims;
-using UnityEngine;
 
-namespace PFE.Gameplay.Scripts.Enemy
+
+using UnityEngine;
+using PFE.Core.ECS;
+using PFE.Core.NPCs.Enemy;
+using PFE.Gameplay.Entities;
+using PFE.Gameplay.Npcs.Pilgrims;
+
+namespace PFE.Gameplay.Npcs.Enemies
 {
     public abstract class Enemy<TData> : Npc<TData, EnemyInstance> where TData : EnemyData
     {

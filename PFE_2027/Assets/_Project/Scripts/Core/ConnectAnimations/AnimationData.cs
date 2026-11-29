@@ -1,9 +1,9 @@
 using System;
-using PFE.Core.Scripts.Databases;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using PFE.Core.Databases;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Core.ConnectAnimations
 {
     // Data synchronised with an animation clip: one list of flags, timed ones (Hitbox, Combo, Displacement...)
     // over its normalized time, the others (LoopAnimation, ChargeUp...) for the whole action.

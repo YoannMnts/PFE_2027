@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
+using PFE.Core.Fight;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Core.ConnectAnimations
 {
     // While its window is open, an attack request chains into NextAttack
     [Serializable]

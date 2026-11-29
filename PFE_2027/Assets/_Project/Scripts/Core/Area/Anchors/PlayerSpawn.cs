@@ -1,7 +1,7 @@
 ﻿using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace PFE.Core.Scripts.Area
+namespace PFE.Core.Area
 {
     public class PlayerSpawn : MonoBehaviour
     {

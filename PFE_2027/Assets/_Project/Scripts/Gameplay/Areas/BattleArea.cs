@@ -1,10 +1,10 @@
 ﻿using Helteix.Tools.Phases;
-using PFE.Core.Scripts.Area;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases;
 using UnityEngine;
+using PFE.Core.Area;
+using PFE.Gameplay.CrossRoadGameModes;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Battles;
 
-namespace PFE.Gameplay.Scripts.RoadSystem
+namespace PFE.Gameplay.Areas
 {
     public partial class BattleArea : IArea<RoadAreaData>
     {

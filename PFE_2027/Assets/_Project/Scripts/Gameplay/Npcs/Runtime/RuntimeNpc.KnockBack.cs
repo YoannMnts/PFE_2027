@@ -1,8 +1,11 @@
-using PFE.Core.Scripts.Curves;
-using PFE.Core.Scripts.Enemy.Attacks;
-using UnityEngine;
 
-namespace PFE.Gameplay.Scripts.NPCs
+
+using UnityEngine;
+using PFE.Core.Curves;
+using PFE.Core.Fight.Pushbacks;
+using PFE.Gameplay.ConnectAnimations;
+
+namespace PFE.Gameplay.Npcs
 {
     // Knockback driven by an AnimationCurve (PushbackData.ProgressOverTime, see ProgressCurveExtensions).
     // The NPC is moved on the NavMesh, so walls and edges are respected.

@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6913892b82c642b487d20c412e2ba8e0, type: 3}
   m_Name: PilgrimData
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Pilgrims.PilgrimData
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.NPCs.Pilgrims.PilgrimData
   guidText: 85569184-5153-49e2-8fd7-f8ae296aef1e
   <Name>k__BackingField: "InGameMode_P\xE8lerin"
   <MaxHealth>k__BackingField: 100

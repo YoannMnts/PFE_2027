@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine.Pool;
 
-namespace PFE.Core.Scripts.ECS
+namespace PFE.Core.ECS
 {
     public partial class World
     {

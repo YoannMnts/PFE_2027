@@ -1,14 +1,11 @@
 using System;
 using System.Collections.Generic;
-using Helteix.ChanneledProperties.Priorities;
-using Helteix.Tools.Phases;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases;
-using PFE.Gameplay.Scripts.Interactions;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Pool;
+using PFE.Gameplay.Interactions;
 
-namespace PFE.Gameplay.Scripts.Players.Default.Runtime
+namespace PFE.Gameplay.Players.Default
 {
     public partial class RuntimeDefaultPlayer
     {

@@ -1,10 +1,10 @@
-﻿using PFE.Core.Scripts.Databases;
+﻿
 using PFE.Core.Scripts.DataMapping.Interfaces;
 using Sirenix.OdinInspector;
 using UnityEngine;
-using UnityEngine.Serialization;
+using PFE.Core.Databases;
 
-namespace PFE.Core.Scripts.Dialogues
+namespace PFE.Core.Dialogues
 {
     //a surement passer en dialogueData
     [CreateAssetMenu(menuName = "PFE/Dialogues/Talk", fileName = "Talk")]

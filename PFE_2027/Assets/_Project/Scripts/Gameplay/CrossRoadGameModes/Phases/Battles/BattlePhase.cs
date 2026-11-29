@@ -1,21 +1,17 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
-using Eflatun.SceneReference;
 using Helteix.ChanneledProperties;
 using Helteix.ChanneledProperties.Priorities;
 using Helteix.Tools.Phases;
-using PFE.Core.Scripts;
-using PFE.Core.Scripts.Area;
-using PFE.Core.Scripts.Pilgrims;
-using PFE.Gameplay.Scripts.NPCs;
-using PFE.Gameplay.Scripts.Pilgrims;
-using PFE.Gameplay.Scripts.Players;
-using PFE.Gameplay.Scripts.RoadSystem;
 using UnityEngine;
-using EnemyData = PFE.Core.Scripts.Enemy.EnemyData;
+using PFE.Core.Area;
+using PFE.Core.NPCs.Pilgrims;
+using PFE.Gameplay.Npcs;
+using PFE.Gameplay.Npcs.Pilgrims;
+using PFE.Gameplay.Players;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Generations;
 
-namespace PFE.Gameplay.Scripts.CrossRoadGameModes.Phases
+namespace PFE.Gameplay.CrossRoadGameModes.Phases.Battles
 {
     public class BattlePhase : Phase<bool>
     {

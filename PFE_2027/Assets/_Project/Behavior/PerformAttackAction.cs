@@ -1,9 +1,11 @@
-using PFE.Core.Scripts.Enemy.Attacks;
+
 using System;
-using PFE.Gameplay.Scripts.NPCs;
 using Unity.Behavior;
 using UnityEngine;
 using Unity.Properties;
+using PFE.Core.Fight;
+using PFE.Gameplay.ConnectAnimations;
+using PFE.Gameplay.Npcs;
 
 [Serializable, GeneratePropertyBag]
 [NodeDescription(name: "PerformAttack", story: "[Agent] performs [attack]", category: "Action", id: "6e49305e06b28095e7731698dd4f2e08")]

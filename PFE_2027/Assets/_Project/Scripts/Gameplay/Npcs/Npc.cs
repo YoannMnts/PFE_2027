@@ -1,9 +1,11 @@
-﻿using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.NPCs;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
-using UnityEngine;
+﻿
 
-namespace PFE.Gameplay.Scripts.NPCs
+using UnityEngine;
+using PFE.Core.ECS;
+using PFE.Core.NPCs;
+using PFE.Gameplay.CrossRoadGameModes;
+
+namespace PFE.Gameplay.Npcs
 {
     // Default behaviour shared by every NPC (stateless: the state lives in the instance)
     // TInstance is known at compile time here, so the behaviour is the one plugging the instance

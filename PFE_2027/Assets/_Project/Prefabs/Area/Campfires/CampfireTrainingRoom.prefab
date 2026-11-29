@@ -454,7 +454,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fc84c33e90d346c18d68b5d7595f7d44, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.PlayerSpawn
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.PlayerSpawn
 --- !u!1001 &3228695838762829435
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -527,7 +527,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!1001 &8867819842929932079
 PrefabInstance:
   m_ObjectHideFlags: 0

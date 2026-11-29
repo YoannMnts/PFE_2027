@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Core.ConnectAnimations
 {
     [Serializable]
     public struct TimeWindow
