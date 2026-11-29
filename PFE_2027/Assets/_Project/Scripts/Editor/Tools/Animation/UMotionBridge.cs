@@ -4,7 +4,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.Animation
+namespace PFE.Editor.Tools.Animation
 {
     /// <summary>
     /// ONLY point of contact with the UMotion API. UMotion windows initialize over several frames,

@@ -1,9 +1,10 @@
-﻿using PFE.Core.Scripts.BulletTimes;
-using PFE.Core.Scripts.Enemy.Attacks;
+﻿
+
 using Sirenix.OdinInspector;
 using UnityEngine;
+using PFE.Core.ConnectAnimations;
 
-namespace PFE.Core.Scripts.Fight.Dashes
+namespace PFE.Core.Fight.Dashes
 {
     // Dash of a character: played like an attack (animation, windows). Its movement comes from a Displacement window,
     // a Combo window can chain it into an attack.

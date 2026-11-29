@@ -1,9 +1,7 @@
 ﻿using System;
-using Helteix.ChanneledProperties.Formulas;
 using Helteix.ChanneledProperties.Priorities;
-using UnityEngine;
 
-namespace PFE.Gameplay.Scripts.Players
+namespace PFE.Gameplay.Players
 {
     public interface IPlayer
     {

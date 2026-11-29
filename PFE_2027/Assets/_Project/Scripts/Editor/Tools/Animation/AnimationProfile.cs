@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.Animation
+namespace PFE.Editor.Tools.Animation
 {
     /// <summary>
     /// Editor asset: a character to animate + its UMotion project (holding all its clips).

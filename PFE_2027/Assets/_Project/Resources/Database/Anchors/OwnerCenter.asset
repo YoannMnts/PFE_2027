@@ -11,5 +11,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d36f3284c19845db8ac0678f2a598197, type: 3}
   m_Name: OwnerCenter
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Enemy.Attacks.HitboxAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.ConnectAnimations.HitboxAnchor
   guidText: d44d2206-5ff2-4252-b713-dcfe71dad337

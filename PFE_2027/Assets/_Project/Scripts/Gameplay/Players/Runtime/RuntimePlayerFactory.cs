@@ -2,7 +2,7 @@
 using Helteix.Tools;
 using UnityEngine;
 
-namespace PFE.Gameplay.Scripts.Players.Runtime
+namespace PFE.Gameplay.Players
 {
     public interface IRuntimePlayerFactory
     {

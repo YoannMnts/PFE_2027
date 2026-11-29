@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 61cb771696300b946953672f603df2d3, type: 3}
   m_Name: DummyEnemyData
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Enemy.DummyEnemyData
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.NPCs.Enemy.DummyEnemyData
   guidText: 6614530a-9f9b-4b43-bebe-d7a2477e7312
   <Name>k__BackingField: Dummy Enemy
   <MaxHealth>k__BackingField: 100

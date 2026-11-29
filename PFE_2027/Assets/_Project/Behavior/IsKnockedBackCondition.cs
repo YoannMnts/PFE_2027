@@ -1,7 +1,8 @@
-using PFE.Gameplay.Scripts.NPCs;
+
 using System;
 using Unity.Behavior;
 using UnityEngine;
+using PFE.Gameplay.Npcs;
 
 [Serializable, Unity.Properties.GeneratePropertyBag]
 [Condition(name: "IsKnockedBack", story: "[Agent] is KnockedBack", category: "Conditions", id: "bf6bc34bce126f318006919b1f1b3dd1")]

@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6913892b82c642b487d20c412e2ba8e0, type: 3}
   m_Name: DummyPilgrimData
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Pilgrims.PilgrimData
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.NPCs.Pilgrims.PilgrimData
   guidText: a83904ee-2458-40ab-be1a-51c805b7e723
   <Name>k__BackingField: DummyPilgrim
   <MaxHealth>k__BackingField: 100

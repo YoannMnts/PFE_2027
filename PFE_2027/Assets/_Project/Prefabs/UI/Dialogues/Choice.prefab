@@ -262,7 +262,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3aa7fa563f114589829d66000b46d48b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Scripts.CampfireGameModes.Phases.ChoicePhaseUI
+  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues.Choices.ChoicePhaseUI
   <OnPhaseBeginUnityEvent>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
@@ -554,7 +554,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 162acee0d0c740fab98ac70d9e64e60a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Scripts.CampfireGameModes.Phases.ChoiceUIList
+  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues.Choices.ChoiceUIList
   prefab: {fileID: 6741446970631006666, guid: 6c42cae92d46b684fa70c6b9c282ce5e, type: 3}
   dividerPrefab: {fileID: 0}
   root: {fileID: 7697337989915186410}

@@ -48,7 +48,7 @@ MonoBehaviour:
         m_IsShared: 0
         m_Value: {x: 0, y: 0, z: 0}
     - rid: 2040359521245200746
-      type: {class: 'TypedVariableModel`1[[PFE.Core.Scripts.Enemy.Attacks.AttackData, PFE.Core]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      type: {class: 'TypedVariableModel`1[[PFE.Core.Fight.AttackData, PFE.Core]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
         ID:
           m_Value0: 2510092791180639659
@@ -58,7 +58,7 @@ MonoBehaviour:
         m_IsShared: 0
         m_Value: {fileID: 0}
     - rid: 2040359521245200828
-      type: {class: 'TypedVariableModel`1[[PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      type: {class: 'TypedVariableModel`1[[PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
         ID:
           m_Value0: 18306783855675722463
@@ -99,8 +99,8 @@ MonoBehaviour:
           rid: 2040359518556389593
         BlackboardGroupReferences: []
         Root:
-          rid: 2040359940239917146
-        m_VersionTimestamp: 639286561489409426
+          rid: 4376917865855716108
+        m_VersionTimestamp: 639315599141324359
     - rid: 2040359518556389593
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -115,7 +115,7 @@ MonoBehaviour:
         - rid: 8017305874346803535
         - rid: 8017305874346803536
         - rid: 8017305874346803537
-    - rid: 2040359940239917146
+    - rid: 4376917865855716108
       type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -126,10 +126,10 @@ MonoBehaviour:
         m_Parent:
           rid: -2
         m_Child:
-          rid: 2040359940239917147
+          rid: 4376917865855716109
         Repeat: 1
         AllowMultipleRepeatsPerTick: 0
-    - rid: 2040359940239917147
+    - rid: 4376917865855716109
       type: {class: BranchingConditionComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -138,22 +138,22 @@ MonoBehaviour:
         Graph:
           rid: 2040359518556389592
         m_Parent:
-          rid: 2040359940239917146
+          rid: 4376917865855716108
         m_Children:
-        - rid: 2040359940239917148
-        - rid: 2040359940239917149
+        - rid: 4376917865855716110
+        - rid: 4376917865855716111
         m_RegisteredObservers: []
         m_Conditions:
-        - rid: 2040359940239917150
+        - rid: 4376917865855716112
         m_RequiresAllConditions: 0
         True:
-          rid: 2040359940239917148
+          rid: 4376917865855716110
         False:
-          rid: 2040359940239917149
+          rid: 4376917865855716111
         m_CurrentChild:
           rid: -2
         m_ObserverType: 0
-    - rid: 2040359940239917148
+    - rid: 4376917865855716110
       type: {class: PerformKnockbackAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -162,10 +162,10 @@ MonoBehaviour:
         Graph:
           rid: 2040359518556389592
         m_Parent:
-          rid: 2040359940239917147
+          rid: 4376917865855716109
         Agent:
           rid: 8017305874346803535
-    - rid: 2040359940239917149
+    - rid: 4376917865855716111
       type: {class: AbortModifier, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -174,21 +174,21 @@ MonoBehaviour:
         Graph:
           rid: 2040359518556389592
         m_Parent:
-          rid: 2040359940239917147
+          rid: 4376917865855716109
         m_Child:
-          rid: 2040359940239917151
+          rid: 4376917865855716113
         m_Conditions:
-        - rid: 2040359940239917152
+        - rid: 4376917865855716114
         m_RequiresAllConditions: 0
         m_ObserverType: 0
-    - rid: 2040359940239917150
+    - rid: 4376917865855716112
       type: {class: IsKnockedBackCondition, ns: , asm: Assembly-CSharp}
       data:
         Graph:
           rid: 2040359518556389592
         agent:
           rid: 8017305874346803535
-    - rid: 2040359940239917151
+    - rid: 4376917865855716113
       type: {class: ParallelAnyComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -197,19 +197,19 @@ MonoBehaviour:
         Graph:
           rid: 2040359518556389592
         m_Parent:
-          rid: 2040359940239917149
+          rid: 4376917865855716111
         m_Children:
-        - rid: 2040359940239917153
-        - rid: 2040359940239917154
+        - rid: 4376917865855716115
+        - rid: 4376917865855716116
         m_RegisteredObservers: []
-    - rid: 2040359940239917152
+    - rid: 4376917865855716114
       type: {class: IsKnockedBackCondition, ns: , asm: Assembly-CSharp}
       data:
         Graph:
           rid: 2040359518556389592
         agent:
           rid: 8017305874346803535
-    - rid: 2040359940239917153
+    - rid: 4376917865855716115
       type: {class: MoveToAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -218,12 +218,12 @@ MonoBehaviour:
         Graph:
           rid: 2040359518556389592
         m_Parent:
-          rid: 2040359940239917151
+          rid: 4376917865855716113
         agent:
           rid: 8017305874346803535
         targetPosition:
           rid: 8017305874346803537
-    - rid: 2040359940239917154
+    - rid: 4376917865855716116
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -232,12 +232,12 @@ MonoBehaviour:
         Graph:
           rid: 2040359518556389592
         m_Parent:
-          rid: 2040359940239917151
+          rid: 4376917865855716113
         m_Children:
-        - rid: 2040359940239917155
-        - rid: 2040359940239917156
+        - rid: 4376917865855716117
+        - rid: 4376917865855716118
         m_RegisteredObservers: []
-    - rid: 2040359940239917155
+    - rid: 4376917865855716117
       type: {class: ConditionalGuardAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -246,11 +246,11 @@ MonoBehaviour:
         Graph:
           rid: 2040359518556389592
         m_Parent:
-          rid: 2040359940239917154
+          rid: 4376917865855716116
         m_Conditions:
-        - rid: 2040359940239917157
+        - rid: 4376917865855716119
         m_RequiresAllConditions: 0
-    - rid: 2040359940239917156
+    - rid: 4376917865855716118
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -259,12 +259,12 @@ MonoBehaviour:
         Graph:
           rid: 2040359518556389592
         m_Parent:
-          rid: 2040359940239917154
+          rid: 4376917865855716116
         m_Children:
-        - rid: 2040359940239917158
-        - rid: 2040359940239917159
+        - rid: 4376917865855716120
+        - rid: 4376917865855716121
         m_RegisteredObservers: []
-    - rid: 2040359940239917157
+    - rid: 4376917865855716119
       type: {class: CanAttackCondition, ns: , asm: Assembly-CSharp}
       data:
         Graph:
@@ -275,7 +275,7 @@ MonoBehaviour:
           rid: 8017305874346803536
         targetPosition:
           rid: 8017305874346803537
-    - rid: 2040359940239917158
+    - rid: 4376917865855716120
       type: {class: PerformAttackAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -284,12 +284,12 @@ MonoBehaviour:
         Graph:
           rid: 2040359518556389592
         m_Parent:
-          rid: 2040359940239917156
+          rid: 4376917865855716118
         agent:
           rid: 8017305874346803535
         attack:
           rid: 8017305874346803536
-    - rid: 2040359940239917159
+    - rid: 4376917865855716121
       type: {class: WaitAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -298,10 +298,10 @@ MonoBehaviour:
         Graph:
           rid: 2040359518556389592
         m_Parent:
-          rid: 2040359940239917156
+          rid: 4376917865855716118
         SecondsToWait:
-          rid: 2040359940239917160
-    - rid: 2040359940239917160
+          rid: 4376917865855716122
+    - rid: 4376917865855716122
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -318,7 +318,7 @@ MonoBehaviour:
         Name: Self
         m_Value: {fileID: 0}
     - rid: 8017305874346803535
-      type: {class: 'BlackboardVariable`1[[PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      type: {class: 'BlackboardVariable`1[[PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 18306783855675722463
@@ -326,7 +326,7 @@ MonoBehaviour:
         Name: SelfNpc
         m_Value: {fileID: 0}
     - rid: 8017305874346803536
-      type: {class: 'BlackboardVariable`1[[PFE.Core.Scripts.Enemy.Attacks.AttackData, PFE.Core]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      type: {class: 'BlackboardVariable`1[[PFE.Core.Fight.AttackData, PFE.Core]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 2510092791180639659
@@ -367,7 +367,7 @@ MonoBehaviour:
   - rid: 8017305874346803289
   - rid: 8017305874346803448
   - rid: 8017305874346803500
-  m_VersionTimestamp: 639286561489409426
+  m_VersionTimestamp: 639315599141324359
   m_SerializedVersion: 3
   m_DebugInfo: {fileID: 5998746931166083142}
   m_RuntimeGraph: {fileID: -2367527785642127089}
@@ -406,11 +406,11 @@ MonoBehaviour:
     Variables:
     - Name: agent
       Type:
-        m_SerializableType: PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        m_SerializableType: PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     - Name: attack
       Type:
-        m_SerializableType: PFE.Core.Scripts.Enemy.Attacks.AttackData, PFE.Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        m_SerializableType: PFE.Core.Fight.AttackData, PFE.Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
     IsPlaceholder: 0
@@ -423,7 +423,7 @@ MonoBehaviour:
     Variables:
     - Name: agent
       Type:
-        m_SerializableType: PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        m_SerializableType: PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     - Name: targetPosition
       Type:
@@ -451,7 +451,7 @@ MonoBehaviour:
     Variables:
     - Name: Agent
       Type:
-        m_SerializableType: PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        m_SerializableType: PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       Tooltip: 
     NamedChildren: []
     IsPlaceholder: 0
@@ -632,7 +632,7 @@ MonoBehaviour:
       data:
         FieldName: agent
         Type:
-          m_SerializableType: PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_SerializableType: PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         LocalValue:
           rid: 2040359523077324914
         LinkedVariable:
@@ -642,13 +642,13 @@ MonoBehaviour:
       data:
         FieldName: attackData
         Type:
-          m_SerializableType: PFE.Core.Scripts.Enemy.Attacks.AttackData, PFE.Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_SerializableType: PFE.Core.Fight.AttackData, PFE.Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         LocalValue:
           rid: 2040359523077324916
         LinkedVariable:
           rid: 2040359523077324937
     - rid: 2040359523077324914
-      type: {class: 'BlackboardVariable`1[[PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      type: {class: 'BlackboardVariable`1[[PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 0
@@ -656,7 +656,7 @@ MonoBehaviour:
         Name: 
         m_Value: {fileID: 0}
     - rid: 2040359523077324916
-      type: {class: 'BlackboardVariable`1[[PFE.Core.Scripts.Enemy.Attacks.AttackData, PFE.Core]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      type: {class: 'BlackboardVariable`1[[PFE.Core.Fight.AttackData, PFE.Core]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 0
@@ -664,7 +664,7 @@ MonoBehaviour:
         Name: 
         m_Value: {fileID: 0}
     - rid: 2040359523077324917
-      type: {class: 'TypedVariableModel`1[[PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      type: {class: 'TypedVariableModel`1[[PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
         ID:
           m_Value0: 18306783855675722463
@@ -674,7 +674,7 @@ MonoBehaviour:
         m_IsShared: 0
         m_Value: {fileID: 0}
     - rid: 2040359523077324937
-      type: {class: 'TypedVariableModel`1[[PFE.Core.Scripts.Enemy.Attacks.AttackData, PFE.Core]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      type: {class: 'TypedVariableModel`1[[PFE.Core.Fight.AttackData, PFE.Core]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
         ID:
           m_Value0: 2510092791180639659
@@ -688,7 +688,7 @@ MonoBehaviour:
       data:
         FieldName: agent
         Type:
-          m_SerializableType: PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_SerializableType: PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         LocalValue:
           rid: 2040359523077324980
         LinkedVariable:
@@ -698,13 +698,13 @@ MonoBehaviour:
       data:
         FieldName: attack
         Type:
-          m_SerializableType: PFE.Core.Scripts.Enemy.Attacks.AttackData, PFE.Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_SerializableType: PFE.Core.Fight.AttackData, PFE.Core, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         LocalValue:
           rid: 2040359523077324981
         LinkedVariable:
           rid: 2040359523077324995
     - rid: 2040359523077324980
-      type: {class: 'BlackboardVariable`1[[PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      type: {class: 'BlackboardVariable`1[[PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 0
@@ -712,7 +712,7 @@ MonoBehaviour:
         Name: 
         m_Value: {fileID: 0}
     - rid: 2040359523077324981
-      type: {class: 'BlackboardVariable`1[[PFE.Core.Scripts.Enemy.Attacks.AttackData, PFE.Core]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      type: {class: 'BlackboardVariable`1[[PFE.Core.Fight.AttackData, PFE.Core]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 0
@@ -720,7 +720,7 @@ MonoBehaviour:
         Name: 
         m_Value: {fileID: 0}
     - rid: 2040359523077324982
-      type: {class: 'TypedVariableModel`1[[PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      type: {class: 'TypedVariableModel`1[[PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
         ID:
           m_Value0: 18306783855675722463
@@ -730,7 +730,7 @@ MonoBehaviour:
         m_IsShared: 0
         m_Value: {fileID: 0}
     - rid: 2040359523077324995
-      type: {class: 'TypedVariableModel`1[[PFE.Core.Scripts.Enemy.Attacks.AttackData, PFE.Core]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      type: {class: 'TypedVariableModel`1[[PFE.Core.Fight.AttackData, PFE.Core]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
         ID:
           m_Value0: 2510092791180639659
@@ -810,7 +810,7 @@ MonoBehaviour:
       data:
         FieldName: agent
         Type:
-          m_SerializableType: PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_SerializableType: PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         LocalValue:
           rid: 2040359541226602695
         LinkedVariable:
@@ -826,7 +826,7 @@ MonoBehaviour:
         LinkedVariable:
           rid: 2040359541226602710
     - rid: 2040359541226602695
-      type: {class: 'BlackboardVariable`1[[PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      type: {class: 'BlackboardVariable`1[[PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 0
@@ -842,7 +842,7 @@ MonoBehaviour:
         Name: 
         m_Value: {x: 0, y: 0, z: 0}
     - rid: 2040359541226602697
-      type: {class: 'TypedVariableModel`1[[PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      type: {class: 'TypedVariableModel`1[[PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
         ID:
           m_Value0: 18306783855675722463
@@ -1001,13 +1001,13 @@ MonoBehaviour:
       data:
         FieldName: agent
         Type:
-          m_SerializableType: PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_SerializableType: PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         LocalValue:
           rid: 2040359541226602920
         LinkedVariable:
           rid: 2040359541226602939
     - rid: 2040359541226602920
-      type: {class: 'BlackboardVariable`1[[PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      type: {class: 'BlackboardVariable`1[[PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 0
@@ -1015,7 +1015,7 @@ MonoBehaviour:
         Name: 
         m_Value: {fileID: 0}
     - rid: 2040359541226602939
-      type: {class: 'TypedVariableModel`1[[PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      type: {class: 'TypedVariableModel`1[[PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
         ID:
           m_Value0: 18306783855675722463
@@ -1066,13 +1066,13 @@ MonoBehaviour:
       data:
         FieldName: Agent
         Type:
-          m_SerializableType: PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_SerializableType: PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         LocalValue:
           rid: 2040359541226602958
         LinkedVariable:
           rid: 2040359541226602979
     - rid: 2040359541226602958
-      type: {class: 'BlackboardVariable`1[[PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      type: {class: 'BlackboardVariable`1[[PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 0
@@ -1080,7 +1080,7 @@ MonoBehaviour:
         Name: 
         m_Value: {fileID: 0}
     - rid: 2040359541226602979
-      type: {class: 'TypedVariableModel`1[[PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      type: {class: 'TypedVariableModel`1[[PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
         ID:
           m_Value0: 18306783855675722463
@@ -1245,13 +1245,13 @@ MonoBehaviour:
       data:
         FieldName: agent
         Type:
-          m_SerializableType: PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+          m_SerializableType: PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
         LocalValue:
           rid: 8017305874346803518
         LinkedVariable:
           rid: 8017305874346803531
     - rid: 8017305874346803518
-      type: {class: 'BlackboardVariable`1[[PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      type: {class: 'BlackboardVariable`1[[PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 0
@@ -1259,7 +1259,7 @@ MonoBehaviour:
         Name: 
         m_Value: {fileID: 0}
     - rid: 8017305874346803531
-      type: {class: 'TypedVariableModel`1[[PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      type: {class: 'TypedVariableModel`1[[PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
         ID:
           m_Value0: 18306783855675722463
@@ -1311,7 +1311,7 @@ MonoBehaviour:
         Name: TargetPosition
         m_Value: {x: 0, y: 0, z: 0}
     - rid: 2040359521245200759
-      type: {class: 'BlackboardVariable`1[[PFE.Core.Scripts.Enemy.Attacks.AttackData, PFE.Core]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      type: {class: 'BlackboardVariable`1[[PFE.Core.Fight.AttackData, PFE.Core]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 2510092791180639659
@@ -1319,7 +1319,7 @@ MonoBehaviour:
         Name: AttackData
         m_Value: {fileID: 0}
     - rid: 2040359521245200840
-      type: {class: 'BlackboardVariable`1[[PFE.Gameplay.Scripts.NPCs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      type: {class: 'BlackboardVariable`1[[PFE.Gameplay.Npcs.RuntimeNpc, PFE.Gameplay]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
           m_Value0: 18306783855675722463

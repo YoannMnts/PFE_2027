@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace PFE.Editor._Project.Scripts.Editor
+namespace PFE.Editor
 {
     /// <summary>
     /// Loads a style sheet from its exact asset path

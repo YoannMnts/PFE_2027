@@ -1,15 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using Helteix.Tools.Phases;
-using PFE.Core.Scripts.Pilgrims;
-using PFE.Gameplay.Scripts.CampfireGameModes.Phases;
-using PFE.Gameplay.Scripts.NPCs;
-using PFE.Gameplay.Scripts.Players;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Splines;
+using PFE.Core.NPCs.Pilgrims;
+using PFE.Gameplay.Players;
 
-namespace PFE.Gameplay.Scripts.Pilgrims
+namespace PFE.Gameplay.Npcs.Pilgrims
 {
     public class PilgrimInstance : NpcInstance<PilgrimData>
     {

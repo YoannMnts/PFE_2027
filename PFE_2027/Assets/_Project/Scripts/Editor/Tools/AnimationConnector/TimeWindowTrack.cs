@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.AnimationConnector
+namespace PFE.Editor.Tools.AnimationConnector
 {
     // A timeline track: the bar of a TimeWindow (normalized start/end).
     // Dragging the bar moves it, dragging one of the edge handles stretches or shortens it.

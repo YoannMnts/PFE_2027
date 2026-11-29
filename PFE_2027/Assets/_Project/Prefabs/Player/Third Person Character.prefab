@@ -78,7 +78,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6129747126310287363}
-        m_TargetAssemblyTypeName: PFE.Gameplay.Scripts.Players.Default.Runtime.CharacterControllerExtension, PFE.Gameplay
+        m_TargetAssemblyTypeName: PFE.Gameplay.Players.Default.CharacterControllerExtension, PFE.Gameplay
         m_MethodName: PerformAttack
         m_Mode: 0
         m_Arguments:
@@ -94,7 +94,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6129747126310287363}
-        m_TargetAssemblyTypeName: PFE.Gameplay.Scripts.Players.Default.Runtime.CharacterControllerExtension, PFE.Gameplay
+        m_TargetAssemblyTypeName: PFE.Gameplay.Players.Default.CharacterControllerExtension, PFE.Gameplay
         m_MethodName: PerformInteract
         m_Mode: 0
         m_Arguments:
@@ -118,7 +118,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6129747126310287363}
-        m_TargetAssemblyTypeName: PFE.Gameplay.Scripts.Players.Default.Runtime.CharacterControllerExtension, PFE.Gameplay
+        m_TargetAssemblyTypeName: PFE.Gameplay.Players.Default.CharacterControllerExtension, PFE.Gameplay
         m_MethodName: PerformDash
         m_Mode: 0
         m_Arguments:
@@ -174,7 +174,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6129747126310287363}
-        m_TargetAssemblyTypeName: PFE.Gameplay.Scripts.Players.Default.Runtime.CharacterControllerExtension, PFE.Gameplay
+        m_TargetAssemblyTypeName: PFE.Gameplay.Players.Default.CharacterControllerExtension, PFE.Gameplay
         m_MethodName: PerformFocus
         m_Mode: 0
         m_Arguments:
@@ -190,7 +190,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6129747126310287363}
-        m_TargetAssemblyTypeName: PFE.Gameplay.Scripts.Players.Default.Runtime.CharacterControllerExtension, PFE.Gameplay
+        m_TargetAssemblyTypeName: PFE.Gameplay.Players.Default.CharacterControllerExtension, PFE.Gameplay
         m_MethodName: PerformSwitchFocus
         m_Mode: 0
         m_Arguments:
@@ -634,7 +634,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0683b1e5b29e4aa0a94831cbbc78e159, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Scripts.Players.Default.Runtime.CharacterControllerExtension
+  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Players.Default.CharacterControllerExtension
 --- !u!1 &6153992402919270734
 GameObject:
   m_ObjectHideFlags: 0

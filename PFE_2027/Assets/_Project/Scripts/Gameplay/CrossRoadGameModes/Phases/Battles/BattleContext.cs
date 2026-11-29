@@ -1,6 +1,7 @@
-﻿using PFE.Gameplay.Scripts.Enemy;
+﻿using PFE.Gameplay.Npcs.Enemies;
 
-namespace PFE.Gameplay.Scripts.CrossRoadGameModes.Phases
+
+namespace PFE.Gameplay.CrossRoadGameModes.Phases.Battles
 {
     public struct BattleContext
     {

@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
+using PFE.Core.ConnectAnimations;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Gameplay.ConnectAnimations
 {
     // Everything the owner of an attack needs to react to a hit
     public readonly struct HitboxHit

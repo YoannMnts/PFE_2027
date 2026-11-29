@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0eaca2135a3245f39df4ebf29d798421, type: 3}
   m_Name: Dialogue_01
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.DialogueAreaData
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.DialogueAreaData
   guidText: 9c75fe17-ee12-408e-8397-2d834f19390a
   <AreaPrefab>k__BackingField: {fileID: 3039410223625563842, guid: b06a69ef3a57ff448b90963859ad56e5, type: 3}
   <SpawnPoints>k__BackingField:

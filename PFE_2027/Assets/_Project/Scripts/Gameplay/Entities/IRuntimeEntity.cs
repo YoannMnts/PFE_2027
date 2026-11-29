@@ -1,7 +1,9 @@
-using PFE.Core.Scripts.ECS;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
+using PFE.Core.ECS;
+using PFE.Gameplay.CrossRoadGameModes;
 
-namespace PFE.Gameplay.Scripts.Entities
+
+
+namespace PFE.Gameplay.Entities
 {
     public interface IRuntimeEntity
     {

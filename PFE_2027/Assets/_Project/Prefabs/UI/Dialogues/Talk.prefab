@@ -63,7 +63,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6a06a2e44e854bc4a85146e0de071283, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Scripts.CampfireGameModes.Phases.TalkPhaseUI
+  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues.Talks.TalkPhaseUI
   <OnPhaseBeginUnityEvent>k__BackingField:
     m_PersistentCalls:
       m_Calls: []

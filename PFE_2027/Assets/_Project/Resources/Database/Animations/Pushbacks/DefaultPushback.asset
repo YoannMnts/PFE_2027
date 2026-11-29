@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 036dcd0aac824ef99c93f5bd87dc77c1, type: 3}
   m_Name: DefaultPushback
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Fight.Pushbacks.DefaultPushbackData
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Fight.Pushbacks.DefaultPushbackData
   guidText: c167e559-18ae-4b50-8f54-69d4800ceece
   <AnimationClip>k__BackingField: {fileID: 7400000, guid: ce0f42c9c3da61b409403ae249e41472, type: 2}
   flags:
@@ -55,7 +55,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 4376917799354237046
-      type: {class: Hitbox, ns: PFE.Core.Scripts.Enemy.Attacks, asm: PFE.Core}
+      type: {class: Hitbox, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:
         <Window>k__BackingField:
           <Start>k__BackingField: 0

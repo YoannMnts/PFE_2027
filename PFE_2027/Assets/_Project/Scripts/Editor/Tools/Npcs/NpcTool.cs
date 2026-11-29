@@ -3,7 +3,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.Npcs
+namespace PFE.Editor.Tools.Npcs
 {
     // Npc tab: one sub-tab per NPC family (Enemy, Pilgrim), each listing its data assets. "+ New" scaffolds a whole
     // new NPC type: its data class, its behaviour class (mapper) and its data asset.

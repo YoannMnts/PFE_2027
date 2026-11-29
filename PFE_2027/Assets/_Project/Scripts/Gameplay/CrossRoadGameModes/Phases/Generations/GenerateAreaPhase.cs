@@ -1,8 +1,9 @@
 ﻿using Helteix.Tools.Phases;
-using PFE.Core.Scripts.Area;
-using PFE.Gameplay.Scripts.RoadSystem;
+using PFE.Core.Area;
+using PFE.Gameplay.Areas;
 
-namespace PFE.Gameplay.Scripts.CrossRoadGameModes.Phases
+
+namespace PFE.Gameplay.CrossRoadGameModes.Phases.Generations
 {
     // The result is the instantiated map, then passed to the GenerateNpcPhase.
     public class GenerateAreaPhase : PhaseCompletionSource<IRuntimeArea>

@@ -1,7 +1,7 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace PFE.Gameplay.Scripts.Players.Default.Runtime
+namespace PFE.Gameplay.Players.Default
 {
     public partial class RuntimeDefaultPlayer
     {

@@ -1,4 +1,4 @@
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Core.ConnectAnimations
 {
     // Flag active only while the normalized clip time is inside its Window (Hitbox, Combo, Displacement...)
     public interface ITimedFlag : IAnimationFlag

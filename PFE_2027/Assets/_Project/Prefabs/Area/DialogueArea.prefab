@@ -440,7 +440,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!4 &5137977847773222125 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2341675004179959088, guid: 1808598842ce7bb48bf8bb5fbebeb1b2, type: 3}

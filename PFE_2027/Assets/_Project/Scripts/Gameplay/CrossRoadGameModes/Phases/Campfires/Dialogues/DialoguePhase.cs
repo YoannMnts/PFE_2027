@@ -1,18 +1,16 @@
-using System.Collections.Generic;
 using System.Threading;
 using Helteix.ChanneledProperties;
 using Helteix.ChanneledProperties.Priorities;
 using Helteix.Tools.Phases;
-using PFE.Core.Scripts;
-using PFE.Core.Scripts.Area;
-using PFE.Core.Scripts.Dialogues;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases;
-using PFE.Gameplay.Scripts.Players;
-using PFE.Gameplay.Scripts.RoadSystem;
 using UnityEngine;
+using PFE.Core.Area;
+using PFE.Core.Dialogues;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Generations;
+using PFE.Gameplay.Areas;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues.Choices;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues.Talks;
 
-namespace PFE.Gameplay.Scripts.CampfireGameModes.Phases
+namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues
 {
     public class DialoguePhase : Phase<bool>
     {

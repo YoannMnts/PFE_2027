@@ -1,9 +1,9 @@
 ﻿using Helteix.Tools.Phases;
-using PFE.Core.Scripts.GameSettings;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
+using PFE.Core.GameSettings;
 
-namespace PFE.Gameplay.Scripts.BulletTimes
+namespace PFE.Gameplay.BulletTimes
 {
     public static partial class TimeScaleManager
     {

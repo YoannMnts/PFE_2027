@@ -1374,7 +1374,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fc84c33e90d346c18d68b5d7595f7d44, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.PlayerSpawn
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.PlayerSpawn
 --- !u!1001 &4014581288014887129
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1451,7 +1451,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!1001 &7031170153920088580
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1523,7 +1523,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!4 &4750436701622667060 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2341675004179959088, guid: 1808598842ce7bb48bf8bb5fbebeb1b2, type: 3}
@@ -1596,7 +1596,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!4 &4961509222510999205 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2341675004179959088, guid: 1808598842ce7bb48bf8bb5fbebeb1b2, type: 3}
@@ -1735,7 +1735,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!4 &5932488247127012017 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2341675004179959088, guid: 1808598842ce7bb48bf8bb5fbebeb1b2, type: 3}

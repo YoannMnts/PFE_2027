@@ -1,25 +1,18 @@
 using System.Collections.Generic;
 using System.Threading;
 using Eflatun.SceneReference;
-using Helteix.ChanneledProperties.Formulas;
-using Helteix.Tools.Phases;
-using PFE.Core.Scripts;
-using PFE.Core.Scripts.Area;
-using PFE.Core.Scripts.DataMapping;
-using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.GameModes;
-using PFE.Core.Scripts.GameSettings;
-using PFE.Gameplay.Scripts.CampfireGameModes.Phases;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases.Campfires;
-using PFE.Gameplay.Scripts.NPCs;
-using PFE.Gameplay.Scripts.Players;
-using PFE.Gameplay.Scripts.Players.Default;
-using PFE.Gameplay.Scripts.RoadSystem;
 using UnityEngine;
 using UnityEngine.Pool;
+using PFE.Core;
+using PFE.Core.Area;
+using PFE.Core.ECS;
+using PFE.Core.GameModes;
+using PFE.Core.GameSettings;
+using PFE.Gameplay.Npcs;
+using PFE.Gameplay.Players;
+using PFE.Gameplay.Players.Default;
 
-namespace PFE.Gameplay.Scripts.CrossRoadGameModes
+namespace PFE.Gameplay.CrossRoadGameModes
 {
     public class CrossRoadGameMode :  GameMode<bool>
     {

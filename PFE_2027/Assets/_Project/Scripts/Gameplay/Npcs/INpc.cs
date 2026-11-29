@@ -1,11 +1,11 @@
 ﻿using PFE.Core.Scripts.DataMapping.Attributes;
 using PFE.Core.Scripts.DataMapping.Interfaces;
-using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.NPCs;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
 using UnityEngine;
+using PFE.Core.ECS;
+using PFE.Core.NPCs;
+using PFE.Gameplay.CrossRoadGameModes;
 
-namespace PFE.Gameplay.Scripts.NPCs
+namespace PFE.Gameplay.Npcs
 {
     // Single mapper domain for every NPC -> generates INpcContainer
     [GenerateContainer]

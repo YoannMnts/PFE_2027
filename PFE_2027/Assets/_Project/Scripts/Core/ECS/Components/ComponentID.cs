@@ -1,4 +1,4 @@
-namespace PFE.Core.Scripts.ECS
+namespace PFE.Core.ECS
 {
     public class ComponentID<T> where T : struct, IEntityComponent
     {

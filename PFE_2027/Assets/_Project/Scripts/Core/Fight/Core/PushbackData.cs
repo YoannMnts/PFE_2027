@@ -1,9 +1,11 @@
-using PFE.Core.Scripts.Curves;
+
 using Sirenix.OdinInspector;
 using UnityEngine;
-using UnityEngine.Serialization;
+using PFE.Core.Curves;
+using PFE.Core.ConnectAnimations;
+using PFE.Core.Fight.Pushbacks;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Core.Fight
 {
     public abstract class PushbackData : AnimationData
     {

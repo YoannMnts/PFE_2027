@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
-using PFE.Core.Scripts.Databases;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using PFE.Core.Databases;
 using Transform = UnityEngine.Transform;
 
-namespace PFE.Core.Scripts.Area
+namespace PFE.Core.Area
 {
     public class AreaData : GameDatabaseObject, IAreaData
     {

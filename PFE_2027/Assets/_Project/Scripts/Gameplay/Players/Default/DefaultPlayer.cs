@@ -1,11 +1,9 @@
 using System;
-using Helteix.ChanneledProperties;
-using Helteix.ChanneledProperties.Formulas;
 using Helteix.ChanneledProperties.Priorities;
-using PFE.Core.Scripts.Players;
 using UnityEngine;
+using PFE.Core.Players;
 
-namespace PFE.Gameplay.Scripts.Players.Default
+namespace PFE.Gameplay.Players.Default
 {
     public class DefaultPlayer : IPlayer, IDisposable
     {

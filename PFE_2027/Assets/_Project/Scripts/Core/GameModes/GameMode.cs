@@ -1,7 +1,8 @@
 ﻿using Helteix.Tools.Phases;
-using PFE.Core.Scripts.Area;
+using PFE.Core.Area;
 
-namespace PFE.Core.Scripts.GameModes
+
+namespace PFE.Core.GameModes
 {
     public interface IGameMode : IPhase
     {

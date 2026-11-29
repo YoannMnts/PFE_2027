@@ -1,13 +1,13 @@
 using System.Collections.Generic;
-using PFE.Core.Scripts.Area;
-using PFE.Editor._Project.Scripts.Editor.DatabaseBrowser;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
+using PFE.Core.Area;
+using PFE.Editor.DatabaseBrowser;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools
+namespace PFE.Editor.Tools
 {
     /// <summary>
     /// Area tab: list of AreaData (like the Enemy tab) + "Edit Prefab" button on the selected area.

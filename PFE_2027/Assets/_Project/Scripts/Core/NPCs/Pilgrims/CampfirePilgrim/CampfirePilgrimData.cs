@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace PFE.Core.Scripts.Pilgrims
+namespace PFE.Core.NPCs.Pilgrims
 {
     // Data of the CampfirePilgrim pilgrim: only what is specific to it (shared fields live in PilgrimData / NpcData)
     [CreateAssetMenu(menuName = "PFE/Npcs/Pilgrims/Campfire Pilgrim", fileName = "CampfirePilgrim")]

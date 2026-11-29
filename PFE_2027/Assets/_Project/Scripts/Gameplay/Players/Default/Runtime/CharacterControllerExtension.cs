@@ -1,8 +1,8 @@
-using PFE.Utilities.Scripts.Timers;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace PFE.Gameplay.Scripts.Players.Default.Runtime
+namespace PFE.Gameplay.Players.Default
 {
     public class CharacterControllerExtension : MonoBehaviour
     {

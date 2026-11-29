@@ -1,8 +1,10 @@
-using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.NPCs;
-using PFE.Core.Scripts.Pilgrims;
+using PFE.Core.ECS;
+using PFE.Core.NPCs;
+using PFE.Core.NPCs.Pilgrims;
 
-namespace PFE.Gameplay.Scripts.Components
+
+
+namespace PFE.Gameplay.Entities
 {
     public struct PilgrimTagComponent : IEntityComponent
     {

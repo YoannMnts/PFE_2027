@@ -1,10 +1,11 @@
-﻿using PFE.Core.Scripts.Area;
+﻿
 using PFE.Core.Scripts.DataMapping.Attributes;
 using PFE.Core.Scripts.DataMapping.Interfaces;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
 using UnityEngine;
+using PFE.Core.Area;
+using PFE.Gameplay.CrossRoadGameModes;
 
-namespace PFE.Gameplay.Scripts.RoadSystem
+namespace PFE.Gameplay.Areas
 {
     [GenerateContainer]
     public interface IArea<in TData> : IBehaviour<TData> where TData : IAreaData

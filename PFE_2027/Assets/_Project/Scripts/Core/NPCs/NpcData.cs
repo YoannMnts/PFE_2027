@@ -1,9 +1,11 @@
-﻿using PFE.Core.Scripts.Databases;
-using PFE.Core.Scripts.Enemy.Attacks;
+﻿
+
 using Sirenix.OdinInspector;
 using UnityEngine;
+using PFE.Core.Databases;
+using PFE.Core.Fight;
 
-namespace PFE.Core.Scripts.NPCs
+namespace PFE.Core.NPCs
 {
     // Common base so any NPC data can be referenced from a serialized field (SpawnPoint...)
     public abstract class NpcData : GameDatabaseObject, INpcData

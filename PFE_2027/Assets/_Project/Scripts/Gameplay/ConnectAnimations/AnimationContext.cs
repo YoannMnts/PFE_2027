@@ -1,6 +1,8 @@
-using PFE.Gameplay.Scripts.Animations;
+using PFE.Gameplay.Animations;
+using PFE.Core.ConnectAnimations;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+
+namespace PFE.Gameplay.ConnectAnimations
 {
     // Called once when a timed flag's window opens: the flag and the real duration of its window in seconds
     public delegate void WindowEnterHandler(ITimedFlag flag, float duration);

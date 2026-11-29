@@ -2,7 +2,7 @@
 using UnityEngine.Animations;
 using UnityEngine.Playables;
 
-namespace PFE.Gameplay.Scripts.Animations
+namespace PFE.Gameplay.Animations
 {
     // Plays action clips (attacks, pushbacks...) on top of the locomotion controller, without any state in the
     // Animator. A PlayableGraph mixes the controller (input 0) with two action slots (inputs 1 and 2): a new

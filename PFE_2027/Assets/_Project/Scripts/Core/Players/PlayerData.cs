@@ -1,10 +1,12 @@
-﻿using PFE.Core.Scripts.Databases;
-using PFE.Core.Scripts.Enemy.Attacks.BasicAttacks;
-using PFE.Core.Scripts.Fight.Dashes;
+﻿
+
 using Sirenix.OdinInspector;
 using UnityEngine;
+using PFE.Core.Databases;
+using PFE.Core.Fight.BasicAttacks;
+using PFE.Core.Fight.Dashes;
 
-namespace PFE.Core.Scripts.Players
+namespace PFE.Core.Players
 {
     // Stats of a playable character. The game mode gives it to the player when creating it,
     // GameMetricsSettings only references the default one.

@@ -1,7 +1,6 @@
 using System;
-using UnityEngine;
 
-namespace PFE.Core.Scripts.ECS
+namespace PFE.Core.ECS
 {
     public static class ComponentRegistry
     {

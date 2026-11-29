@@ -1,9 +1,10 @@
-using PFE.Gameplay.Scripts.NPCs;
+
 using System;
 using Unity.Behavior;
 using UnityEngine;
 using Action = Unity.Behavior.Action;
 using Unity.Properties;
+using PFE.Gameplay.Npcs;
 
 [Serializable, GeneratePropertyBag]
 [NodeDescription(name: "PerformKnockback", story: "[Agent] takes Knockback", category: "Action", id: "33a2a8a3d88fea10c89873049f0d99de")]

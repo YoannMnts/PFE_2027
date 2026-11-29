@@ -1,12 +1,10 @@
 ﻿using System.Collections.Generic;
-using System.Threading;
 using Helteix.ChanneledProperties;
 using Helteix.Tools.Phases;
-using PFE.Gameplay.Scripts.Pilgrims;
-using PFE.Gameplay.Scripts.Players;
-using UnityEngine;
+using PFE.Gameplay.Npcs.Pilgrims;
+using PFE.Gameplay.Players;
 
-namespace PFE.Gameplay.Scripts.CrossRoadGameModes.Phases
+namespace PFE.Gameplay.CrossRoadGameModes.Phases.Battles
 {
     public class ProtectPilgrimPhase : PhaseCompletionSource<bool>
     {

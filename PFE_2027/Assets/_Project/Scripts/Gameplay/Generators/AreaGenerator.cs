@@ -1,15 +1,13 @@
 ﻿using Helteix.ChanneledProperties.Priorities;
-using Helteix.Singletons.SceneServices;
 using Helteix.Tools;
 using Helteix.Tools.Phases;
-using PFE.Core.Audio;
-using PFE.Core.Scripts;
-using PFE.Core.Scripts.DataMapping;
-using PFE.Core.Scripts.GameSettings;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases;
 using UnityEngine;
+using PFE.Core;
+using PFE.Core.GameSettings;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Generations;
+using PFE.Gameplay.Areas;
 
-namespace PFE.Gameplay.Scripts.RoadSystem
+namespace PFE.Gameplay.Generators
 {
     public class AreaGenerator : MonoBehaviour, IPhaseListener<GenerateAreaPhase>, IPhaseListener<CleanupPhase>
     {

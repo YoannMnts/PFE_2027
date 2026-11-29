@@ -6,7 +6,7 @@ using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace PFE.Editor._Project.Scripts.Editor.DatabaseBrowser
+namespace PFE.Editor.DatabaseBrowser
 {
     /// <summary>
     /// Reusable view: searchable list of the assets of a given ScriptableObject type,

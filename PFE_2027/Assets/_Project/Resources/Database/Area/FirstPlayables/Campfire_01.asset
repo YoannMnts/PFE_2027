@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 959341926c9c485ab9e90f045ca63535, type: 3}
   m_Name: Campfire_01
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.CampfireAreaData
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.CampfireAreaData
   guidText: 0477f504-032e-4356-a26f-fc2ac0a12e1e
   <AreaPrefab>k__BackingField: {fileID: 445048088128476998, guid: 1e050572e92b671449b2a7b7114f7808, type: 3}
   <SpawnPoints>k__BackingField:

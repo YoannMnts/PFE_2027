@@ -386,7 +386,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9a74f27383e444238f8eb045722f005b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Debugging::PFE.Debugging._Project.Scripts.Debugging.BattleToCampTransition
+  m_EditorClassIdentifier: PFE.Debugging::PFE.Debugging.BattleToCampTransition
 --- !u!65 &-5039913530745175747
 BoxCollider:
   m_ObjectHideFlags: 0

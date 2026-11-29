@@ -1,9 +1,8 @@
 using System;
-using PFE.Core.Scripts.Enemy.Attacks;
-using PFE.Gameplay.Scripts.NPCs;
 using Unity.Behavior;
-using Unity.VisualScripting;
 using UnityEngine;
+using PFE.Core.Fight;
+using PFE.Gameplay.Npcs;
 
 [Serializable, Unity.Properties.GeneratePropertyBag]
 [Condition

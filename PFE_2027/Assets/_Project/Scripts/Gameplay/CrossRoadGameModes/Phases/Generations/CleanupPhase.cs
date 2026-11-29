@@ -1,9 +1,6 @@
-﻿using System.Threading;
-using Helteix.Tools.Phases;
-using PFE.Gameplay.Scripts.NPCs;
-using UnityEngine;
+﻿using Helteix.Tools.Phases;
 
-namespace PFE.Gameplay.Scripts.CrossRoadGameModes.Phases
+namespace PFE.Gameplay.CrossRoadGameModes.Phases.Generations
 {
     //a faire sauter => pas de clear des instance mais clear des runtimes 
     // a faire dans le NpcGenerator

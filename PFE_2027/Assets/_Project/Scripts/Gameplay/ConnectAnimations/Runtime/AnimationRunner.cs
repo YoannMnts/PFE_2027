@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using PFE.Core.Scripts.Fight.Charges;
-using PFE.Gameplay.Scripts.Animations;
-using PFE.Gameplay.Scripts.BulletTimes;
 using UnityEngine;
-using UnityEngine.Pool;
+using PFE.Core.Fight.Charges;
+using PFE.Gameplay.Animations;
+using PFE.Core.ConnectAnimations;
+using PFE.Core;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Gameplay.ConnectAnimations
 {
     public class AnimationRunner
     {

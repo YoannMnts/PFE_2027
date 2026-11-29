@@ -133,7 +133,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 256b0034e48b45be9ff4efd5d518d2b2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Scripts.CampfireGameModes.Phases.ChoiceUIItem
+  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues.Choices.ChoiceUIItem
   choiceButton: {fileID: 4834128841131827800}
   choiceText: {fileID: 1571409261190014806}
 --- !u!1 &6605574853882999043

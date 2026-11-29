@@ -1,9 +1,8 @@
-﻿using System;
-using Helteix.Tools.Phases;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases;
+﻿using Helteix.Tools.Phases;
 using UnityEngine;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Battles;
 
-namespace PFE.Debugging._Project.Scripts.Debugging
+namespace PFE.Debugging
 {
     public class BattleToCampTransition : MonoBehaviour, 
         IPhaseListener<ProtectPilgrimPhase>

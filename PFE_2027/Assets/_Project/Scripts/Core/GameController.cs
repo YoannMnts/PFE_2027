@@ -1,10 +1,10 @@
 ﻿using PFE.Core.Audio;
-using PFE.Core.Scripts.Databases;
-using PFE.Core.Scripts.GameModes;
-using PFE.Core.Scripts.GameSettings;
 using UnityEngine;
+using PFE.Core.Databases;
+using PFE.Core.GameModes;
+using PFE.Core.GameSettings;
 
-namespace PFE.Core.Scripts
+namespace PFE.Core
 {
     public static class GameController
     {

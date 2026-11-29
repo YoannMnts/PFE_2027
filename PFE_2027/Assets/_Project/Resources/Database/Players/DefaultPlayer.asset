@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cec27d0557720784cafd6ee0823836dd, type: 3}
   m_Name: DefaultPlayer
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Players.PlayerData
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Players.PlayerData
   guidText: 12f3dca8-85c2-4226-a058-241f4e8511ea
   <MaxHealth>k__BackingField: 100
   <FocusRadius>k__BackingField: 10

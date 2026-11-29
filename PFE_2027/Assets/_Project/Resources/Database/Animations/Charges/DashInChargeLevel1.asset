@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b4e68a9f92e64a640a4911900b2f5505, type: 3}
   m_Name: DashInChargeLevel1
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Fight.Charges.ChargeData
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Fight.Charges.ChargeData
   guidText: 4ef0146a-809e-49cf-a2e0-df8f46669cac
   <AnimationClip>k__BackingField: {fileID: 7400000, guid: 3e95c9d9e7705ae4388f163985a304ef, type: 2}
   flags:
@@ -24,15 +24,15 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 4376917797697486939
-      type: {class: LoopAnimation, ns: PFE.Core.Scripts.Enemy.Attacks, asm: PFE.Core}
+      type: {class: LoopAnimation, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data: 
     - rid: 4376917799354237103
-      type: {class: MovementLock, ns: PFE.Core.Scripts.Enemy.Attacks, asm: PFE.Core}
+      type: {class: MovementLock, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:
         <Window>k__BackingField:
           <Start>k__BackingField: 0
           <End>k__BackingField: 1
     - rid: 4376917844571979776
-      type: {class: ChargeTime, ns: PFE.Core.Scripts.Enemy.Attacks, asm: PFE.Core}
+      type: {class: ChargeTime, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:
         <Duration>k__BackingField: 1

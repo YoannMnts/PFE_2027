@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace PFE.Editor._Project.Scripts.Editor
+namespace PFE.Editor
 {
     /// <summary>
     /// Static pub/sub bus letting PfeEditorWindow tabs talk to each other

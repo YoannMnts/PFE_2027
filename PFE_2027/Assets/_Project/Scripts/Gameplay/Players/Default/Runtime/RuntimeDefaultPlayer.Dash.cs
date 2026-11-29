@@ -1,16 +1,11 @@
-using System;
-using Helteix.ChanneledProperties.Priorities;
-using Helteix.Tools.Phases;
-using PFE.Core.Scripts.Enemy.Attacks;
-using PFE.Core.Scripts.Fight.Charges;
-using PFE.Core.Scripts.Fight.Dashes;
-using PFE.Gameplay.Scripts.BulletTimes;
-using PFE.Gameplay.Scripts.Enemy.Runtime;
-using PFE.Gameplay.Scripts.NPCs;
-using Sirenix.OdinInspector;
 using UnityEngine;
+using PFE.Core.ConnectAnimations;
+using PFE.Gameplay.ConnectAnimations;
+using PFE.Core.Fight.Dashes;
+using PFE.Gameplay.BulletTimes;
+using PFE.Gameplay.Npcs.Enemies;
 
-namespace PFE.Gameplay.Scripts.Players.Default.Runtime
+namespace PFE.Gameplay.Players.Default
 {
     // Dash: plays its DashData through the AnimationRunner like an attack. The movement comes from its Displacement
     // flag (RuntimeDefaultPlayer.Displacement), a Combo flag can chain it into an attack.

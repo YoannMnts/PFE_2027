@@ -1,13 +1,12 @@
 ﻿using System.Collections.Generic;
-using PFE.Core.Scripts.Enemy;
-using PFE.Core.Scripts.NPCs;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using PFE.Core.NPCs;
 #if UNITY_EDITOR
 using Sirenix.OdinInspector.Editor;
 #endif
 
-namespace PFE.Core.Scripts.Area
+namespace PFE.Core.Area
 {
     [System.Serializable]
     public struct SpawnPoint

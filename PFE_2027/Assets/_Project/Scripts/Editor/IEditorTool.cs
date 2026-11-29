@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace PFE.Editor._Project.Scripts.Editor
+namespace PFE.Editor
 {
     public interface IEditorTool
     {

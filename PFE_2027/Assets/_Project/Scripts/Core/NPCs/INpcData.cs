@@ -1,7 +1,7 @@
 ﻿using PFE.Core.Scripts.DataMapping.Interfaces;
 using UnityEngine;
 
-namespace PFE.Core.Scripts.NPCs
+namespace PFE.Core.NPCs
 {
     // Root of the INpc mapper domain: every NPC data (enemy, pilgrim...) goes through it
     public interface INpcData : IData

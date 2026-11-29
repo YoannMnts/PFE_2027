@@ -193,7 +193,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!1001 &564436948404993215
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -266,7 +266,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fc84c33e90d346c18d68b5d7595f7d44, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.PlayerSpawn
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.PlayerSpawn
 --- !u!1001 &928207342923189789
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -343,7 +343,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!1001 &3066111096447793283
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -420,7 +420,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!1001 &3097061150063820677
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -497,7 +497,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!1001 &3220911813290909480
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -570,7 +570,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!1001 &3262944637940106482
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -647,7 +647,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!1001 &4057941200083533801
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -724,7 +724,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!1001 &4781131598935623183
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -796,7 +796,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!4 &7072534714669255487 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2341675004179959088, guid: 1808598842ce7bb48bf8bb5fbebeb1b2, type: 3}
@@ -873,7 +873,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!4 &7345428164907116462 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2341675004179959088, guid: 1808598842ce7bb48bf8bb5fbebeb1b2, type: 3}
@@ -950,7 +950,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!4 &7489520998740642593 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2341675004179959088, guid: 1808598842ce7bb48bf8bb5fbebeb1b2, type: 3}
@@ -1027,7 +1027,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55ae8a9738d5584409c402ed23466295, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.Area.SpawnAnchor
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.SpawnAnchor
 --- !u!4 &7607927857327550605 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2341675004179959088, guid: 1808598842ce7bb48bf8bb5fbebeb1b2, type: 3}

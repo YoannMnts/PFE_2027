@@ -1,10 +1,11 @@
-﻿using PFE.Core.Scripts.Area;
-using PFE.Gameplay.Scripts.Players.Default;
+﻿
+
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Splines;
+using PFE.Core.Area;
 
-namespace PFE.Gameplay.Scripts.RoadSystem
+namespace PFE.Gameplay.Areas
 {
     public class RuntimeArea : MonoBehaviour, IRuntimeArea
     {

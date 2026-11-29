@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Core.Fight.Pushbacks
 {
     // Cone used to bend a knockback toward the NPC closest to its axis ("knockback into knockback").
     // Shared asset: several PushbackData can use the same cone.

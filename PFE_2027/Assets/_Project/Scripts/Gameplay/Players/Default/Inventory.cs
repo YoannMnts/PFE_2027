@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace PFE.Gameplay.Scripts.Players.Default
+namespace PFE.Gameplay.Players.Default
 {
     public class Inventory
     {

@@ -1,8 +1,10 @@
-﻿using PFE.Core.Scripts.Enemy.Attacks;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
-using UnityEngine.AI;
+﻿
 
-namespace PFE.Gameplay.Scripts.NPCs
+using UnityEngine.AI;
+using PFE.Gameplay.ConnectAnimations;
+using PFE.Gameplay.CrossRoadGameModes;
+
+namespace PFE.Gameplay.Npcs
 {
     public interface IRuntimeNpc : IDamageable
     {

@@ -1,8 +1,9 @@
-﻿using PFE.Core.Scripts.Enemy.Attacks;
+﻿
 using Sirenix.OdinInspector;
 using UnityEngine;
+using PFE.Core.ConnectAnimations;
 
-namespace PFE.Core.Scripts.Fight.Charges
+namespace PFE.Core.Fight.Charges
 {
     // One level of a charge (ChargeUp flag), played by the AnimationRunner while the input is held.
     // Releasing the input while it plays brings out its Release: what you see is what comes out.

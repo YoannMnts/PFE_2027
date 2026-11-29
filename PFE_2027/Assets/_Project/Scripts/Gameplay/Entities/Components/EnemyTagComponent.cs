@@ -1,8 +1,10 @@
-using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.Enemy;
-using PFE.Core.Scripts.NPCs;
+using PFE.Core.ECS;
+using PFE.Core.NPCs.Enemy;
+using PFE.Core.NPCs;
 
-namespace PFE.Gameplay.Scripts.Components
+
+
+namespace PFE.Gameplay.Entities
 {
     public struct EnemyTagComponent : IEntityComponent
     {

@@ -1,7 +1,7 @@
 ﻿using System;
 using Helteix.Tools.Phases;
 
-namespace PFE.Core.Scripts.GameModes
+namespace PFE.Core.GameModes
 {
     public class GameModeController
     {

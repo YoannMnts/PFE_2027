@@ -1,24 +1,16 @@
 ﻿using System;
-using Helteix.ChanneledProperties;
-using Helteix.ChanneledProperties.Conditions;
-using Helteix.ChanneledProperties.Priorities;
 using Helteix.Tools.Phases;
-using PFE.Core.Scripts.Pilgrims;
-using PFE.Gameplay.Scripts.BulletTimes;
-using PFE.Gameplay.Scripts.CampfireGameModes.Phases;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases.Campfires;
-using PFE.Gameplay.Scripts.Interactions;
-using PFE.Gameplay.Scripts.NPCs;
-using PFE.Gameplay.Scripts.Players.Default.Runtime;
 using Sirenix.OdinInspector;
 using Unity.Cinemachine;
 using UnityEngine;
-using UnityEngine.AI;
-using UnityEngine.Serialization;
+using PFE.Core.NPCs.Pilgrims;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues;
+using PFE.Gameplay.CrossRoadGameModes;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Battles;
+using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires;
+using PFE.Gameplay.Interactions;
 
-namespace PFE.Gameplay.Scripts.Pilgrims
+namespace PFE.Gameplay.Npcs.Pilgrims
 {
     public class RuntimePilgrim : RuntimeNpc<PilgrimInstance, PilgrimData>, IInteractable,
         IPhaseListener<ProtectPilgrimPhase>, 

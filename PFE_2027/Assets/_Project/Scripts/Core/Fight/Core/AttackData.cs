@@ -1,11 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using PFE.Core.Scripts.Databases;
-using PFE.Core.Scripts.DataMapping.Interfaces;
+﻿using PFE.Core.Scripts.DataMapping.Interfaces;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using PFE.Core.ConnectAnimations;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Core.Fight
 {
     public abstract class AttackData : AnimationData, IData
     {

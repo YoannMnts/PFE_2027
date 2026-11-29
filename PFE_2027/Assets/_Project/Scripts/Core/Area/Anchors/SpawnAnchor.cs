@@ -1,7 +1,7 @@
 ﻿using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace PFE.Core.Scripts.Area
+namespace PFE.Core.Area
 {
     /// <summary>
     /// Spawn marker placed in a map prefab (the "where"). No runtime logic:

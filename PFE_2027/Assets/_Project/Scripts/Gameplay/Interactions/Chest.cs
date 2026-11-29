@@ -1,8 +1,4 @@
-﻿using Helteix.ChanneledProperties;
-using Helteix.ChanneledProperties.Conditions;
-using UnityEngine;
-
-namespace PFE.Gameplay.Scripts.Interactions
+﻿namespace PFE.Gameplay.Interactions
 {
     public class Chest
     {

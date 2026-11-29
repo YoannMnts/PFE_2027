@@ -1,4 +1,4 @@
-﻿namespace PFE.Core.Scripts.Enemy.Attacks
+﻿namespace PFE.Core.ConnectAnimations
 {
     public enum HitboxShape
     {

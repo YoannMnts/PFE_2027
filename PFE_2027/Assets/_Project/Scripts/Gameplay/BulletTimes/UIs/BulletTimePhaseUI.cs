@@ -1,10 +1,9 @@
-﻿using System;
-using Helteix.Tools.Phases;
+﻿using Helteix.Tools.Phases;
 using Helteix.Tools.Phases.Listeners;
-using PFE.Utilities.Scripts;
 using UnityEngine;
+using PFE.Utilities;
 
-namespace PFE.Gameplay.Scripts.BulletTimes.UIs
+namespace PFE.Gameplay.BulletTimes
 {
     public class BulletTimePhaseUI : MonoPhaseListener<BulletTimePhase>
     {

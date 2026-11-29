@@ -1,12 +1,11 @@
 using Helteix.ChanneledProperties;
 using Helteix.ChanneledProperties.Priorities;
-using PFE.Core.Scripts.Enemy.Attacks;
 using PrimeTween;
 using Sirenix.OdinInspector;
 using TraversalPro;
 using UnityEngine;
 
-namespace PFE.Gameplay.Scripts.Players.Default.Runtime
+namespace PFE.Gameplay.Players.Default
 {
     // The mesh faces where the player WANTS to go (move input), not where it actually goes:
     // at the leash edge the velocity is bent along the circle, the input is not.

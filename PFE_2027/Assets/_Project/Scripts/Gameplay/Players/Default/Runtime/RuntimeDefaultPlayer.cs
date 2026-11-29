@@ -1,18 +1,12 @@
-﻿using System;
-using Helteix.ChanneledProperties;
-using Helteix.ChanneledProperties.Priorities;
-using Helteix.Tools.Phases;
-using PFE.Core.Scripts.Enemy.Attacks;
-using PFE.Core.Scripts.GameSettings;
-using PFE.Gameplay.Scripts.BulletTimes;
-using PFE.Gameplay.Scripts.Players.Runtime;
-using PFE.Utilities.Scripts.Timers;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
 using TraversalPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using PFE.Core.ConnectAnimations;
+using PFE.Gameplay.ConnectAnimations;
+using PFE.Gameplay.BulletTimes;
 
-namespace PFE.Gameplay.Scripts.Players.Default.Runtime
+namespace PFE.Gameplay.Players.Default
 {
     public partial class RuntimeDefaultPlayer : RuntimePlayer<DefaultPlayer>
     {

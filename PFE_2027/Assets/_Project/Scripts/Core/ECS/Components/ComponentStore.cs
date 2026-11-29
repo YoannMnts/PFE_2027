@@ -1,6 +1,4 @@
-using System;
-
-namespace PFE.Core.Scripts.ECS
+namespace PFE.Core.ECS
 {
     public sealed class ComponentStore<TComponent> : SparseSet<TComponent>, IComponentStore 
         where TComponent : struct, IEntityComponent

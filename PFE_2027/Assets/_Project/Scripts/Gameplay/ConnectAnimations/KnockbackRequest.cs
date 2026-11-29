@@ -1,7 +1,8 @@
-﻿using PFE.Gameplay.Scripts.NPCs;
+﻿
 using UnityEngine;
+using PFE.Gameplay.Npcs;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Gameplay.ConnectAnimations
 {
     // What the hitter sends to the target: where, how hard, and who sends it. No meters here: the target decides
     // how far a hit sends it (RuntimeNpc.KnockbackDistance).

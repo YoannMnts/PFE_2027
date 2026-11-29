@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c2e354dfdf100c840bf58624d6cdbe8e, type: 3}
   m_Name: GameSceneSettings
-  m_EditorClassIdentifier: PFE.Core::PFE.Core.Scripts.GameSettings.GameSceneSettings
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.GameSettings.GameSceneSettings
   <MainMenu>k__BackingField:
     asset: {fileID: 0}
     guid: 00000000000000000000000000000000

@@ -1,14 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
-using PFE.Core.Scripts.Enemy.Attacks;
-using PFE.Editor._Project.Scripts.Editor.Tools.Animation;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
+using PFE.Core.ConnectAnimations;
+using PFE.Core.Fight;
+using PFE.Core.Fight.Pushbacks;
+using PFE.Editor.Tools.Animation;
 
-namespace PFE.Editor._Project.Scripts.Editor.Tools.AnimationConnector
+namespace PFE.Editor.Tools.AnimationConnector
 {
     // Animation Connector tab: one sub-tab per AnimationData type (Attack, Pushback...), each listing its assets with an
     // "Edit" button. When a AnimationConnectorStage is open, the tab switches to edit mode: window tracks aligned with

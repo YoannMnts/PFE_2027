@@ -1,9 +1,11 @@
-using PFE.Gameplay.Scripts.Animations;
-using PFE.Gameplay.Scripts.BulletTimes;
+
+
 using Sirenix.OdinInspector;
 using UnityEngine;
+using PFE.Gameplay.Animations;
+using PFE.Gameplay.BulletTimes;
 
-namespace PFE.Gameplay.Scripts.NPCs
+namespace PFE.Gameplay.Npcs
 {
     public abstract partial class RuntimeNpc
     {

@@ -1,8 +1,8 @@
 using System;
-using PFE.Core.Scripts.Fight.Charges;
 using UnityEngine;
+using PFE.Core.Fight.Charges;
 
-namespace PFE.Core.Scripts.Enemy.Attacks
+namespace PFE.Core.ConnectAnimations
 {
     // Read by the owner when the action hits: the owner goes straight into this charge level, without charging,
     // and its Release comes out on the next release of the input (dash chain: a dash that hits makes the next one charged)

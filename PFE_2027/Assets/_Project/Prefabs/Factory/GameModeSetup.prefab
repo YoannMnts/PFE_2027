@@ -122,6 +122,6 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 2374313091286696019
-      type: {class: DefaultRuntimePlayerFactory, ns: PFE.Gameplay.Scripts.Players.Default, asm: PFE.Gameplay}
+      type: {class: DefaultRuntimePlayerFactory, ns: PFE.Gameplay.Players.Default, asm: PFE.Gameplay}
       data:
         runtimePlayerPrefab: {fileID: 2400651185562137112, guid: 1c60f0efd8c44d046bdee35e2bdfa88f, type: 3}

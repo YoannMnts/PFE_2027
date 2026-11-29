@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace PFE.Gameplay.Scripts.NPCs
+namespace PFE.Gameplay.Npcs
 {
     // Receiver of the Animation Events baked in the shared Traversal Pro clips (walk / run / land).
     // Must sit on the same GameObject as the Animator, otherwise Unity logs "has no receiver".

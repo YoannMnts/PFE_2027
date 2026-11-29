@@ -1,4 +1,4 @@
-﻿namespace PFE.Core.Scripts.StateMachines
+﻿namespace PFE.Core.StateMachines
 {
     public class TransitionSequencer
     {

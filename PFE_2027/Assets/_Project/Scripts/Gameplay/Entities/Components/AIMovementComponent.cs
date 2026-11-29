@@ -1,10 +1,10 @@
 using PFE.Core.Scripts.DataMapping;
-using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.NPCs;
-using PFE.Gameplay.Scripts.NPCs;
 using UnityEngine;
+using PFE.Core.ECS;
+using PFE.Core.NPCs;
+using PFE.Gameplay.Npcs;
 
-namespace PFE.Gameplay.Scripts.Components
+namespace PFE.Gameplay.Entities
 {
     public struct AIMovementComponent : IEntityComponent
     {

@@ -1,6 +1,4 @@
-using System.ComponentModel;
-
-namespace PFE.Core.Scripts.ECS
+namespace PFE.Core.ECS
 {
     public struct ComponentMask
     {

@@ -1,13 +1,13 @@
 using System;
 using Helteix.ChanneledProperties.Priorities;
 using Helteix.Tools.Settings;
-using PFE.Core.Scripts.Area;
-using PFE.Core.Scripts.Pilgrims;
-using PFE.Core.Scripts.Players;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using PFE.Core.Area;
+using PFE.Core.NPCs.Pilgrims;
+using PFE.Core.Players;
 
-namespace PFE.Core.Scripts.GameSettings
+namespace PFE.Core.GameSettings
 {
     [Serializable, AutoGenerateGameSettings, GameSettingsTitle("Metrics"), GameSettingsPath("PFE/Game Metrics")]
     public class GameMetricsSettings : GameSettings<GameMetricsSettings>

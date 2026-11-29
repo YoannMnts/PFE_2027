@@ -1,9 +1,10 @@
-﻿using PFE.Core.Scripts.Databases;
+﻿
 using PFE.Core.Scripts.DataMapping.Interfaces;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using PFE.Core.Databases;
 
-namespace PFE.Core.Scripts.Dialogues
+namespace PFE.Core.Dialogues
 {
     [CreateAssetMenu(menuName = "PFE/Dialogues/Choice", fileName = "Choice")]
     public class ChoiceData : GameDatabaseObject, IData

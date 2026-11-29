@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace PFE.Core.Scripts.Curves
+namespace PFE.Core.Curves
 {
     // Progress curves: X = seconds since the start, Y = part of the total already done. Only the shape matters:
     // values are divided by the last key, so the curve always ends at 100% whatever its last value.

@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace PFE.Core.Scripts.StateMachines
+namespace PFE.Core.StateMachines
 {
     public abstract class State
     {

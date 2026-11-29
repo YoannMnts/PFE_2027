@@ -1,16 +1,16 @@
-using System;
 using Helteix.ChanneledProperties.Formulas;
-using Helteix.Tools.Phases;
-using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.Enemy.Attacks;
-using PFE.Core.Scripts.NPCs;
-using PFE.Gameplay.Scripts.BulletTimes;
-using PFE.Gameplay.Scripts.Components;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using PFE.Core.ECS;
+using PFE.Core.ConnectAnimations;
+using PFE.Core.Fight;
+using PFE.Gameplay.ConnectAnimations;
+using PFE.Core.NPCs;
+using PFE.Gameplay.BulletTimes;
+using PFE.Gameplay.Entities;
+using PFE.Gameplay.CrossRoadGameModes;
 
-namespace PFE.Gameplay.Scripts.NPCs
+namespace PFE.Gameplay.Npcs
 {
     // Base of NPC runtimes: receives its typed instance through Npc<TData, TInstance>.CreateInstance
     public abstract class RuntimeNpc<TInstance, TData> : RuntimeNpc, IRuntimeNpc<TInstance>

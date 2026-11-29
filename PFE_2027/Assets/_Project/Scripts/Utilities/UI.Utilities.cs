@@ -3,7 +3,7 @@ using PrimeTween;
 using UnityEngine;
 using UnityEngine.Assertions;
 
-namespace PFE.Utilities.Scripts
+namespace PFE.Utilities
 {
     public static class UIExtension
     {
