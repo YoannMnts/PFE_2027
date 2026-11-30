@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6742768521115546177, guid: 1c60f0efd8c44d046bdee35e2bdfa88f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8440123417759828765, guid: 1c60f0efd8c44d046bdee35e2bdfa88f, type: 3}
       propertyPath: FollowOffset.y
       value: 7
@@ -67,6 +71,14 @@ PrefabInstance:
     - target: {fileID: 8440123417759828765, guid: 1c60f0efd8c44d046bdee35e2bdfa88f, type: 3}
       propertyPath: FollowOffset.z
       value: -5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9151027595291612627, guid: 1c60f0efd8c44d046bdee35e2bdfa88f, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9151027595291612627, guid: 1c60f0efd8c44d046bdee35e2bdfa88f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
