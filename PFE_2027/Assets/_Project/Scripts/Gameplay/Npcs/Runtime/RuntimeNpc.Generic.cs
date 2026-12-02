@@ -1,14 +1,12 @@
-using Helteix.ChanneledProperties.Formulas;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PFE.Core.ECS;
 using PFE.Core.ConnectAnimations;
-using PFE.Core.Fight;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Core.NPCs;
-using PFE.Gameplay.BulletTimes;
 using PFE.Gameplay.Entities;
 using PFE.Gameplay.CrossRoadGameModes;
+using PFE.Gameplay.Scripts.Components;
 
 namespace PFE.Gameplay.Npcs
 {
@@ -21,8 +19,11 @@ namespace PFE.Gameplay.Npcs
         
         [SerializeField, BoxGroup("Attacks")]
         private LayerMask hitMask;
-        
-        public override HitboxRunner HitboxRunner { get; protected set; }
+
+        [field: SerializeField] 
+        public Transform debugFocusModeUI { get; private set; }
+
+        public override AnimationRunner AnimationRunner { get; protected set; }
         public override EntityAddress Address { get; protected set; }
         public override NpcManager NpcManager { get; protected set; }
 
@@ -48,15 +49,9 @@ namespace PFE.Gameplay.Npcs
             behaviorGraphAgent.SetVariableValue(BEHAVIOR_SELF_NPC, this);
             behaviorGraphAgent.SetVariableValue(BEHAVIOR_ATTACK_DATA, npcTagComponent.npcData.AttackData);
             
-            NavMeshAgent.speed = instance.data.Speed;
-            
             var attackContext = new AnimationContext(ActionAnimator, hitboxAnchors, this, hitMask, OnAttackHit);
             AnimationRunner = new AnimationRunner(attackContext);
-
-            // Base distance from the data; 0 when this NPC can't be pushed (no PushbackData, e.g. the pilgrim)
-            PushbackData pushback = npcTagComponent.npcData.PushbackData;
-            KnockbackDistance = new Formula<float>(pushback != null ? pushback.Distance : 0f);
-
+            
             if (address.TryGetComponent<HealthComponent>(out var healthComponent))
                 healthComponent.Health.OnValueChanged += OnModifyHealth; 
             
@@ -73,7 +68,6 @@ namespace PFE.Gameplay.Npcs
         protected override void Update()
         {
             LockMovementDuringAttack();
-            NavMeshAgent.speed = instance.data.Speed.WithTimeScale();
             
             base.Update();
             

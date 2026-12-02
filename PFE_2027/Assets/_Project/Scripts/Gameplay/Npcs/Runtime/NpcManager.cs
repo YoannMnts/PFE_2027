@@ -1,17 +1,11 @@
-using System;
-using System.Collections.Generic;
 using PFE.Core.Scripts.DataMapping;
-using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.NPCs;
-using PFE.Core.Scripts.Pilgrims;
 using PFE.Gameplay.Scripts.Components;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
-using PFE.Gameplay.Scripts.Entities;
-using PFE.Gameplay.Scripts.RoadSystem;
-using UnityEngine;
 using PFE.Core.ECS;
 using PFE.Core.NPCs;
+using PFE.Gameplay.Areas;
+using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.Entities;
+using PFE.Gameplay.Scripts.NPCs;
 
 namespace PFE.Gameplay.Npcs
 {

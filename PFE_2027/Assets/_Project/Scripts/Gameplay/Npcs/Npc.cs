@@ -1,12 +1,8 @@
-using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.NPCs;
-using PFE.Core.Scripts.Pilgrims;
 using PFE.Gameplay.Scripts.Components;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
 using UnityEngine;
 using PFE.Core.ECS;
 using PFE.Core.NPCs;
-using PFE.Gameplay.CrossRoadGameModes;
+using PFE.Gameplay.Scripts.NPCs;
 
 namespace PFE.Gameplay.Npcs
 {

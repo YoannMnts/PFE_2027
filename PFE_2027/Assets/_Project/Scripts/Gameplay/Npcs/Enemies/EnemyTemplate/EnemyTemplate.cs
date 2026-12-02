@@ -1,4 +1,6 @@
-﻿using PFE.Core.NPCs.Enemy;
+﻿using PFE.Core.ECS;
+using PFE.Core.NPCs.Enemy;
+using PFE.Gameplay.Entities;
 
 namespace PFE.Gameplay.Npcs.Enemies
 {

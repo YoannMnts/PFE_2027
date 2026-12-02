@@ -5,7 +5,6 @@ using PFE.Gameplay.CrossRoadGameModes.Phases.Battles;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Generations;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Inventories;
-using PFE.Gameplay.Npcs.Pilgrims;
 
 namespace PFE.Gameplay.Players.Default
 {

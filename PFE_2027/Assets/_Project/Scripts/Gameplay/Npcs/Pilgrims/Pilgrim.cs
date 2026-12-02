@@ -1,6 +1,8 @@
 ﻿using PFE.Core.ECS;
 using PFE.Core.NPCs.Pilgrims;
 using PFE.Gameplay.Entities;
+using PFE.Gameplay.Scripts.NPCs;
+using UnityEngine;
 
 namespace PFE.Gameplay.Npcs.Pilgrims
 {

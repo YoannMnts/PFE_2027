@@ -1,5 +1,4 @@
 using Sirenix.OdinInspector;
-using UnityEngine;
 
 namespace PFE.Gameplay.Players.Default
 {

@@ -1,27 +1,18 @@
-using System.Collections.Generic;
 using Helteix.Tools;
 using Helteix.Tools.Phases;
 using PFE.Core.Scripts.DataMapping;
-using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.NPCs;
-using PFE.Core.Scripts.Pilgrims;
 using PFE.Gameplay.Scripts.Components;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
-using PFE.Gameplay.Scripts.CrossRoadGameModes.Phases;
-using PFE.Gameplay.Scripts.Entities;
-using PFE.Gameplay.Scripts.NPCs;
-using PFE.Gameplay.Scripts.Pilgrims;
-using PFE.Gameplay.Scripts.RoadSystem;
 using UnityEngine;
 using UnityEngine.Pool;
 using PFE.Core.Area;
+using PFE.Core.ECS;
 using PFE.Core.NPCs.Pilgrims;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Battles;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Generations;
 using PFE.Gameplay.Npcs;
-using PFE.Gameplay.Npcs.Pilgrims;
 using PFE.Gameplay.Areas;
+using PFE.Gameplay.Entities;
 
 namespace PFE.Gameplay.Generators
 {

@@ -1,19 +1,9 @@
-using Helteix.ChanneledProperties.Priorities;
-using Helteix.Tools;
-using PFE.Core.Scripts;
-using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.Enemy.Attacks;
-using PFE.Core.Scripts.Enemy.Attacks.BasicAttacks;
-using PFE.Core.Scripts.GameSettings;
-using PFE.Gameplay.Scripts.Enemy.Runtime;
-using PFE.Gameplay.Scripts.NPCs;
-using PFE.Gameplay.Scripts.Pilgrims;
-using PFE.Gameplay.Scripts.Players.Runtime;
 using Sirenix.OdinInspector;
 using TraversalPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using PFE.Core.ConnectAnimations;
+using PFE.Core.ECS;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Gameplay.BulletTimes;
 

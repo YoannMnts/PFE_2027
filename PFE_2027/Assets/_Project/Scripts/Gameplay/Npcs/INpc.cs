@@ -3,7 +3,7 @@ using PFE.Core.Scripts.DataMapping.Interfaces;
 using UnityEngine;
 using PFE.Core.ECS;
 using PFE.Core.NPCs;
-using PFE.Gameplay.CrossRoadGameModes;
+using PFE.Gameplay.Scripts.NPCs;
 
 namespace PFE.Gameplay.Npcs
 {

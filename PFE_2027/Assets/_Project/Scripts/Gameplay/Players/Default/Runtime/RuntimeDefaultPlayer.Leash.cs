@@ -1,12 +1,7 @@
-using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.GameSettings;
-using PFE.Gameplay.Scripts.Components;
-using PFE.Gameplay.Scripts.Pilgrims;
 using Sirenix.OdinInspector;
 using TraversalPro;
 using UnityEngine;
 using PFE.Core.GameSettings;
-using PFE.Gameplay.Npcs.Pilgrims;
 
 namespace PFE.Gameplay.Players.Default
 {

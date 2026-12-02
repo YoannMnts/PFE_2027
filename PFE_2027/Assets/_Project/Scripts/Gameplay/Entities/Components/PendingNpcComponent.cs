@@ -1,4 +1,4 @@
-using PFE.Core.Scripts.ECS;
+using PFE.Core.ECS;
 
 namespace PFE.Gameplay.Scripts.Components
 {

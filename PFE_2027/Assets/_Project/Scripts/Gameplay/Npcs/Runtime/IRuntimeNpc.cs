@@ -2,7 +2,6 @@
 
 using UnityEngine.AI;
 using PFE.Gameplay.ConnectAnimations;
-using PFE.Gameplay.CrossRoadGameModes;
 
 namespace PFE.Gameplay.Npcs
 {

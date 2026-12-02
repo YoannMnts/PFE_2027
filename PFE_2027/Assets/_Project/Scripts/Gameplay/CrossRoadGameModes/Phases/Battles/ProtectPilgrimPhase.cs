@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using Helteix.ChanneledProperties;
 using Helteix.Tools.Phases;
-using PFE.Gameplay.Npcs.Pilgrims;
 using PFE.Gameplay.Players;
 
 namespace PFE.Gameplay.CrossRoadGameModes.Phases.Battles

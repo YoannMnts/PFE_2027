@@ -1,4 +1,4 @@
-using PFE.Core.Scripts.ECS;
+using PFE.Core.ECS;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Splines;

@@ -1,5 +1,5 @@
-using PFE.Core.Scripts.ECS;
-using PFE.Core.Scripts.NPCs;
+using PFE.Core.ECS;
+using PFE.Core.NPCs;
 
 namespace PFE.Gameplay.Scripts.Components
 {

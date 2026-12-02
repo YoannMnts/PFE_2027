@@ -5,9 +5,6 @@ using Helteix.ChanneledProperties.Priorities;
 using Helteix.Tools.Phases;
 using UnityEngine;
 using PFE.Core.Area;
-using PFE.Core.NPCs.Pilgrims;
-using PFE.Gameplay.Npcs;
-using PFE.Gameplay.Npcs.Pilgrims;
 using PFE.Gameplay.Players;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Generations;
 

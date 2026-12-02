@@ -1,6 +1,6 @@
-﻿using PFE.Core.Scripts.ECS;
-using PFE.Gameplay.Scripts.CrossRoadGameModes;
-using UnityEngine.Splines;
+﻿using PFE.Core.ECS;
+using PFE.Gameplay.CrossRoadGameModes;
+using PFE.Gameplay.Npcs;
 
 namespace PFE.Gameplay.Scripts.NPCs
 {
