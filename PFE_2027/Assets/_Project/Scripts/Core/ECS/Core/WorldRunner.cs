@@ -1,29 +1,67 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace PFE.Core.ECS
 {
-    public sealed class WorldRunner
+    public sealed class WorldRunner : IDisposable
     {
         public World World { get; private set; }
-        public SystemGroup FixedUpdateGroup { get; private set; }
-        public SystemGroup UpdateGroup { get; private set; }
-        public SystemGroup LateUpdateGroup { get; private set; }
+        public SystemGroup FixedUpdateGroup { get; private set; } = new();
+        public SystemGroup UpdateGroup { get; private set; } = new();
+        public SystemGroup LateUpdateGroup { get; private set; } = new();
 
         private readonly PlayerLoopHook[] hooks;
 
         public WorldRunner(World world)
         {
             World = world;
+            CreateRegisteredSystem();
+            
             hooks = new[]
             {
-                new PlayerLoopHook(typeof(WorldRunner), typeof(UnityEngine.PlayerLoop.FixedUpdate), TickFixedUpdateGroup),
-                new PlayerLoopHook(typeof(WorldRunner), typeof(UnityEngine.PlayerLoop.Update), TickUpdateGroup),
-                new PlayerLoopHook(typeof(WorldRunner), typeof(UnityEngine.PlayerLoop.PreLateUpdate), TickLateUpdateGroup),
+                new PlayerLoopHook(typeof(WorldRunner), LoopType.FixedUpdate, TickFixedUpdateGroup),
+                new PlayerLoopHook(typeof(WorldRunner), LoopType.Update, TickUpdateGroup),
+                new PlayerLoopHook(typeof(WorldRunner), LoopType.LateUpdate, TickLateUpdateGroup),
             };
         }
 
-        private void TickLateUpdateGroup() => LateUpdateGroup.Update(World, Time.deltaTime);
-        private void TickUpdateGroup() => UpdateGroup.Update(World, Time.deltaTime);
-        private void TickFixedUpdateGroup() => FixedUpdateGroup.Update(World, Time.fixedDeltaTime);
+        private void CreateRegisteredSystem()
+        {
+            var entries = new List<SystemRegistry.Entry>(SystemRegistry.Entries);
+            entries.Sort(static (a, b)
+                => a.order != b.order ? 
+                    a.order.CompareTo(b.order) //Not the same order => compare with it
+                    : string.CompareOrdinal(a.type.FullName, b.type.FullName)); //Same order => compare with FullName
+
+            foreach (var entry in entries)
+            {
+                GetGroup(entry.updateType).Add(entry.create());
+            }
+        }
+
+        private SystemGroup GetGroup(LoopType updateType) => updateType switch
+            {
+                LoopType.FixedUpdate => FixedUpdateGroup,
+                LoopType.LateUpdate => LateUpdateGroup,
+                _ => UpdateGroup
+            };
+
+        private void TickFixedUpdateGroup() => Tick(FixedUpdateGroup);
+        private void TickUpdateGroup() => Tick(UpdateGroup);
+        private void TickLateUpdateGroup() => Tick(LateUpdateGroup);
+
+        // Structural changes recorded by the group are executed once all its systems ran
+        private void Tick(SystemGroup group)
+        {
+            group.Update(World, Time.deltaTime);
+            World.Commands.Playback(World);
+        }
+
+        public void Dispose()
+        {
+            foreach (var hook in hooks)
+                hook.Dispose();
+        }
     }
 }

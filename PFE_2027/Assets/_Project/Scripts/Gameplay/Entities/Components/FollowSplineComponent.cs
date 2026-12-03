@@ -15,11 +15,6 @@ namespace PFE.Gameplay.Scripts.Components
             SplineContainer = splineContainer;
             Progression = 0;
         }
-
-        public void Tick()
-        {
-            
-        }
         
         private float3 GetPositionFromSpline(Vector3 newPosition, float distance)
         {

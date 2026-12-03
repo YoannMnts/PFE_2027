@@ -84,6 +84,7 @@ namespace PFE.Gameplay.CrossRoadGameModes
 
         protected override Awaitable Dispose(CancellationToken token)
         {
+            WorldRunner.Dispose();
             DictionaryPool<int, IPlayer>.Release(players);
 
             return base.Dispose(token);

@@ -1,6 +1,10 @@
 using System;
-using UnityEditor;
 using UnityEngine.LowLevel;
+using UnityEngine.PlayerLoop;
+
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 namespace PFE.Core.ECS
 {
@@ -9,13 +13,13 @@ namespace PFE.Core.ECS
         private readonly PlayerLoopSystem.UpdateFunction tick;
         private bool isDisposed = false;
 
-        public PlayerLoopHook(Type owner, Type updateType, Action tick)
+        public PlayerLoopHook(Type owner, LoopType updateType, Action tick)
         {
             this.tick = new PlayerLoopSystem.UpdateFunction(tick);
             
             var loop = PlayerLoop.GetCurrentPlayerLoop();
             var system = new PlayerLoopSystem{type = owner, updateDelegate = this.tick};
-            if(!PlayerLoopUtility.Insert(ref loop, updateType, system))
+            if(!PlayerLoopUtility.Insert(ref loop, GetLoopType(updateType), system))
                 throw new InvalidOperationException($"[PlayerLoopHook] Phase {updateType} not found in the PlayerLoop.");
 
             PlayerLoop.SetPlayerLoop(loop);
@@ -25,10 +29,17 @@ namespace PFE.Core.ECS
 #endif
         }
 
+        private Type GetLoopType(LoopType loopType) => loopType switch
+            {
+                LoopType.FixedUpdate => typeof(FixedUpdate),
+                LoopType.LateUpdate => typeof(PreLateUpdate),
+                _ => typeof(Update)
+            };
+
 #if UNITY_EDITOR
         private void OnPlayModeChange(PlayModeStateChange state)
         {
-            if(state == PlayModeStateChange.ExitingEditMode)
+            if(state == PlayModeStateChange.ExitingPlayMode)
                 Dispose();
         }
 #endif

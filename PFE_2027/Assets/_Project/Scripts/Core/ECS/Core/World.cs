@@ -17,6 +17,8 @@ namespace PFE.Core.ECS
         
         private readonly Stack<int> freeIds = new ();
         private int nextId;
+
+        public CommandBuffer Commands { get; private set; } = new();
         
         public World(int maxEntities)
         {
@@ -97,6 +99,8 @@ namespace PFE.Core.ECS
             {
                 if(!IsAlive(entity))
                     return;
+
+                AssertNoActiveQuery(nameof(DestroyEntity));
                 
                 toDestroy.Add(entity.id);
 

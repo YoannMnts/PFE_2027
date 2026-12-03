@@ -1,8 +1,10 @@
 using PFE.Core.ECS;
+using PFE.Core.ECS.Attributes;
 using PFE.Gameplay.Scripts.Components;
 
 namespace PFE.Gameplay.Entities
 {
+    [UpdateIn(LoopType.FixedUpdate)]
     public class FollowSplineSystem : ISystem
     {
         public void OnUpdate(World world, float deltaTime)
@@ -10,8 +12,6 @@ namespace PFE.Gameplay.Entities
             var query = EntityQuery.Base.WithAll<FollowSplineComponent>();
             foreach (var address in world.Query(query))
             {
-                if(address.TryGetComponent(out FollowSplineComponent followSpline))
-                    followSpline.Tick();
             }
         }
     }
