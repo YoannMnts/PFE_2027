@@ -10,5 +10,10 @@ namespace PFE.Gameplay.Scripts.Components
         {
             this.progressionGoal = progressionGoal;
         }
+
+        public void Tick()
+        {
+            
+        }
     }
 }

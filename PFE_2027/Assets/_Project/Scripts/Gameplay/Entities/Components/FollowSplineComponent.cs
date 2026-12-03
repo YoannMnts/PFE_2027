@@ -9,12 +9,16 @@ namespace PFE.Gameplay.Scripts.Components
     {
         public SplineContainer SplineContainer { get; private set; }
         public float Progression { get; private set; }
-
         
         public FollowSplineComponent(SplineContainer splineContainer)
         {
             SplineContainer = splineContainer;
             Progression = 0;
+        }
+
+        public void Tick()
+        {
+            
         }
         
         private float3 GetPositionFromSpline(Vector3 newPosition, float distance)
