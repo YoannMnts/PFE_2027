@@ -10,8 +10,10 @@ namespace PFE.Gameplay.Entities
             var query = EntityQuery.Base.WithAll<PendingNpcComponent>();
             foreach (var address in world.Query(query))
             {
-                if(address.TryGetComponent(out PendingNpcComponent component))
-                    component.Tick();
+                if(!address.TryGetComponent(out PendingNpcComponent component))
+                    continue;
+                
+                //component.Tick();
             }
         }
     }

@@ -2,18 +2,20 @@ using PFE.Core.ECS;
 
 namespace PFE.Gameplay.Scripts.Components
 {
-    public readonly struct PendingNpcComponent : IEntityComponent
+    public struct PendingNpcComponent : IEntityComponent
     {
         public readonly float progressionGoal;
+        public bool IsGoalReached { get; private set; }
 
         public PendingNpcComponent(float progressionGoal)
         {
+            IsGoalReached = false;
             this.progressionGoal = progressionGoal;
         }
 
-        public void Tick()
+        public void Tick(float pilgrimProgress)
         {
-            
+            IsGoalReached = progressionGoal <= pilgrimProgress;
         }
     }
 }
