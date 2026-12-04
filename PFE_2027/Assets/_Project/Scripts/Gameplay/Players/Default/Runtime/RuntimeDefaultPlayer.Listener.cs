@@ -75,7 +75,7 @@ namespace PFE.Gameplay.Players.Default
 
         void IPhaseListener<GenerateNpcPhase>.OnPhaseBegin(GenerateNpcPhase phase)
         {
-            var playerSpawn = phase.area.SpawnPosition;
+            var playerSpawn = phase.currentRuntimeArea.SpawnPosition;
             
             rigidBody.position = playerSpawn == null ? Vector3.zero : playerSpawn.position;
             rigidBody.constraints = RigidbodyConstraints.FreezeRotation;

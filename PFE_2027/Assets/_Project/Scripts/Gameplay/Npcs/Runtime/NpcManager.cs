@@ -1,7 +1,9 @@
+using PFE.Core.Area;
 using PFE.Core.Scripts.DataMapping;
 using PFE.Gameplay.Scripts.Components;
 using PFE.Core.ECS;
 using PFE.Core.NPCs;
+using PFE.Core.NPCs.Pilgrims;
 using PFE.Gameplay.Areas;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.Entities;
@@ -11,50 +13,40 @@ namespace PFE.Gameplay.Npcs
 {
     public class NpcManager
     {
-        private readonly CrossRoadGameModeContext context;
         public World World => context.gameMode.World;
+        
+        public readonly RuntimeEntityRegistry runtimeEntityRegistry = new(64);
+        
+        private readonly CrossRoadGameModeContext context;
         
         public NpcManager(CrossRoadGameModeContext context)
         {
             this.context = context;
         }
-
-        public readonly RuntimeEntityRegistry runtimeEntityRegistry = new(64);
         
-        public bool TryAdd(NpcData data, IRuntimeEntity runtimeEntity, IRuntimeArea area, float progressionGoal = 0)
+        public bool TryCreate(NpcData data) => TryCreate(data, out _);
+        public bool TryCreate(NpcData data, out EntityAddress address)
         {
-            //si la data n'a pas de behavior
             if (!data.TryGet(out INpcContainer container))
+            {
+                address = new EntityAddress(World, Entity.None);
                 return false;
+            }
             
             var entity = World.CreateEntity();
-            var entityAddress = new EntityAddress(World, entity);
-            var setupContext = new EntitySetupContext(context, entityAddress);
+            address = new EntityAddress(World, entity);
+            
+            var setupContext = new EntitySetupContext(context, address);
             container.SetupEntity(data, setupContext);
-            
-            runtimeEntityRegistry.Set(entity.id, runtimeEntity);
-            runtimeEntity.Connect(context, entityAddress);
-
-            if (!entityAddress.TryGetComponentRef<HealthComponent>(out var healthComponent)) 
-                return false;
-            
-            var component = healthComponent.GetValue();
-            component.Health.OnValueChanged += OnHealthChanged;
-
-            if (progressionGoal > 0)
-            {
-                entityAddress.AddComponent(new PendingNpcComponent(progressionGoal));
-                entityAddress.Deactivate();
-            }
             
             return true;
         }
-        
-        private void OnHealthChanged(float value)
+
+        public void Bind(Entity entity, IRuntimeEntity runtimeEntity)
         {
-            if(value > 0)
-                return;
-            
+            runtimeEntityRegistry.Set(entity.id, runtimeEntity);
+            var address = new EntityAddress(World, entity);
+            runtimeEntity.Connect(context, address);
         }
     }
 }

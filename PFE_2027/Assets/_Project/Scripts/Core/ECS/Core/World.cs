@@ -77,6 +77,9 @@ namespace PFE.Core.ECS
             return entityStores.Has(entity.id) && GetGeneration(entity.id) == entity.generation;
         }
 
+        public bool IsActive(in Entity entity)
+            => IsAlive(entity) && entityStores.GetRef(entity.id).IsActive;
+
         public void Activate(in Entity entity)
         {
             if(!IsAlive(entity))

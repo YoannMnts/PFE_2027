@@ -76,7 +76,7 @@ namespace PFE.Core.ECS
             return true;
         }
 
-        public void ScheduleRemoveComponent<T>(Entity entity, in T component) where T : struct, IEntityComponent 
+        public void ScheduleRemoveComponent<T>(Entity entity) where T : struct, IEntityComponent 
             => Commands.RemoveComponent<T>(entity);
 
         public bool RemoveComponent<T>(Entity entity) where T : struct, IEntityComponent

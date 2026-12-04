@@ -1,5 +1,6 @@
 using System;
 using Helteix.Tools.Phases;
+using PFE.Core.ECS;
 using Sirenix.OdinInspector;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -8,7 +9,9 @@ using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Battles;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires;
+using PFE.Gameplay.Entities;
 using PFE.Gameplay.Interactions;
+using PFE.Gameplay.Scripts.Components;
 
 namespace PFE.Gameplay.Npcs.Pilgrims
 {
@@ -72,14 +75,7 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         {
             targetGroup.RemoveMember(member);
         }
-        
-        //--------------------------------------------------
-        
-        private void FixedUpdate()
-        {
-            //TODO faire l'update de la position du pilgrim
-        }
-        
+
         //--------------------------------------------------
         
         public void LaunchInteract()
@@ -126,7 +122,6 @@ namespace PFE.Gameplay.Npcs.Pilgrims
             Debug.Log($"{this} is interacting on dialogue");
             debugWaitingDialogue.SetResult(true);
         }
-        
         
         //--------------------------------------------------
 

@@ -50,12 +50,13 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Battles
             
             var generateAreaPhase = new GenerateAreaPhase(gameModeContext, currentArea);
             var arenaResult = await generateAreaPhase.Run();
-        
-            var generateNpcPhase = new GenerateNpcPhase(gameModeContext, currentArea, arenaResult.value);
+            var currentRuntimeArea = arenaResult.value;
+
+            var generateNpcPhase = new GenerateNpcPhase(gameModeContext, currentArea, currentRuntimeArea);
             await generateNpcPhase.Run();
             
             
-            var protectPilgrimPhase = new ProtectPilgrimPhase(gameModeContext);
+            var protectPilgrimPhase = new ProtectPilgrimPhase(gameModeContext, currentRuntimeArea);
             var result = await protectPilgrimPhase.Run();
             
             return result;

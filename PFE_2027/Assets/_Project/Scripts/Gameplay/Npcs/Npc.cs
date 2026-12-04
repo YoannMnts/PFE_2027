@@ -16,15 +16,5 @@ namespace PFE.Gameplay.Npcs
         {
             context.address.AddComponent(new NpcTagComponent(data));
         }
-
-        public abstract Vector3 RedirectTargetPosition(TData data, EntityAddress address, Vector3 goal);
-
-        public virtual float ModifyHealth(TData data, int amount, float currentHealth)
-            => Mathf.Clamp(currentHealth + amount, 0f, data.MaxHealth);
-
-        public virtual void Dying(TData data)
-        {
-            
-        }
     }
 }

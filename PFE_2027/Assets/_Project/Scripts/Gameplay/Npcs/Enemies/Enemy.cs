@@ -16,22 +16,10 @@ namespace PFE.Gameplay.Npcs.Enemies
             
             var address = context.address;
             address.AddComponent(new HealthComponent(data.MaxHealth));
-            address.AddComponent(new EnemyTagComponent(data));
             
             AddSpecificComponent(data, address);
         }
 
-        public override Vector3 RedirectTargetPosition(TData data, EntityAddress address, Vector3 goal)
-        {
-            return goal;
-        }
-
-        protected virtual void AddSpecificComponent(TData data, EntityAddress address){}
-
-        public override void Dying(TData data)
-        {
-            // the runtime handles destruction through the instance's OnDeath event
-            Debug.Log($"[Enemy] '{data.Name}' died.");
-        }
+        protected virtual void AddSpecificComponent(TData data, EntityAddress address){} 
     }
 }

@@ -1,32 +1,42 @@
 using PFE.Core.ECS;
-using Unity.Mathematics;
-using UnityEngine;
 using UnityEngine.Splines;
 
 namespace PFE.Gameplay.Scripts.Components
 {
     public struct FollowSplineComponent : IEntityComponent
     {
-        public SplineContainer SplineContainer { get; private set; }
+        // How far ahead on the path the NPC aims, in meters (PilgrimData.TargetPositionDistance)
+        public float TargetDistance { get; private set; }
+
+        private SplineContainer splineContainer;
+
+        // Normalized position on the path (0 = start, 1 = end), written by FollowSplineSystem
         public float Progression { get; private set; }
-        
-        public FollowSplineComponent(SplineContainer splineContainer)
+
+        public FollowSplineComponent(float targetDistance)
         {
-            SplineContainer = splineContainer;
+            TargetDistance = targetDistance;
+            splineContainer = null;
             Progression = 0;
         }
-        
-        private float3 GetPositionFromSpline(Vector3 newPosition, float distance)
+
+        public bool TryGetSplineContainer(out SplineContainer spline)
         {
-            Spline spline =  SplineContainer.Spline;
-            var localPosition = SplineContainer.transform.InverseTransformPoint(newPosition);
-            SplineUtility.GetNearestPoint(spline, localPosition, out float3 _, out float nearestPoint);
+            if (splineContainer == null)
+            {
+                spline = null;
+                return false;
+            }
             
-            Progression = nearestPoint;
-            
-            spline.GetPointAtLinearDistance(nearestPoint, distance, out float localTargetPosition);
-            
-            return SplineContainer.EvaluatePosition(spline, localTargetPosition);
+            spline = splineContainer;
+            return true;
         }
+        public void SetPath(SplineContainer path)
+        {
+            splineContainer = path;
+            Progression = 0;
+        }
+
+        public void UpdateProgression(float progression) => Progression = progression;
     }
 }

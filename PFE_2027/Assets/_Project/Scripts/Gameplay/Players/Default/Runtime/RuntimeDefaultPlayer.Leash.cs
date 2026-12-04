@@ -1,7 +1,9 @@
+using PFE.Core.ECS;
 using Sirenix.OdinInspector;
 using TraversalPro;
 using UnityEngine;
 using PFE.Core.GameSettings;
+using PFE.Gameplay.Entities;
 
 namespace PFE.Gameplay.Players.Default
 {
@@ -18,8 +20,7 @@ namespace PFE.Gameplay.Players.Default
         // of the velocity goal is removed so the player slides along the circle instead of leaving it.
         private void ApplyPilgrimLeash(ICharacterMotor motor)
         {
-            /* TODO remettre la leash
-            var entityQuery = EntityQuery.Base.WithAll<PilgrimTagComponent>().WithAll<AIMovementComponent>();
+            var entityQuery = EntityQuery.Base.WithAll<FeYnnTagComponent>().WithAll<AIMovementComponent>();
             foreach (var pilgrim in world.Query(entityQuery))
             {
                 if(!pilgrim.TryGetComponent(out AIMovementComponent movementComponent))
@@ -47,7 +48,6 @@ namespace PFE.Gameplay.Players.Default
 
                 motor.LocalVelocityGoal = goal;
             }
-            */
         }
 
     }

@@ -1,6 +1,7 @@
 ﻿using PFE.Core.ECS;
 using PFE.Core.NPCs.Pilgrims;
 using PFE.Gameplay.Entities;
+using PFE.Gameplay.Scripts.Components;
 using PFE.Gameplay.Scripts.NPCs;
 using UnityEngine;
 
@@ -14,15 +15,11 @@ namespace PFE.Gameplay.Npcs.Pilgrims
             base.SetupEntity(data, context);
 
             var address = context.address;
-            address.AddComponent<PilgrimTagComponent>(new(data));
             address.AddComponent<HealthComponent>(new(data.MaxHealth));
             address.AddComponent<PlayerAllyComponent>(new(data));
-            address.AddComponent(new AIMovementComponent());
-        }
-
-        public override Vector3 RedirectTargetPosition(PilgrimData data, EntityAddress address, Vector3 goal)
-        {
-            return goal;
+            address.AddComponent<FeYnnTagComponent>(new ());
+            address.AddComponent<AIMovementComponent>(new ());
+            address.AddComponent(new FollowSplineComponent(data.TargetPositionDistance));
         }
     }
 }

@@ -52,9 +52,6 @@ namespace PFE.Gameplay.Npcs
             var attackContext = new AnimationContext(ActionAnimator, hitboxAnchors, this, hitMask, OnAttackHit);
             AnimationRunner = new AnimationRunner(attackContext);
             
-            if (address.TryGetComponent<HealthComponent>(out var healthComponent))
-                healthComponent.Health.OnValueChanged += OnModifyHealth; 
-            
             OnSetup(context);
         }
 
@@ -77,8 +74,12 @@ namespace PFE.Gameplay.Npcs
         {
             base.LateUpdate();
 
-            if(Address.TryGetComponent<AIMovementComponent>(out var component))
+            if (Address.TryGetComponentRef<AIMovementComponent>(out var componentRef))
+            {
+                ref var component = ref componentRef.GetValue();
+                component.UpdateCurrentPosition(transform.position);
                 behaviorGraphAgent.SetVariableValue(BEHAVIOR_TARGET_POSITION, component.TargetPosition);
+            }
 
             AnimationRunner?.LateTick();
         }
