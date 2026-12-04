@@ -20,6 +20,9 @@ namespace PFE.Gameplay.Players.Default
         // of the velocity goal is removed so the player slides along the circle instead of leaving it.
         private void ApplyPilgrimLeash(ICharacterMotor motor)
         {
+            if(world == null)
+                return;
+            
             var entityQuery = EntityQuery.Base.WithAll<FeYnnTagComponent>().WithAll<AIMovementComponent>();
             foreach (var pilgrim in world.Query(entityQuery))
             {

@@ -15,15 +15,16 @@ namespace PFE.Gameplay.Entities
             var query = EntityQuery.Base.WithAll<FollowSplineComponent>().WithAll<AIMovementComponent>();
             foreach (var address in world.Query(query))
             {
-                // Refs, not copies: the values are written back into the stores
-                if (!address.TryGetComponentRef<FollowSplineComponent>(out var followSplineRef)
-                    || !address.TryGetComponentRef<AIMovementComponent>(out var movementRef))
+                if (!address.TryGetComponentRef<FollowSplineComponent>(out var followSplineRef))
+                    continue;
+                
+                if(!address.TryGetComponentRef<AIMovementComponent>(out var movementRef))
                     continue;
 
                 ref var followSpline = ref followSplineRef.GetValue();
                 ref var movement = ref movementRef.GetValue();
 
-                if (followSpline.TryGetSplineContainer(out var splineContainer))
+                if (!followSpline.TryGetSplineContainer(out var splineContainer))
                     continue;
 
                 var goal = Evaluate(splineContainer, movement.CurrentPosition, followSpline.TargetDistance, out float progression);
@@ -37,7 +38,7 @@ namespace PFE.Gameplay.Entities
         {
             var spline = path.Spline;
             var localPosition = path.transform.InverseTransformPoint(position);
-            SplineUtility.GetNearestPoint(spline, (float3)localPosition, out float3 _, out progression);
+            SplineUtility.GetNearestPoint(spline, localPosition, out float3 _, out progression);
             spline.GetPointAtLinearDistance(progression, distance, out float targetProgression);
             return path.EvaluatePosition(spline, targetProgression);
         }

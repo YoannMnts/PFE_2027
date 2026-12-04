@@ -22,8 +22,11 @@ namespace PFE.Core.ECS
             for (int i = 0; i < loop.subSystemList.Length; i++)
             {
                 var subSystem = loop.subSystemList[i];
-                if(Insert(ref subSystem, phase, system, index))
-                    return true;
+                if(!Insert(ref subSystem, phase, system, index))
+                    continue;
+                
+                loop.subSystemList[i] = subSystem;
+                return true;
             }
             
             return false;

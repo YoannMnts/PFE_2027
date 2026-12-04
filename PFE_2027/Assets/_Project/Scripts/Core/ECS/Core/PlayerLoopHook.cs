@@ -19,7 +19,7 @@ namespace PFE.Core.ECS
             
             var loop = PlayerLoop.GetCurrentPlayerLoop();
             var system = new PlayerLoopSystem{type = owner, updateDelegate = this.tick};
-            if(!PlayerLoopUtility.Insert(ref loop, GetLoopType(updateType), system))
+            if(!PlayerLoopUtility.Insert(ref loop, GetPhase(updateType), system))
                 throw new InvalidOperationException($"[PlayerLoopHook] Phase {updateType} not found in the PlayerLoop.");
 
             PlayerLoop.SetPlayerLoop(loop);
@@ -29,7 +29,8 @@ namespace PFE.Core.ECS
 #endif
         }
 
-        private Type GetLoopType(LoopType loopType) => loopType switch
+        // LoopType -> Unity PlayerLoop phase (also used by the Systems editor tool)
+        public static Type GetPhase(LoopType loopType) => loopType switch
             {
                 LoopType.FixedUpdate => typeof(FixedUpdate),
                 LoopType.LateUpdate => typeof(PreLateUpdate),

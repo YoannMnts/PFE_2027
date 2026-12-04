@@ -4,13 +4,17 @@ using UnityEngine;
 
 namespace PFE.Core.ECS
 {
-    public sealed class SystemGroup
+    public sealed partial class SystemGroup
     {
         private List<ISystem> systems = new();
+
+        // Execution order of the group (read by the Systems editor tool)
+        public IReadOnlyList<ISystem> Systems => systems;
 
         public SystemGroup Add(ISystem system)
         {
             systems.Add(system);
+            AddStats();
             return this;
         }
 
@@ -18,6 +22,7 @@ namespace PFE.Core.ECS
         {
             for (int i = 0; i < systems.Count; i++)
             {
+                BeginSample();
                 try
                 {
                     var system = systems[i];
@@ -25,8 +30,10 @@ namespace PFE.Core.ECS
                 }
                 catch (Exception e)
                 {
+                    RecordError(i);
                     Debug.LogError(e);
                 }
+                EndSample(i);
             }
         }
     }
