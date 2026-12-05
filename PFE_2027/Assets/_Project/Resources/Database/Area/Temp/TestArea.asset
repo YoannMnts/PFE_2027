@@ -20,7 +20,3 @@ MonoBehaviour:
     <Progression>k__BackingField: 0
   <GlobalSfx>k__BackingField: {fileID: 0}
   <GlobalSfxVolume>k__BackingField: 1
-  sound:
-    _entity: {fileID: 11400000, guid: 2e4d8a3f628316a47bdc827ad315f4f6, type: 2}
-    ID: 0
-    <DebugObject>k__BackingField: {fileID: 0}
