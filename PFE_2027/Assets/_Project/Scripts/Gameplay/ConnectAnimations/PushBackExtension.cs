@@ -1,10 +1,11 @@
 ﻿
 using UnityEngine;
+using PFE.Core.ECS;
 using PFE.Gameplay.Npcs;
 
 namespace PFE.Gameplay.ConnectAnimations
 {
-    // Builds every KnockbackRequest. The target turns it into meters: strength * KnockbackDistance.Value
+    // Builds every KnockbackRequest. The target turns it into meters: strength * distancePerStrength
     public static class PushBackExtension
     { 
         public static void PushBackWithDamage<T>(this T target, int damage, in KnockbackRequest request) 
@@ -23,12 +24,12 @@ namespace PFE.Gameplay.ConnectAnimations
 
         // One rule for every hit: strength = strength of the hitter * strength of the hitbox.
         // The hitter's strength is 1 for a regular attack (the hitbox decides alone), what is left of its slide
-        // for an NPC being knocked back.
+        // for an NPC being knocked back. 'chain' is null for the player.
         public static KnockbackRequest FromHit(Vector3 ownerPosition, in HitboxHit hit, Vector3 fallback,
-            float strengthScale = 1f, IRuntimeNpc source = null)
+            float strengthScale = 1f, Entity[] chain = null)
         {
             Vector3 direction = GetPushBackDirection(ownerPosition, hit.TargetPosition, fallback);
-            return new KnockbackRequest(direction, strengthScale * hit.hitbox.Strength, source);
+            return new KnockbackRequest(direction, strengthScale * hit.hitbox.Strength, chain);
         }
 
         // Pushes away from the owner: flat direction from the owner to the target, whatever the owner faces.

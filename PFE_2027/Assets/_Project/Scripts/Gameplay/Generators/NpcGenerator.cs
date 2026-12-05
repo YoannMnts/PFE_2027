@@ -1,17 +1,18 @@
-﻿using System.Collections.Generic;
 using Helteix.Tools;
 using Helteix.Tools.Phases;
 using PFE.Core.Scripts.DataMapping;
+using PFE.Gameplay.Scripts.Components;
 using UnityEngine;
 using UnityEngine.Pool;
 using PFE.Core.Area;
+using PFE.Core.ECS;
 using PFE.Core.NPCs.Pilgrims;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Battles;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Generations;
 using PFE.Gameplay.Npcs;
-using PFE.Gameplay.Npcs.Pilgrims;
 using PFE.Gameplay.Areas;
+using PFE.Gameplay.Entities;
 
 namespace PFE.Gameplay.Generators
 {
@@ -19,58 +20,37 @@ namespace PFE.Gameplay.Generators
     // as the pilgrim progresses along its path.
     public class NpcGenerator : MonoBehaviour, 
         IPhaseListener<CleanupPhase>,
-        IPhaseListener<GenerateNpcPhase>, 
-        IPhaseListener<ProtectPilgrimPhase>
+        IPhaseListener<GenerateNpcPhase>
     {
-        // NPC already placed on its anchor, kept inactive until the pilgrim reaches its progression
-        private class PendingNpc
-        {
-            public readonly GameObject runtime;
-            public readonly float progression;
-            public bool isActive;
-
-            public PendingNpc(GameObject runtime, float progression, bool isActive =  false)
-            {
-                this.runtime = runtime;
-                this.progression = progression;
-                this.isActive = isActive;
-            }
-            public bool SetRuntimeActive()
-            {
-                isActive =  true;
-                runtime.SetActive(isActive);
-                return true;
-            }
-        }
-        
         [SerializeField]
         private Transform container;
 
-        // Ordered by progression: only the first one has to be checked when the pilgrim moves
-        private readonly List<PendingNpc> pendingNpcs = new();
-        
-        private PilgrimInstance pilgrimInstance;
+        private NpcManager npcManager;
 
         private void OnEnable()
         {
             this.Register<CleanupPhase>();
             this.Register<GenerateNpcPhase>();
-            this.Register<ProtectPilgrimPhase>();
+            
+            PendingNpcSystem.OnNpcActivate += OnNpcActivate;
         }
-
         private void OnDisable()
         {
             this.Unregister<CleanupPhase>();
             this.Unregister<GenerateNpcPhase>();
-            this.Unregister<ProtectPilgrimPhase>();
+            
+            PendingNpcSystem.OnNpcActivate -= OnNpcActivate;
+        }
+        
+        private void OnNpcActivate(Entity entity)
+        {
+            npcManager?.runtimeEntityRegistry.GetRef(entity.id).SetActive();
         }
 
         // ---------------------CLEANUP & GENERATION------------------------------
 
         void IPhaseListener<CleanupPhase>.OnPhaseBegin(CleanupPhase phase)
         {
-            phase.context.NpcManager.Clear();
-            pendingNpcs.Clear();
             phase.SetResult(true);
         }
 
@@ -79,147 +59,61 @@ namespace PFE.Gameplay.Generators
         }
         
         void IPhaseListener<GenerateNpcPhase>.OnPhaseBegin(GenerateNpcPhase phase)
-        { 
-            //Pour récupérer l'area
-            IRuntimeArea runtimeArea = phase.area;
+        {
+            container.ClearChildren();
+            
+            IRuntimeArea runtimeArea = phase.currentRuntimeArea;
             if (runtimeArea == null)
             {
                 phase.SetResult(false);
                 return;
             }
 
-            //création du context des instance
-            var context = new NpcInstanceContext(runtimeArea.Path, phase.gameModeContext.NpcManager, phase.gameModeContext.gameMode);
-            //récupération des spawnpoints et donc des données de chaque npc
-            var spawnPoints = phase.currentArea.SpawnPoints;
+            var context = phase.gameModeContext;
+            npcManager = context.NpcManager;
             
-            
-            // Pass 1: pilgrims, present from the start and needed by the enemies' instances
-            //pour tout les spawnpoint récupérés (un par un)
-            for (int i = 0; i < spawnPoints.Count; i++)
+            for (int i = 0; i < phase.SpawnedNpcs.Count; i++)
             {
-                //si un pilgrimdata est referencé au spawnpoint => on lance la méthode de spawn
-                var spawnPoint = spawnPoints[i];
-                
-                if (spawnPoint.Npc is PilgrimData)
-                {
-                    var runtimePilgrim = Spawn(spawnPoint, runtimeArea, context);
-                    var pendingPilgrim = new  PendingNpc(runtimePilgrim.gameObject, spawnPoint.Progression, true);
-                    pendingNpcs.Add(pendingPilgrim);
-                }
+                var spawnedNpc = phase.SpawnedNpcs[i];
+                Spawn(spawnedNpc, runtimeArea, context);
             }
-
             
-            // Pass 2: every other NPC, placed on its anchor then hidden until the pilgrim gets close enough
-            using (ListPool<PendingNpc>.Get(out List<PendingNpc> hiddenEnemy))
-            {
-                //création et ajout runtime Enemy dans PendingNpc
-                for (int i = 0; i < spawnPoints.Count; i++)
-                {
-                    var spawnPoint = spawnPoints[i];
-                    if (spawnPoint.Npc is PilgrimData)
-                        continue;
-
-                    Transform runtimeEnemy = SpawnAndHide(spawnPoint, runtimeArea, context);
-                    
-                    if(runtimeEnemy == null)
-                        continue;
-                    
-                    hiddenEnemy.Add(new PendingNpc(runtimeEnemy.gameObject, spawnPoint.Progression));
-                }
-
-                hiddenEnemy.Sort((a, b) => a.progression.CompareTo(b.progression));
-                pendingNpcs.AddRange(hiddenEnemy);
-            }
-
             phase.SetResult(true);
         }
 
         void IPhaseListener<GenerateNpcPhase>.OnPhaseEnd(GenerateNpcPhase phase)
         {
         }
-
-        private Transform SpawnAndHide(SpawnPoint spawnPoint, IRuntimeArea runtimeArea, NpcInstanceContext context)
-        {
-            var runtime = Spawn(spawnPoint, runtimeArea, context);
-            runtime?.gameObject.SetActive(false);
-            return runtime;
-        }
         
-        private Transform Spawn(SpawnPoint spawnPoint, IRuntimeArea runtimeArea, NpcInstanceContext context)
+        private void Spawn(GenerateNpcPhase.SpawnedNpc spawnedNpc, IRuntimeArea runtimeArea, CrossRoadGameModeContext context)
         {
-            //DOUANES MULTIPLES
-            var npcData = spawnPoint.Npc;
+            var spawnPoint = spawnedNpc.spawnPoint;
+            var entity = spawnedNpc.entity;
             
-            //si pas de data
-            if (npcData == null)
-            {
-                Debug.LogWarning($"[NpcGenerator] Spawn point '{spawnPoint.AnchorId}' has no NPC assigned.", this);
-                return null;
-            }
-
-            //si pas de behavior
-            if (!npcData.TryGet(out INpcContainer npcContainer))
-            {
-                Debug.LogError($"[NpcGenerator] No INpc behaviour registered for '{npcData.GetType().Name}'.", this);
-                return null;
-            }
-
-            //si pas d'ancre
             if (!runtimeArea.TryGetAnchor(spawnPoint.AnchorId, out Transform anchor))
             {
                 Debug.LogWarning($"[NpcGenerator] Spawn anchor '{spawnPoint.AnchorId}' not found in the current area.", this);
-                return null;
+                context.gameMode.World.DestroyEntity(entity);
+                return;
             }
 
-            // Every check passed: nothing is created before this point, so a failed check can't leave an orphan instance
-            if (!context.npcManager.TryAdd(npcData, context, out INpcInstance npcInstance))
-                return null;
-
-            //création du transform runtime
-            Transform runtimeNpc = npcData.Prefab.InstantiatePrefab();
+            Transform runtimeNpc = spawnPoint.Npc.Prefab.InstantiatePrefab();
             runtimeNpc.SetPositionAndRotation(anchor.position, anchor.rotation);
             runtimeNpc.SetParent(container);
 
-            // The instance just created goes straight to its own runtime: no lookup, so no possible mix-up
-            var gameModeContext = new CrossRoadGameModeContext(context.crossRoadGameMode);
-            if (!npcContainer.TrySetupRuntime(npcData, gameModeContext, npcInstance, runtimeNpc))
+            if (!runtimeNpc.TryGetComponent<IRuntimeEntity>(out var runtimeEntity))
             {
-                Debug.LogError($"[NpcGenerator] '{runtimeNpc.name}' has no runtime matching the instance of '{npcData.GetType().Name}'.", this);
-                context.npcManager.TryRemove(npcInstance);
+                Debug.LogError($"[NpcGenerator] '{runtimeNpc.name}' has no runtime", this);
                 Destroy(runtimeNpc.gameObject);
-                return null;
+                context.gameMode.World.DestroyEntity(entity);
+                return;
             }
-            
-            return runtimeNpc;
-        }
 
-        // ------------------------------- PROGRESSION ---------------------------------
-        
-        void IPhaseListener<ProtectPilgrimPhase>.OnPhaseBegin(ProtectPilgrimPhase phase)
-        {
-            pilgrimInstance = phase.pilgrimInstance;
-            pilgrimInstance.OnPositionChanged += OnPilgrimPositionChanged;
-        }
-        
-        void IPhaseListener<ProtectPilgrimPhase>.OnPhaseEnd(ProtectPilgrimPhase phase)
-        {
-            phase.pilgrimInstance.OnPositionChanged -= OnPilgrimPositionChanged;
-            pilgrimInstance = null;
-        }
+            context.NpcManager.Bind(entity, runtimeEntity);
 
-        // Reveals at most one NPC per pilgrim move (one per physics step): NPCs sharing a progression appear
-        // on consecutive steps, which also spreads their activation cost
-        private void OnPilgrimPositionChanged(Vector3 position)
-        {
-            for (int i = 0; i < pendingNpcs.Count; i++)
-            {
-                var pendingNpc = pendingNpcs[i];
-                if (pendingNpc.progression <= pilgrimInstance.Progression && pendingNpc.isActive == false)
-                {
-                    pendingNpc.SetRuntimeActive();
-                }
-            }
+            // Inactive entity (e.g. waiting for Fe-Ynn's progression): its body stays hidden until OnNpcActivate
+            if (!context.gameMode.World.IsActive(entity))
+                runtimeNpc.gameObject.SetActive(false);
         }
     }
 }

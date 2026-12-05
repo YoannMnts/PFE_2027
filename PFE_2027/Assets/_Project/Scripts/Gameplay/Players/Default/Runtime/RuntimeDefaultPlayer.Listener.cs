@@ -5,7 +5,6 @@ using PFE.Gameplay.CrossRoadGameModes.Phases.Battles;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Generations;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Inventories;
-using PFE.Gameplay.Npcs.Pilgrims;
 
 namespace PFE.Gameplay.Players.Default
 {
@@ -59,16 +58,10 @@ namespace PFE.Gameplay.Players.Default
         
         void IPhaseListener<ProtectPilgrimPhase>.OnPhaseBegin(ProtectPilgrimPhase phase)
         {
-            pilgrim = phase.pilgrimInstance;
-            var runtimePilgrim = GetComponentInChildren<RuntimePilgrim>();
-            runtimePilgrim.AddMemberToCmGroup(rigidBody.transform, targetGroupWeight, 1);
         }
 
         void IPhaseListener<ProtectPilgrimPhase>.OnPhaseEnd(ProtectPilgrimPhase phase)
         {
-            pilgrim = null;
-            var runtimePilgrim = GetComponentInChildren<RuntimePilgrim>();
-            runtimePilgrim.RemoveMemberFromCmGroup(rigidBody.transform);
         }
 
         void IPhaseListener<DialoguePhase>.OnPhaseBegin(DialoguePhase phase)
@@ -82,7 +75,7 @@ namespace PFE.Gameplay.Players.Default
 
         void IPhaseListener<GenerateNpcPhase>.OnPhaseBegin(GenerateNpcPhase phase)
         {
-            var playerSpawn = phase.area.SpawnPosition;
+            var playerSpawn = phase.currentRuntimeArea.SpawnPosition;
             
             rigidBody.position = playerSpawn == null ? Vector3.zero : playerSpawn.position;
             rigidBody.constraints = RigidbodyConstraints.FreezeRotation;
@@ -95,6 +88,7 @@ namespace PFE.Gameplay.Players.Default
         void IPhaseListener<CleanupPhase>.OnPhaseBegin(CleanupPhase phase)
         {
             rigidBody.constraints = RigidbodyConstraints.FreezeAll;
+            world = phase.context.gameMode.World;
         }
 
         void IPhaseListener<CleanupPhase>.OnPhaseEnd(CleanupPhase phase)

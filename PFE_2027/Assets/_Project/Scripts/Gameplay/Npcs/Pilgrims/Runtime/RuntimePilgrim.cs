@@ -1,5 +1,6 @@
-﻿using System;
+using System;
 using Helteix.Tools.Phases;
+using PFE.Core.ECS;
 using Sirenix.OdinInspector;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -8,11 +9,13 @@ using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Battles;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires;
+using PFE.Gameplay.Entities;
 using PFE.Gameplay.Interactions;
+using PFE.Gameplay.Scripts.Components;
 
 namespace PFE.Gameplay.Npcs.Pilgrims
 {
-    public class RuntimePilgrim : RuntimeNpc<PilgrimInstance, PilgrimData>, IInteractable,
+    public class RuntimePilgrim : RuntimeNpc, IInteractable,
         IPhaseListener<ProtectPilgrimPhase>, 
         IPhaseListener<CampPhase>,
         IPhaseListener<DebugWaitingDialoguePhase>
@@ -72,18 +75,7 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         {
             targetGroup.RemoveMember(member);
         }
-        
-        //--------------------------------------------------
-        
-        private void FixedUpdate()
-        {
-            if (Instance != null)
-            {
-                Instance.UpdatePosition(transform.position);
-            }
-            
-        }
-        
+
         //--------------------------------------------------
         
         public void LaunchInteract()
@@ -131,20 +123,18 @@ namespace PFE.Gameplay.Npcs.Pilgrims
             debugWaitingDialogue.SetResult(true);
         }
         
-        
         //--------------------------------------------------
 
         public void OnPhaseBegin(ProtectPilgrimPhase phase)
         {
             interaction = BattleInteraction;
             protectPhase =  phase;
-            phase.pilgrimInstance.OnPilgrimFinalPosition += LaunchCampfirePhase;
         }
 
 
         public void OnPhaseEnd(ProtectPilgrimPhase phase)
         {
-            phase.pilgrimInstance.OnPilgrimFinalPosition -= LaunchCampfirePhase;
+            Debug.Log($"ProtectPhase is finish");
         }
 
         public void OnPhaseBegin(CampPhase phase)

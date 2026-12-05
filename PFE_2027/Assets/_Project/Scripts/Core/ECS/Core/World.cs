@@ -17,6 +17,8 @@ namespace PFE.Core.ECS
         
         private readonly Stack<int> freeIds = new ();
         private int nextId;
+
+        public CommandBuffer Commands { get; private set; } = new();
         
         public World(int maxEntities)
         {
@@ -75,6 +77,9 @@ namespace PFE.Core.ECS
             return entityStores.Has(entity.id) && GetGeneration(entity.id) == entity.generation;
         }
 
+        public bool IsActive(in Entity entity)
+            => IsAlive(entity) && entityStores.GetRef(entity.id).IsActive;
+
         public void Activate(in Entity entity)
         {
             if(!IsAlive(entity))
@@ -97,6 +102,8 @@ namespace PFE.Core.ECS
             {
                 if(!IsAlive(entity))
                     return;
+
+                AssertNoActiveQuery(nameof(DestroyEntity));
                 
                 toDestroy.Add(entity.id);
 

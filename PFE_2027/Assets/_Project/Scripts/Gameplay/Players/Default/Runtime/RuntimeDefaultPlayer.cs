@@ -1,8 +1,9 @@
-﻿using Sirenix.OdinInspector;
+using Sirenix.OdinInspector;
 using TraversalPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using PFE.Core.ConnectAnimations;
+using PFE.Core.ECS;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Gameplay.BulletTimes;
 
@@ -28,6 +29,8 @@ namespace PFE.Gameplay.Players.Default
         // Same View transform as the CharacterRun: stick inputs are relative to it
         [SerializeField, BoxGroup("References")]
         private Transform view;
+        
+        private World world;
         
         protected override void OnConnected()
         {

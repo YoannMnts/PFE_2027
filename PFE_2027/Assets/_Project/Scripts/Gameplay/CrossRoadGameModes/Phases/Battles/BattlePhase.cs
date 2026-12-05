@@ -5,9 +5,6 @@ using Helteix.ChanneledProperties.Priorities;
 using Helteix.Tools.Phases;
 using UnityEngine;
 using PFE.Core.Area;
-using PFE.Core.NPCs.Pilgrims;
-using PFE.Gameplay.Npcs;
-using PFE.Gameplay.Npcs.Pilgrims;
 using PFE.Gameplay.Players;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Generations;
 
@@ -53,22 +50,14 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Battles
             
             var generateAreaPhase = new GenerateAreaPhase(gameModeContext, currentArea);
             var arenaResult = await generateAreaPhase.Run();
-        
-            var generateNpcPhase = new GenerateNpcPhase(gameModeContext, currentArea, arenaResult.value);
-            await generateNpcPhase.Run();
+            var currentRuntimeArea = arenaResult.value;
 
-            if (!gameModeContext.NpcManager.TryGetFirstData(out PilgrimData pilgrimData))
-            {
-                return false;
-            }
-            bool result = false;
+            var generateNpcPhase = new GenerateNpcPhase(gameModeContext, currentArea, currentRuntimeArea);
+            await generateNpcPhase.Run();
             
-            if (gameModeContext.NpcManager.TryGetInstance(pilgrimData, out INpcInstance npcInstance)
-                && npcInstance is PilgrimInstance pilgrimInstance)
-            {
-                var protectPilgrimPhase = new ProtectPilgrimPhase(gameModeContext, pilgrimInstance);
-                result = await protectPilgrimPhase.Run();
-            }
+            
+            var protectPilgrimPhase = new ProtectPilgrimPhase(gameModeContext, currentRuntimeArea);
+            var result = await protectPilgrimPhase.Run();
             
             return result;
         }

@@ -1,29 +1,10 @@
+using System.ComponentModel;
 using UnityEngine;
 
 namespace PFE.Core.ECS
 {
     public partial class World
     {
-        public bool AddComponent<T>(Entity entity, in T component) where T : struct, IEntityComponent
-        {
-            if (!IsAlive(entity))
-            {
-                Debug.LogError($"[World] {entity.ToString()} is not alive]");
-                return false;
-            }
-
-            var store = GetOrCreateStore<T>();
-            var isNew = store.Set(entity.id, component);
-
-            if (isNew)
-            {
-                ref var meta = ref entityStores.GetRef(entity.id);
-                meta.AddComponent<T>();
-            }
-            
-            return isNew;
-        }
-        
         public bool HasComponent<T>(Entity entity) where T : struct, IEntityComponent
         {
             if (!IsAlive(entity))
@@ -69,7 +50,35 @@ namespace PFE.Core.ECS
             componentRef = new ComponentRef<T>(entity, store, this);
             return true;
         }
+
+        public void ScheduleAddComponent<T>(Entity entity, in T component) where T : struct, IEntityComponent 
+            => Commands.AddComponent(entity, in component);
+
+        public bool AddComponent<T>(Entity entity, in T component) where T : struct, IEntityComponent
+        {
+            if (!IsAlive(entity))
+            {
+                Debug.LogError($"[World] {entity.ToString()} is not alive]");
+                return false;
+            }
+
+            AssertCanAddComponent<T>(entity);
+
+            var store = GetOrCreateStore<T>();
+            var isNew = store.Set(entity.id, component);
+
+            if (isNew)
+            {
+                ref var meta = ref entityStores.GetRef(entity.id);
+                meta.AddComponent<T>();
+            }
+            
+            return isNew;
+        }
         
+        public void ScheduleRemoveComponent<T>(Entity entity) where T : struct, IEntityComponent 
+            => Commands.RemoveComponent<T>(entity);
+
         public bool RemoveComponent<T>(Entity entity) where T : struct, IEntityComponent
         {
             if (!IsAlive(entity))
@@ -83,6 +92,8 @@ namespace PFE.Core.ECS
                 Debug.LogError($"[World] Entity {entity.ToString()} does not have a component {typeof(T)}");
                 return false;
             }
+
+            AssertNoActiveQuery(nameof(RemoveComponent));
 
             if (!TryGetStore<T>(out var store))
             {

@@ -1,5 +1,4 @@
 using Sirenix.OdinInspector;
-using UnityEngine;
 
 namespace PFE.Gameplay.Players.Default
 {
@@ -14,11 +13,6 @@ namespace PFE.Gameplay.Players.Default
         
         private void OnDrawGizmosSelected()
         {
-            if (pilgrim == null)
-                return;
-
-            UnityEditor.Handles.color = new Color(1f,  0f, 0.07f, 1f);
-            UnityEditor.Handles.DrawWireDisc(pilgrim.CurrentPosition, Vector3.up * 2, LeashRadius);
         }
 #endif
     }

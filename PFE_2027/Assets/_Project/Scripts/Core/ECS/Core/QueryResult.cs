@@ -38,7 +38,11 @@ namespace PFE.Core.ECS
                 entities = world.Entities;
                 metas = world.Metas;
                 index = -1;
+                world.BeginQuery();
             }
+
+            // Called by foreach, even on break or exception
+            public void Dispose() => world.EndQuery();
 
             public bool MoveNext()
             {
@@ -58,7 +62,8 @@ namespace PFE.Core.ECS
                 return false;
             }
             
-            public Entity Current => new Entity(entities[index], world.GetGeneration(entities[index]));
+            public EntityAddress Current 
+                => new EntityAddress(world, new Entity(entities[index], world.GetGeneration(entities[index])));
         }
     }
 
