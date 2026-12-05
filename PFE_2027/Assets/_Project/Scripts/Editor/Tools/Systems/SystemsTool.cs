@@ -140,7 +140,7 @@ namespace PFE.Editor.Tools
 
         private void BuildLiveSections()
         {
-            var runners = WorldRunner.Live;
+            var runners = SystemRunner.Live;
             if (runners.Count == 0)
             {
                 content.Add(CreateSection("Systems", "No WorldRunner alive yet (created by the game mode)."));

@@ -13,11 +13,11 @@ namespace PFE.Gameplay.Entities
         public void OnUpdate(World world, float deltaTime)
         {
             var query = EntityQuery.Base.WithAll<PendingNpcComponent>();
-            var feYnnQuery = EntityQuery.Base.WithAll<FeYnnTagComponent>().WithAll<FollowSplineComponent>();
-
-            foreach (var feYnn in world.Query(feYnnQuery))
+            var watchedEntityQuery = EntityQuery.Base.WithAll<FeYnnTagComponent>().WithAll<FollowSplineComponent>();
+            
+            foreach (var watchedEntity in world.Query(watchedEntityQuery))
             {
-                if (!feYnn.TryGetComponent<FollowSplineComponent>(out var followSpline))
+                if (!watchedEntity.TryGetComponent<FollowSplineComponent>(out var followSpline))
                     continue;
                 
                 foreach (var otherAddress in world.Query(query))
@@ -27,7 +27,7 @@ namespace PFE.Gameplay.Entities
 
                     if (pending.progressionGoal <= followSpline.Progression)
                     {
-                        world.ScheduleRemoveComponent<PendingNpcComponent>(otherAddress.entity);
+                        otherAddress.ScheduleRemoveComponent<PendingNpcComponent>();
                         otherAddress.Activate();
                         OnNpcActivate?.Invoke(otherAddress.entity);
                     }

@@ -6,6 +6,7 @@ using PFE.Core.Area;
 using PFE.Core.ECS;
 using PFE.Core.NPCs;
 using PFE.Gameplay.Areas;
+using PFE.Gameplay.Entities;
 using PFE.Gameplay.Scripts.Components;
 
 namespace PFE.Gameplay.CrossRoadGameModes.Phases.Generations
@@ -61,6 +62,27 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Generations
                 }
                 
                 spawnedNpcs.Add(new SpawnedNpc(npcAddress.entity, spawnPoint));
+            }
+
+            var enemyTargetQuery = EntityQuery.Base.WithAll<FeYnnTagComponent>();
+            var enemyQuery = EntityQuery.Base.WithAll<FollowTargetComponent>().WithAll<PlayerAllyComponent>();
+            var world = npcManager.World;
+            foreach (var target in world.Query(enemyTargetQuery))
+            {
+                foreach (var address in world.Query(enemyQuery))
+                {
+                    if(!address.TryGetComponent<PlayerAllyComponent>(out var playerAlly))
+                        continue;
+                    
+                    if(playerAlly.isPlayerAlly)
+                        continue;
+                    
+                    if(!address.TryGetComponentRef<FollowTargetComponent>(out var followTargetRef))
+                        continue;
+                    
+                    ref var followTarget = ref followTargetRef.GetValue();
+                    followTarget.AssignTarget(target.entity);
+                }
             }
             
             return base.Initialize(token);

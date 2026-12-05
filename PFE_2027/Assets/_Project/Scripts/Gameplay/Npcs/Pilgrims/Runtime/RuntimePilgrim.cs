@@ -15,7 +15,7 @@ using PFE.Gameplay.Scripts.Components;
 
 namespace PFE.Gameplay.Npcs.Pilgrims
 {
-    public class RuntimePilgrim : RuntimeNpc<PilgrimData>, IInteractable,
+    public class RuntimePilgrim : RuntimeNpc, IInteractable,
         IPhaseListener<ProtectPilgrimPhase>, 
         IPhaseListener<CampPhase>,
         IPhaseListener<DebugWaitingDialoguePhase>

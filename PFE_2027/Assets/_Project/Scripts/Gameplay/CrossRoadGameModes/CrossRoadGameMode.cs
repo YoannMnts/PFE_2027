@@ -20,7 +20,7 @@ namespace PFE.Gameplay.CrossRoadGameModes
         public int PlayerCount => players.Count;
         
         public World World { get; private set; }
-        public WorldRunner WorldRunner { get; private set; }
+        public SystemRunner SystemRunner { get; private set; }
         public NpcManager NpcManager { get; private set; }
         
         private SceneReference sceneToLoad;
@@ -44,7 +44,7 @@ namespace PFE.Gameplay.CrossRoadGameModes
             await GameController.GameSceneController.LoadSceneWithLoadingScreen(sceneToLoad);
 
             World = new World(64);
-            WorldRunner = new WorldRunner(World);
+            SystemRunner = new SystemRunner(World);
             
             players = DictionaryPool<int, IPlayer>.Get();
             players.Add(0, new DefaultPlayer(GameMetricsSettings.Current.PlayerData));
@@ -84,7 +84,7 @@ namespace PFE.Gameplay.CrossRoadGameModes
 
         protected override Awaitable Dispose(CancellationToken token)
         {
-            WorldRunner.Dispose();
+            SystemRunner.Dispose();
             DictionaryPool<int, IPlayer>.Release(players);
 
             return base.Dispose(token);

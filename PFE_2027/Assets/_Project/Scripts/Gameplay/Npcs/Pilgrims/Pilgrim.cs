@@ -16,7 +16,6 @@ namespace PFE.Gameplay.Npcs.Pilgrims
 
             var address = context.address;
             address.AddComponent<HealthComponent>(new(data.MaxHealth));
-            address.AddComponent<PlayerAllyComponent>(new(data));
             address.AddComponent<FeYnnTagComponent>(new ());
             address.AddComponent<AIMovementComponent>(new ());
             address.AddComponent(new FollowSplineComponent(data.TargetPositionDistance));

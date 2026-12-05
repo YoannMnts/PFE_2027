@@ -8,9 +8,9 @@ namespace PFE.Gameplay.Entities
     public struct PlayerAllyComponent : IEntityComponent
     {
         public readonly bool isPlayerAlly;
-        public PlayerAllyComponent(NpcData data)
+        public PlayerAllyComponent(bool isPlayerAlly)
         {
-            isPlayerAlly = data.IsPlayerAlly;
+            this.isPlayerAlly = isPlayerAlly;
         }
     }
 }

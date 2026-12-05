@@ -374,10 +374,6 @@ PrefabInstance:
       value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 4256211554114645916, guid: b41997d280b81544d842c3cd01d40c3e, type: 3}
-      propertyPath: m_Speed
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4256211554114645916, guid: b41997d280b81544d842c3cd01d40c3e, type: 3}
       propertyPath: m_Height
       value: 1.5
       objectReference: {fileID: 0}
@@ -498,6 +494,7 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 8
+  <DebugFocusModeUI>k__BackingField: {fileID: 0}
   isCameraOnPilgrim: 1
   targetCamera: {fileID: 2315395614688979884}
   targetGroup: {fileID: 4366569995308566924}

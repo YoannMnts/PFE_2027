@@ -2,6 +2,7 @@ using PFE.Gameplay.Scripts.Components;
 using UnityEngine;
 using PFE.Core.ECS;
 using PFE.Core.NPCs;
+using PFE.Gameplay.Entities;
 using PFE.Gameplay.Scripts.NPCs;
 
 namespace PFE.Gameplay.Npcs
@@ -14,7 +15,13 @@ namespace PFE.Gameplay.Npcs
     {
         public virtual void SetupEntity(TData data, EntitySetupContext context)
         {
-            context.address.AddComponent(new NpcTagComponent(data));
+            var address = context.address;
+            address.AddComponent(new NpcTagComponent(data));
+            address.AddComponent<PlayerAllyComponent>(new(data.IsPlayerAlly));
+
+            // Only NPCs that can be pushed get a receiver: no PushbackData = never knocked back
+            if (data.PushbackData != null)
+                address.AddComponent(new KnockbackReceiverComponent(data.PushbackData));
         }
     }
 }

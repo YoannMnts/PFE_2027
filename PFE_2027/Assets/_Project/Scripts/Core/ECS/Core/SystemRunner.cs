@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace PFE.Core.ECS
 {
-    public sealed partial class WorldRunner : IDisposable
+    public sealed partial class SystemRunner : IDisposable
     {
         public World World { get; private set; }
         public SystemGroup FixedUpdateGroup { get; private set; } = new();
@@ -13,16 +13,16 @@ namespace PFE.Core.ECS
 
         private readonly PlayerLoopHook[] hooks;
 
-        public WorldRunner(World world)
+        public SystemRunner(World world)
         {
             World = world;
             CreateRegisteredSystem();
             
             hooks = new[]
             {
-                new PlayerLoopHook(typeof(WorldRunner), LoopType.FixedUpdate, TickFixedUpdateGroup),
-                new PlayerLoopHook(typeof(WorldRunner), LoopType.Update, TickUpdateGroup),
-                new PlayerLoopHook(typeof(WorldRunner), LoopType.LateUpdate, TickLateUpdateGroup),
+                new PlayerLoopHook(typeof(SystemRunner), LoopType.FixedUpdate, TickFixedUpdateGroup),
+                new PlayerLoopHook(typeof(SystemRunner), LoopType.Update, TickUpdateGroup),
+                new PlayerLoopHook(typeof(SystemRunner), LoopType.LateUpdate, TickLateUpdateGroup),
             };
 
             Track(this);

@@ -2,6 +2,8 @@ namespace PFE.Core.ECS
 {
     public readonly struct EntityAddress
     {
+        public static EntityAddress None = new (null, Entity.None);
+        
         public readonly World world;
         public readonly Entity entity;
 
@@ -12,11 +14,31 @@ namespace PFE.Core.ECS
             this.entity = entity;
         }
 
+        public void ScheduleAddComponent<T>(in T component) where T : struct, IEntityComponent
+        {
+            if(!IsValid)
+                return;
+            
+            world.ScheduleAddComponent(entity, component);
+        }
+
         public bool AddComponent<T>(in T component) where T : struct, IEntityComponent 
             => IsValid && world.AddComponent<T>(entity, component);
 
+
+        public void ScheduleRemoveComponent<T>() where T : struct, IEntityComponent
+        {
+            if(!IsValid)
+                return;
+            
+            world.ScheduleRemoveComponent<T>(entity);
+        }
+        
         public bool RemoveComponent<T>() where T : struct, IEntityComponent 
             => IsValid && world.RemoveComponent<T>(entity);
+
+        public bool HasComponent<T>() where T : struct, IEntityComponent
+            => IsValid && world.HasComponent<T>(entity);
 
         public bool TryGetComponent<T>(out T component) where T : struct, IEntityComponent
         {
