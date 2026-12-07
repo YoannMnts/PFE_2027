@@ -35,6 +35,9 @@ namespace PFE.Gameplay.Npcs
         public Transform DebugFocusModeUI { get; private set; }
         
         public virtual AnimationRunner AnimationRunner { get; protected set;}
+        
+        public void SetFocusTarget(bool active) => DebugFocusModeUI.gameObject.SetActive(active);
+
         public virtual EntityAddress Address { get; protected set; }
         public virtual NpcManager NpcManager { get; protected set; }
         public void SetActive()
@@ -43,11 +46,6 @@ namespace PFE.Gameplay.Npcs
                 return;
             
             gameObject.SetActive(true);
-        }
-        
-        public void SetFocusTarget(bool active)
-        {
-            DebugFocusModeUI.gameObject.SetActive(active);
         }
 
         public virtual void Connect(CrossRoadGameModeContext context, EntityAddress address)
@@ -59,6 +57,9 @@ namespace PFE.Gameplay.Npcs
             
             if(!Address.TryGetComponent<NpcTagComponent>(out var npcTagComponent))
                 return;
+            
+            if(Address.TryGetComponentRef<FocusableTagComponent>(out var focusableTagRef))
+                focusableTagRef.GetValue().SetFocusAction(SetFocusTarget);
 
             NavMeshAgent.speed = npcTagComponent.npcData.Speed;
             

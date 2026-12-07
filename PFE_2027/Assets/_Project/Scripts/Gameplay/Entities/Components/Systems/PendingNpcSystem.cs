@@ -5,13 +5,15 @@ using PFE.Gameplay.Scripts.Components;
 
 namespace PFE.Gameplay.Entities
 {
-    [UpdateIn(LoopType.Update)]
-    public class PendingNpcSystem : ISystem
+    [UpdateSystem]
+    public struct PendingNpcSystem : ISystem
     {
         public static event Action<Entity> OnNpcActivate;
         
-        public void OnUpdate(World world, float deltaTime)
+        public void OnUpdate(in WorldState worldState, float deltaTime)
         {
+            var world = worldState.world;
+
             var query = EntityQuery.Base.WithAll<PendingNpcComponent>();
             var watchedEntityQuery = EntityQuery.Base.WithAll<FeYnnTagComponent>().WithAll<FollowSplineComponent>();
             

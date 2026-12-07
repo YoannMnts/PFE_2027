@@ -18,6 +18,7 @@ namespace PFE.Gameplay.Npcs.Enemies
             var address = context.address;
             address.AddComponent(new HealthComponent(data.MaxHealth));
             address.AddComponent(new FollowTargetComponent(Entity.None));
+            address.AddComponent(new FocusableTagComponent(null));
             
             AddSpecificComponent(data, address);
         }

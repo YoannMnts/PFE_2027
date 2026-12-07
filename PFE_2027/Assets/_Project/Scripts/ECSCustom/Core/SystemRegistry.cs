@@ -10,14 +10,14 @@ namespace PFE.Core.ECS
         public readonly struct Entry
         {
             public readonly Type type;
-            public readonly LoopType updateType;
+            public readonly WorldUpdateStage stage;
             public readonly int order;
             public readonly Func<ISystem> create;
 
-            public Entry(Type type, LoopType updateType, int order, Func<ISystem> create)
+            public Entry(Type type, WorldUpdateStage stage, int order, Func<ISystem> create)
             {
                 this.type = type;
-                this.updateType = updateType;
+                this.stage = stage;
                 this.order = order;
                 this.create = create;
             }
@@ -29,7 +29,7 @@ namespace PFE.Core.ECS
 
         public static IReadOnlyCollection<Entry> Entries => entries.Values;
 
-        public static void Add<TSystem>(LoopType phase, int order, Func<ISystem> create) where TSystem : ISystem
-            => entries[typeof(TSystem)] = new Entry(typeof(TSystem), phase, order, create);
+        public static void Add<TSystem>(WorldUpdateStage stage, int order, Func<ISystem> create) where TSystem : ISystem
+            => entries[typeof(TSystem)] = new Entry(typeof(TSystem), stage, order, create);
     }
 }

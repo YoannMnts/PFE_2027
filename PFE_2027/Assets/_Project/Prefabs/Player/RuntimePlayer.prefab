@@ -531,7 +531,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   facingTweenSettings:
-    duration: 0.12
+    duration: 0.3
     ease: 6
     customEase:
       serializedVersion: 2
@@ -833,7 +833,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6424422845071484151, guid: a098ef6d82daf7d418ba7fe29ba3af5f, type: 3}
       propertyPath: m_Value
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6681660460050052901, guid: a098ef6d82daf7d418ba7fe29ba3af5f, type: 3}
       propertyPath: m_Name

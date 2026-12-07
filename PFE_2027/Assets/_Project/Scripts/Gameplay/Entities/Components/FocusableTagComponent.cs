@@ -12,6 +12,8 @@ namespace PFE.Gameplay.Entities
             this.onFocusTarget = onFocusTarget;
         }
         
-        public void SetFocusTarget(bool focusTarget) => onFocusTarget?.Invoke(focusTarget);
+        public void SetFocusAction(Action<bool> onFocusAction) => onFocusTarget = onFocusAction;
+        
+        public void Invoke(bool isActive) => onFocusTarget?.Invoke(isActive);
     }
 }

@@ -6,6 +6,7 @@ using PFE.Core.ConnectAnimations;
 using PFE.Core.ECS;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Gameplay.BulletTimes;
+using PFE.Gameplay.CrossRoadGameModes;
 
 namespace PFE.Gameplay.Players.Default
 {
@@ -30,7 +31,8 @@ namespace PFE.Gameplay.Players.Default
         [SerializeField, BoxGroup("References")]
         private Transform view;
         
-        private World world;
+        private CrossRoadGameModeContext gameModeContext;
+        public World World => gameModeContext.gameMode?.World; 
         
         protected override void OnConnected()
         {

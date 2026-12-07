@@ -18,14 +18,14 @@ namespace PFE.Core.ECS
             return this;
         }
 
-        public void Update(World world, float deltaTime)
+        public void Update(in WorldState worldState, float deltaTime)
         {
             foreach (var system in systems)
             {
                 BeginSample();
                 try
                 {
-                    system.OnUpdate(world, deltaTime);
+                    system.OnUpdate(worldState, deltaTime);
                 }
                 catch (Exception e)
                 {

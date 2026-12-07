@@ -13,7 +13,7 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Battles
 {
     public class ProtectPilgrimPhase : PhaseCompletionSource<bool>
     {
-        private readonly CrossRoadGameModeContext gameModeContext;
+        public readonly CrossRoadGameModeContext gameModeContext;
         private readonly IRuntimeArea currentArea;
         public IEnumerable<IPlayer> Players => gameModeContext.gameMode.Players;
         private ChannelKey interactStateKey;

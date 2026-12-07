@@ -6,11 +6,14 @@ using UnityEngine;
 namespace PFE.Gameplay.Entities
 {
     // Update rather than FixedUpdate: the slide is applied every frame by the runtime (NavMeshAgent.Move)
-    [UpdateIn(LoopType.Update)]
-    public class KnockbackSystem : ISystem
+    
+    [UpdateSystem]
+    public struct KnockbackSystem : ISystem
     {
-        public void OnUpdate(World world, float deltaTime)
+        public void OnUpdate(in WorldState worldState, float deltaTime)
         {
+            var world = worldState.world;
+
             var query = EntityQuery.Base.WithAll<KnockbackComponent>();
             foreach (var address in world.Query(query))
             {
