@@ -53,7 +53,6 @@ namespace PFE.Gameplay.Players.Default
             if (focusState == FocusState.Lock)
             {
                 lastFocusTarget = currentFocusTarget;
-                currentFocusTarget.DebugFocusModeUI.gameObject.SetActive(false);
                 
                 Unfocus();
                 return;
@@ -68,12 +67,13 @@ namespace PFE.Gameplay.Players.Default
             currentFocusTarget = target;
             focusState = FocusState.Lock;
             targetFacingDirection.AddPriority(focusChannel, PriorityTags.Highest, GetFocusDirection());
-            currentFocusTarget.DebugFocusModeUI.gameObject.SetActive(true);
+            currentFocusTarget.SetFocusTarget(true);
         }
 
         private void Unfocus()
         {
             focusState = FocusState.Unlock;
+            currentFocusTarget.SetFocusTarget(false);
             targetFacingDirection.RemovePriority(focusChannel);
             currentFocusTarget = null;
         }

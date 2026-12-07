@@ -20,20 +20,19 @@ namespace PFE.Core.ECS
 
         public void Update(World world, float deltaTime)
         {
-            for (int i = 0; i < systems.Count; i++)
+            foreach (var system in systems)
             {
                 BeginSample();
                 try
                 {
-                    var system = systems[i];
                     system.OnUpdate(world, deltaTime);
                 }
                 catch (Exception e)
                 {
-                    RecordError(i);
+                    RecordError(systems.IndexOf(system));
                     Debug.LogError(e);
                 }
-                EndSample(i);
+                EndSample(systems.IndexOf(system));
             }
         }
     }

@@ -44,6 +44,11 @@ namespace PFE.Gameplay.Npcs
             
             gameObject.SetActive(true);
         }
+        
+        public void SetFocusTarget(bool active)
+        {
+            DebugFocusModeUI.gameObject.SetActive(active);
+        }
 
         public virtual void Connect(CrossRoadGameModeContext context, EntityAddress address)
         {
@@ -83,6 +88,8 @@ namespace PFE.Gameplay.Npcs
             
             if (NavMeshAgent != null)
                 NavMeshAgent.updateRotation = Mesh == null;
+            
+            DebugFocusModeUI?.gameObject.SetActive(false);
         }
         
         protected virtual void OnEnable()
