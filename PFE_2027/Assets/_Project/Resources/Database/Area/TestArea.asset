@@ -13,7 +13,14 @@ MonoBehaviour:
   m_Name: TestArea
   m_EditorClassIdentifier: PFE.Core::PFE.Core.Area.RoadAreaData
   guidText: 9cd059eb-de40-410d-ae0d-c0988c146572
-  <Prefab>k__BackingField: {fileID: 8375614944129119740, guid: 30cc956f13abd4a4c96da88d8359f987, type: 3}
+  <AreaPrefab>k__BackingField: {fileID: 0}
   <SpawnPoints>k__BackingField:
   - <AnchorId>k__BackingField: Anchor_0
     <Npc>k__BackingField: {fileID: 11400000, guid: 948e340461a85ce46aa3862b2f4f45eb, type: 2}
+    <Progression>k__BackingField: 0
+  <GlobalSfx>k__BackingField: {fileID: 0}
+  <GlobalSfxVolume>k__BackingField: 1
+  sound:
+    _entity: {fileID: 11400000, guid: 2e4d8a3f628316a47bdc827ad315f4f6, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
