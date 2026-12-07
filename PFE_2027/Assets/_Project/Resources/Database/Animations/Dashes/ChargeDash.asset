@@ -18,12 +18,23 @@ MonoBehaviour:
   - rid: 4376917799354237051
   - rid: 4376917803787616258
   - rid: 4376917799354237118
+  - rid: 1685276619941347337
   <Duration>k__BackingField: 0
   <Cooldown>k__BackingField: 0.4
   <MaxCooldown>k__BackingField: 0
   references:
     version: 2
     RefIds:
+    - rid: 1685276619941347337
+      type: {class: SfxLauncher, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
+      data:
+        <Window>k__BackingField:
+          <Start>k__BackingField: 0
+          <End>k__BackingField: 0.01
+        <Clip>k__BackingField:
+          _entity: {fileID: 11400000, guid: 848e30becaf61cd459b9a5bfd01a1fe3, type: 2}
+          ID: 0
+          <DebugObject>k__BackingField: {fileID: 0}
     - rid: 4376917799354237051
       type: {class: Hitbox, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:

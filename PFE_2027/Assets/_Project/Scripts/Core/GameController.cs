@@ -23,7 +23,6 @@ namespace PFE.Core
             GameDatabase = new GameDatabase();
             MusicManager = new MusicManager();
             SfxManager = new SFXManager();
-
             
             GameDatabase.Load();
         }

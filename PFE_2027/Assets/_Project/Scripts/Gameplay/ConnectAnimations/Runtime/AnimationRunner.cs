@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Ami.BroAudio;
 using UnityEngine;
 using PFE.Core.Fight.Charges;
 using PFE.Gameplay.Animations;
@@ -31,6 +32,7 @@ namespace PFE.Gameplay.ConnectAnimations
         private float currentSeconds;       // Real duration of the current action, converts windows into seconds
         private HitboxHitHandler currentHit;
         private float startTime;            // Time.time when the current action began
+        private SoundID currentSound =  default;
 
         public bool IsRunning => current != null;
 
@@ -212,8 +214,7 @@ namespace PFE.Gameplay.ConnectAnimations
 
                 if (timed is SfxLauncher launcher)
                 {
-                    var currentClip = launcher.Clip;
-                    GameController.SfxManager.PlaySfx(currentClip);
+                    currentSound = launcher.Clip;
                 }
 
                 TimeWindow window = timed.Window;
@@ -236,6 +237,12 @@ namespace PFE.Gameplay.ConnectAnimations
                     Query(in hitbox, resolvedAnchors[i]);
                     if (playId != tickingPlayId)
                         return;
+                }
+
+                if (flag is SfxLauncher)
+                {
+                    GameController.SfxManager.PlaySfx(currentSound);
+                    Debug.Log($"[AnimationRunner] animation should play {currentSound}");
                 }
             }
 

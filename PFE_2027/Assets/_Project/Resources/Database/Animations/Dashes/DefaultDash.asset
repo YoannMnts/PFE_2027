@@ -17,12 +17,23 @@ MonoBehaviour:
   flags:
   - rid: 4376917797697486954
   - rid: 4376917799354237137
+  - rid: 1685276619941347338
   <Duration>k__BackingField: 0
   <Cooldown>k__BackingField: 0.4
   <MaxCooldown>k__BackingField: 0
   references:
     version: 2
     RefIds:
+    - rid: 1685276619941347338
+      type: {class: SfxLauncher, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
+      data:
+        <Window>k__BackingField:
+          <Start>k__BackingField: 0
+          <End>k__BackingField: 0.01
+        <Clip>k__BackingField:
+          _entity: {fileID: 11400000, guid: 848e30becaf61cd459b9a5bfd01a1fe3, type: 2}
+          ID: 0
+          <DebugObject>k__BackingField: {fileID: 0}
     - rid: 4376917797697486954
       type: {class: ChargeUp, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:
