@@ -17,7 +17,7 @@ MonoBehaviour:
   _group: {fileID: 0}
   Clips:
   - AudioClip: {fileID: 8300000, guid: c75e4fee3ceb28c48adc441b4412fa7a, type: 3}
-    Volume: 0.4
+    Volume: 0.1051333
     Delay: 0
     StartPosition: 0
     EndPosition: 0

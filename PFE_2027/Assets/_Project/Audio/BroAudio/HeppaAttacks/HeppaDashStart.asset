@@ -17,13 +17,13 @@ MonoBehaviour:
   _group: {fileID: 0}
   Clips:
   - AudioClip: {fileID: 8300000, guid: 37524b5356dcaee45ab6809c1e754404, type: 3}
-    Volume: 1
+    Volume: 0.20177144
     Delay: 0
     StartPosition: 0
     EndPosition: 0
     FadeIn: 0
     FadeOut: 0
-    Weight: 0
+    Weight: 10
   <AudioAsset>k__BackingField: {fileID: 11400000, guid: b4dfa2a352cd0d049ac4ad8431321762, type: 2}
   <AudioType>k__BackingField: 8
   <MasterVolume>k__BackingField: 1
