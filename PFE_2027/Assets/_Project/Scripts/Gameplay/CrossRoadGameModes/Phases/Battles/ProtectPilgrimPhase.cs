@@ -28,11 +28,9 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Battles
         {
             var world = gameModeContext.gameMode.World;
             
-            // The path only exists once the area is generated
             var feYnnQuery = EntityQuery.Base.WithAll<FeYnnTagComponent>().WithAll<FollowSplineComponent>();
             foreach (var feYnn in world.Query(feYnnQuery))
             {
-                // Value change through the ref: allowed during a query
                 if (feYnn.TryGetComponentRef<FollowSplineComponent>(out var followSpline))
                     followSpline.GetValue().SetPath(currentArea.Path);
             }

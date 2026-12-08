@@ -11,7 +11,7 @@ using PFE.Gameplay.Areas;
 
 namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires
 {
-    public class CampPhase : PhaseCompletionSource<DialoguePhase>
+    public class CampPhase : PhaseCompletionSource<bool>
     {
         private readonly CrossRoadGameModeContext gameModeContext;
         private ChannelKey playerKey;

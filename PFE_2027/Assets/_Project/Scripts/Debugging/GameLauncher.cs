@@ -21,7 +21,7 @@ namespace PFE.Debugging
             
             private int startLaunchIndex = int.MaxValue;
 
-            public DebugGameMode(AreaData currentAreaData) : base(SceneReference.FromScenePath(SceneManager.GetActiveScene().path), currentAreaData)
+            public DebugGameMode(AreaData currentAreaData) : base(SceneReference.FromScenePath(SceneManager.GetActiveScene().path))
             {
                 this.currentAreaData = currentAreaData;
             }

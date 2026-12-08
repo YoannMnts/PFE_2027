@@ -5,6 +5,8 @@ using Sirenix.OdinInspector;
 using Unity.Cinemachine;
 using UnityEngine;
 using PFE.Core.NPCs.Pilgrims;
+using PFE.Core.Scripts.DataMapping;
+using PFE.Gameplay.Areas;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Battles;
@@ -17,8 +19,7 @@ namespace PFE.Gameplay.Npcs.Pilgrims
 {
     public class RuntimePilgrim : RuntimeNpc, IInteractable,
         IPhaseListener<ProtectPilgrimPhase>, 
-        IPhaseListener<CampPhase>,
-        IPhaseListener<DebugWaitingDialoguePhase>
+        IPhaseListener<CampPhase>
     {
         [SerializeField, BoxGroup("Debugs")]
         private bool isCameraOnPilgrim = true;
@@ -34,10 +35,7 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         
         private CampPhase campPhase;
         private ProtectPilgrimPhase protectPhase;
-        private DebugWaitingDialoguePhase debugWaitingDialogue;
-
-
-
+        
         //--------------------------------------------------
         
         protected override void OnSetup(CrossRoadGameModeContext context)
@@ -54,7 +52,6 @@ namespace PFE.Gameplay.Npcs.Pilgrims
             base.OnEnable();
             this.Register<ProtectPilgrimPhase>();
             this.Register<CampPhase>();
-            this.Register<DebugWaitingDialoguePhase>();
         }
 
         protected override void OnDisable()
@@ -62,7 +59,6 @@ namespace PFE.Gameplay.Npcs.Pilgrims
             base.OnDisable();
             this.Unregister<ProtectPilgrimPhase>();
             this.Unregister<CampPhase>();
-            this.Unregister<DebugWaitingDialoguePhase>();
         }
         
         //--------------------------------------------------
@@ -87,18 +83,10 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         
         private void BattleInteraction()
         {
-            //TODO grappin
-            Debug.Log($"{this} is interacting on battle");
+            //TODO faire le launch de competence
         }
         
         //----------------------- CAMPFIRE ---------------------------
-        
-        private void LaunchCampfirePhase()
-        {
-            Debug.Log($"lAUNCH CAMPFIRE Phase");
-
-            protectPhase.SetResult(true);
-        }
         
         private void CampInteraction()
         {
@@ -107,20 +95,10 @@ namespace PFE.Gameplay.Npcs.Pilgrims
                 return;
             }
             
-            //TODO mettre une methode dans l'instance pour lancer le dialogue 
-            var dialoguePhase = new DialoguePhase(gameModeContext, campPhase.dialogueArea);
-            //dialoguePhase.Run();
-            //lancer et attendre la dialogue phase
-            campPhase.SetResult(dialoguePhase);
-        }
-        
-        //----------------------- DIALOGUE ---------------------------
-        
-        //debug a retirer
-        private void DialogueInteraction()
-        {
-            Debug.Log($"{this} is interacting on dialogue");
-            debugWaitingDialogue.SetResult(true);
+            campPhase.SetResult(true);
+            
+            if(campPhase.dialogueArea.TryGet(out IAreaContainer container))
+                container.LaunchPhase(campPhase.dialogueArea, gameModeContext).LogExceptionsAndForget();
         }
         
         //--------------------------------------------------
@@ -145,16 +123,6 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         }
 
         public void OnPhaseEnd(CampPhase phase)
-        {
-        }
-
-        public void OnPhaseBegin(DebugWaitingDialoguePhase phase)
-        {
-            debugWaitingDialogue = phase;
-            interaction = DialogueInteraction;
-        }
-
-        public void OnPhaseEnd(DebugWaitingDialoguePhase phase)
         {
         }
     }

@@ -18,15 +18,10 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Battles
         public IEnumerable<IPlayer> Players => gameModeContext.gameMode.Players;
         
         private readonly RoadAreaData currentArea;
-
         
-        public BattlePhase(CrossRoadGameModeContext gameModeContext, RoadAreaData currentArea) : this(gameModeContext)
+        public BattlePhase(CrossRoadGameModeContext gameModeContext, RoadAreaData currentArea)
         {
             this.currentArea = currentArea;
-        }
-
-        private BattlePhase(CrossRoadGameModeContext gameModeContext)
-        {
             this.gameModeContext = gameModeContext;
         }
         
