@@ -1,14 +1,6 @@
-using System;
-using System.Collections.Generic;
-using System.Reflection;
-using UnityEditor;
-using UnityEngine.LowLevel;
-using UnityEngine.UIElements;
-using PFE.Core.ECS;
-using PFE.Core.ECS.Attributes;
-
 namespace PFE.Editor.Tools
 {
+    /*
     /// <summary>
     /// Systems tab: where the ECS systems run.
     /// Player Loop: the hooks really inserted in Unity's PlayerLoop (a phase without hook never ticks its group).
@@ -290,4 +282,5 @@ namespace PFE.Editor.Tools
             return label;
         }
     }
+    */
 }

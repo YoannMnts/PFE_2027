@@ -58,6 +58,7 @@ namespace PFE.Gameplay.Players.Default
         
         void IPhaseListener<ProtectPilgrimPhase>.OnPhaseBegin(ProtectPilgrimPhase phase)
         {
+            gameModeContext = phase.gameModeContext;
         }
 
         void IPhaseListener<ProtectPilgrimPhase>.OnPhaseEnd(ProtectPilgrimPhase phase)
@@ -88,7 +89,6 @@ namespace PFE.Gameplay.Players.Default
         void IPhaseListener<CleanupPhase>.OnPhaseBegin(CleanupPhase phase)
         {
             rigidBody.constraints = RigidbodyConstraints.FreezeAll;
-            world = phase.context.gameMode.World;
         }
 
         void IPhaseListener<CleanupPhase>.OnPhaseEnd(CleanupPhase phase)

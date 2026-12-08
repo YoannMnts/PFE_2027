@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
+using CustomECS;
 using Helteix.ChanneledProperties;
 using Helteix.ChanneledProperties.Priorities;
+using PFE.Gameplay.Entities;
+using PFE.Gameplay.Npcs;
 using UnityEngine;
 using UnityEngine.Pool;
 using PFE.Gameplay.Npcs.Enemies;
@@ -20,10 +23,10 @@ namespace PFE.Gameplay.Players.Default
         // One enemy found in the focus radius, with its selection cost (lower is better)
         private readonly struct FocusTarget : IComparable<FocusTarget>
         {
-            public readonly RuntimeEnemy enemy;
+            public readonly Entity enemy;
             public readonly float cost;
 
-            public FocusTarget(RuntimeEnemy enemy, float cost)
+            public FocusTarget(Entity enemy, float cost)
             {
                 this.enemy = enemy;
                 this.cost = cost;
@@ -40,8 +43,8 @@ namespace PFE.Gameplay.Players.Default
         private const float SWITCH_FOCUS_RESET = 0.3f;
         private readonly Collider[] focusResults = new Collider[MAX_RESULTS];
         
-        private RuntimeEnemy currentFocusTarget;
-        private RuntimeEnemy lastFocusTarget;
+        private Entity currentFocusTarget;
+        private Entity lastFocusTarget;
 
         private FocusState focusState = FocusState.Unlock;
         private readonly ChannelKey focusChannel = ChannelKey.GetUniqueChannelKey();
@@ -52,30 +55,41 @@ namespace PFE.Gameplay.Players.Default
         {
             if (focusState == FocusState.Lock)
             {
-                lastFocusTarget = currentFocusTarget;
-                currentFocusTarget.DebugFocusModeUI.gameObject.SetActive(false);
-                
                 Unfocus();
                 return;
             }
 
             if (!TryFindFocusTarget(mesh, Player.Data.FocusRadius, hitMask, out var target))
             {
-                currentFocusTarget = null;
+                currentFocusTarget = Entity.None;
                 return;
             }
+
+            var address = new EntityAddress(World, target);
+            if(!address.TryGetComponentRef<FocusableTagComponent>(out var focusableRef))
+                return;
             
-            currentFocusTarget = target;
+            var focusable = focusableRef.GetValue();
+            focusable.Invoke(true);
+            
             focusState = FocusState.Lock;
+            currentFocusTarget = target;
             targetFacingDirection.AddPriority(focusChannel, PriorityTags.Highest, GetFocusDirection());
-            currentFocusTarget.DebugFocusModeUI.gameObject.SetActive(true);
         }
 
         private void Unfocus()
         {
             focusState = FocusState.Unlock;
+
+            var address = new EntityAddress(World, currentFocusTarget);
+            if(!address.TryGetComponentRef<FocusableTagComponent>(out var focusableRef))
+                return;
+            
+            var focusable = focusableRef.GetValue();
+            focusable.Invoke(false);
+            
             targetFacingDirection.RemovePriority(focusChannel);
-            currentFocusTarget = null;
+            currentFocusTarget = Entity.None;
         }
 
         // Called with the right stick value, including (0, 0) when it is released
@@ -108,8 +122,14 @@ namespace PFE.Gameplay.Players.Default
             lastFocusTarget = currentFocusTarget;
             currentFocusTarget = target;
             
-            lastFocusTarget.DebugFocusModeUI.gameObject.SetActive(false);
-            currentFocusTarget.DebugFocusModeUI.gameObject.SetActive(true);
+            var lastAddress = new EntityAddress(World, lastFocusTarget);
+            var currentAddress = new EntityAddress(World, currentFocusTarget);
+            
+            if(lastAddress.TryGetComponentRef<FocusableTagComponent>(out var lastFocusRef))
+                lastFocusRef.GetValue().Invoke(false);
+            
+            if(currentAddress.TryGetComponentRef<FocusableTagComponent>(out var currentFocusRef))
+                currentFocusRef.GetValue().Invoke(true);
             
             targetFacingDirection.Write(focusChannel, GetFocusDirection());
         }
@@ -121,7 +141,7 @@ namespace PFE.Gameplay.Players.Default
                 return;
             }
 
-            if (currentFocusTarget == null)
+            if (currentFocusTarget == Entity.None)
             {
                 Unfocus();
                 return;
@@ -132,19 +152,22 @@ namespace PFE.Gameplay.Players.Default
 
         private Vector3 GetFocusDirection()
         {
-            Vector3 direction = currentFocusTarget.transform.position - mesh.position;
+            if(!World.TryGetComponent<AIMovementComponent>(currentFocusTarget,out var aiMovementComponent))
+                return Vector3.zero;
+                
+            Vector3 direction = aiMovementComponent.CurrentPosition - mesh.position;
             direction.y = 0f;
             return direction;
         }
 
-        private bool TryFindFocusTarget(Transform owner, float radius, LayerMask mask, out RuntimeEnemy target) 
+        private bool TryFindFocusTarget(Transform owner, float radius, LayerMask mask, out Entity target) 
             => TryFindFocusTarget(owner.position, owner.forward, radius, mask, out target);
 
-        private bool TryFindFocusTarget(Vector3 origin, Vector3 forward, float radius, LayerMask mask, out RuntimeEnemy target)
+        private bool TryFindFocusTarget(Vector3 origin, Vector3 forward, float radius, LayerMask mask, out Entity target)
         {
             using (ListPool<FocusTarget>.Get(out List<FocusTarget> focusTargets))
             {
-                target = null;
+                target = Entity.None;
 
                 forward.y = 0f;
                 if (forward.sqrMagnitude < MIN_SQR_DISTANCE)
@@ -165,14 +188,29 @@ namespace PFE.Gameplay.Players.Default
         {
             var data = Player.Data;
 
-            int count = Physics.OverlapSphereNonAlloc(origin, radius, focusResults, mask, QueryTriggerInteraction.Collide);
-            for (int i = 0; i < count; i++)
+            var enemyQuery = EntityQuery.Base
+                .WithAll<FocusableTagComponent>()
+                .WithAll<AIMovementComponent>()
+                .WithAll<PlayerAllyComponent>();
+                
+            foreach (var address in World.Query(enemyQuery, true))
             {
-                RuntimeEnemy enemy = focusResults[i].GetComponentInParent<RuntimeEnemy>();
-                if (enemy == null || ContainsFocusTarget(enemy, focusTargets) || enemy == currentFocusTarget)
+                if (address.entity == Entity.None || ContainsFocusTarget(address.entity, focusTargets) || address.entity == currentFocusTarget)
                     continue;
                 
-                Vector3 toEnemy = enemy.transform.position - origin;
+                if(!address.TryGetComponent<FocusableTagComponent>(out _))
+                    continue;
+                
+                if(!address.TryGetComponent<PlayerAllyComponent>(out var playerAllyComponent))
+                    continue;
+                
+                if(!address.TryGetComponent<AIMovementComponent>(out var aiMovementComponent))
+                    continue;
+                
+                if(playerAllyComponent.isPlayerAlly)
+                    continue;
+                
+                Vector3 toEnemy = aiMovementComponent.CurrentPosition - origin;
                 toEnemy.y = 0f;
                 if (toEnemy.sqrMagnitude < MIN_SQR_DISTANCE)
                     continue;
@@ -182,16 +220,16 @@ namespace PFE.Gameplay.Players.Default
                 float distance01 = Mathf.Clamp01(toEnemy.magnitude / radius);
 
                 float cost = angle01 * data.FocusAngleWeight + distance01 * data.FocusDistanceWeight;
-                focusTargets.Add(new FocusTarget(enemy, cost));
+                focusTargets.Add(new FocusTarget(address.entity, cost));
             }
         }
 
         // An enemy with several colliders is returned once per collider by the overlap
-        private bool ContainsFocusTarget(RuntimeEnemy enemy, List<FocusTarget> focusTargets)
+        private bool ContainsFocusTarget(Entity target, List<FocusTarget> focusTargets)
         {
             for (int i = 0; i < focusTargets.Count; i++)
             {
-                if (focusTargets[i].enemy == enemy)
+                if (focusTargets[i].enemy == target)
                     return true;
             }
             return false;

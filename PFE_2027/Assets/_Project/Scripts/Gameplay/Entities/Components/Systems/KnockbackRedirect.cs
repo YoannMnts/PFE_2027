@@ -1,4 +1,4 @@
-using PFE.Core.ECS;
+using CustomECS;
 using PFE.Core.Fight.Pushbacks;
 using PFE.Gameplay.Scripts.Components;
 using UnityEngine;

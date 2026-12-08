@@ -1,5 +1,4 @@
-using PFE.Core.ECS;
-using PFE.Core.ECS.Attributes;
+using CustomECS;
 using PFE.Gameplay.Scripts.Components;
 using Unity.Mathematics;
 using UnityEngine;
@@ -7,12 +6,14 @@ using UnityEngine.Splines;
 
 namespace PFE.Gameplay.Entities
 {
-    [UpdateIn(LoopType.FixedUpdate)]
-    public class FollowSplineSystem : ISystem
+    [UpdateSystem]
+    public struct FollowSplineSystem : ISystem
     {
-        public void OnUpdate(World world, float deltaTime)
+        public void OnUpdate(in WorldState worldState, float deltaTime)
         {
+            var world = worldState.world;
             var query = EntityQuery.Base.WithAll<FollowSplineComponent>().WithAll<AIMovementComponent>();
+            
             foreach (var address in world.Query(query))
             {
                 if (!address.TryGetComponentRef<FollowSplineComponent>(out var followSplineRef))

@@ -11,5 +11,6 @@ namespace PFE.Gameplay.Npcs
         public bool IsKnockedBack { get; }
         public AnimationRunner AnimationRunner { get; }
         public void ApplyKnockback(in KnockbackRequest request);
+        public void SetFocusTarget(bool active);
     }
 }

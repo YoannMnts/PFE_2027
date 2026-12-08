@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Threading;
+using CustomECS;
 using Helteix.Tools.Phases;
 using UnityEngine;
 using PFE.Core.Area;
-using PFE.Core.ECS;
 using PFE.Core.NPCs;
 using PFE.Gameplay.Areas;
 using PFE.Gameplay.Entities;

@@ -1,7 +1,7 @@
+using CustomECS;
 using PFE.Core.Area;
 using PFE.Core.Scripts.DataMapping;
 using PFE.Gameplay.Scripts.Components;
-using PFE.Core.ECS;
 using PFE.Core.NPCs;
 using PFE.Core.NPCs.Pilgrims;
 using PFE.Gameplay.Areas;

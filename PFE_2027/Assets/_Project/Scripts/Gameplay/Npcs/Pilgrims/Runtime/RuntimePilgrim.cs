@@ -1,6 +1,6 @@
 using System;
 using Helteix.Tools.Phases;
-using PFE.Core.ECS;
+using CustomECS;
 using Sirenix.OdinInspector;
 using Unity.Cinemachine;
 using UnityEngine;

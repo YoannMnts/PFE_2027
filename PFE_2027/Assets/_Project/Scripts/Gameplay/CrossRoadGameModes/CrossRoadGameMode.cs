@@ -1,16 +1,17 @@
 using System.Collections.Generic;
 using System.Threading;
+using CustomECS;
 using Eflatun.SceneReference;
 using UnityEngine;
 using UnityEngine.Pool;
 using PFE.Core;
 using PFE.Core.Area;
-using PFE.Core.ECS;
 using PFE.Core.GameModes;
 using PFE.Core.GameSettings;
 using PFE.Gameplay.Npcs;
 using PFE.Gameplay.Players;
 using PFE.Gameplay.Players.Default;
+using SystemRunner = CustomECS.SystemRunner;
 
 namespace PFE.Gameplay.CrossRoadGameModes
 {

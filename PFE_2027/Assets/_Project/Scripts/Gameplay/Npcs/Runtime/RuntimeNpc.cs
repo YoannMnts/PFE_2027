@@ -1,10 +1,10 @@
-﻿using PFE.Core.ConnectAnimations;
+﻿using CustomECS;
+using PFE.Core.ConnectAnimations;
 using PrimeTween;
 using Sirenix.OdinInspector;
 using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.AI;
-using PFE.Core.ECS;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.Entities;
@@ -35,6 +35,9 @@ namespace PFE.Gameplay.Npcs
         public Transform DebugFocusModeUI { get; private set; }
         
         public virtual AnimationRunner AnimationRunner { get; protected set;}
+        
+        public void SetFocusTarget(bool active) => DebugFocusModeUI.gameObject.SetActive(active);
+
         public virtual EntityAddress Address { get; protected set; }
         public virtual NpcManager NpcManager { get; protected set; }
         public void SetActive()
@@ -54,6 +57,9 @@ namespace PFE.Gameplay.Npcs
             
             if(!Address.TryGetComponent<NpcTagComponent>(out var npcTagComponent))
                 return;
+            
+            if(Address.TryGetComponentRef<FocusableTagComponent>(out var focusableTagRef))
+                focusableTagRef.GetValue().SetFocusAction(SetFocusTarget);
 
             NavMeshAgent.speed = npcTagComponent.npcData.Speed;
             
@@ -83,6 +89,8 @@ namespace PFE.Gameplay.Npcs
             
             if (NavMeshAgent != null)
                 NavMeshAgent.updateRotation = Mesh == null;
+            
+            DebugFocusModeUI?.gameObject.SetActive(false);
         }
         
         protected virtual void OnEnable()

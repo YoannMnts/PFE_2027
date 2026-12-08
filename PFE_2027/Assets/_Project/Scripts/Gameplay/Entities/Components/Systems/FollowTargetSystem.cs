@@ -1,14 +1,16 @@
-using PFE.Core.ECS;
-using PFE.Core.ECS.Attributes;
+using CustomECS;
 using PFE.Gameplay.Scripts.Components;
 
 namespace PFE.Gameplay.Entities
 {
-    [UpdateIn(LoopType.LateUpdate)]
-    public class FollowTargetSystem : ISystem
+    
+    [UpdateSystem(order: 5)]
+    public struct FollowTargetSystem : ISystem
     {
-        public void OnUpdate(World world, float deltaTime)
+        public void OnUpdate(in WorldState worldState, float deltaTime)
         {
+            var world = worldState.world;
+
             var moveEntityQuery = EntityQuery.Base.WithAll<FollowTargetComponent>().WithAll<AIMovementComponent>();
             
             foreach (var moveableAddress in world.Query(moveEntityQuery))

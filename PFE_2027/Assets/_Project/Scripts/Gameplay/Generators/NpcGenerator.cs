@@ -1,3 +1,4 @@
+using CustomECS;
 using Helteix.Tools;
 using Helteix.Tools.Phases;
 using PFE.Core.Scripts.DataMapping;
@@ -5,7 +6,6 @@ using PFE.Gameplay.Scripts.Components;
 using UnityEngine;
 using UnityEngine.Pool;
 using PFE.Core.Area;
-using PFE.Core.ECS;
 using PFE.Core.NPCs.Pilgrims;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Battles;

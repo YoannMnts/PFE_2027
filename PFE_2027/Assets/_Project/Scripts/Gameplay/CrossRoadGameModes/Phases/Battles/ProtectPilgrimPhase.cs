@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Threading;
+using CustomECS;
 using Helteix.ChanneledProperties;
 using Helteix.Tools.Phases;
-using PFE.Core.ECS;
 using PFE.Gameplay.Areas;
 using PFE.Gameplay.Entities;
 using PFE.Gameplay.Players;
@@ -13,7 +13,7 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Battles
 {
     public class ProtectPilgrimPhase : PhaseCompletionSource<bool>
     {
-        private readonly CrossRoadGameModeContext gameModeContext;
+        public readonly CrossRoadGameModeContext gameModeContext;
         private readonly IRuntimeArea currentArea;
         public IEnumerable<IPlayer> Players => gameModeContext.gameMode.Players;
         private ChannelKey interactStateKey;

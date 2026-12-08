@@ -1,4 +1,4 @@
-using PFE.Core.ECS;
+using CustomECS;
 using UnityEngine.Splines;
 
 namespace PFE.Gameplay.Scripts.Components
@@ -31,6 +31,7 @@ namespace PFE.Gameplay.Scripts.Components
             spline = splineContainer;
             return true;
         }
+        
         public void SetPath(SplineContainer path)
         {
             splineContainer = path;
