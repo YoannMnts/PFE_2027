@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Threading;
+using CustomECS;
 using Helteix.ChanneledProperties;
 using Helteix.Tools.Phases;
-using PFE.Core.ECS;
 using PFE.Gameplay.Areas;
 using PFE.Gameplay.Entities;
 using PFE.Gameplay.Players;

@@ -1,5 +1,5 @@
+using CustomECS;
 using Helteix.ChanneledProperties.Formulas;
-using PFE.Core.ECS;
 using PFE.Core.Fight;
 
 namespace PFE.Gameplay.Entities

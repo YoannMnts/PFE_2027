@@ -1,7 +1,7 @@
 ﻿using PFE.Core.Scripts.DataMapping.Attributes;
 using PFE.Core.Scripts.DataMapping.Interfaces;
 using UnityEngine;
-using PFE.Core.ECS;
+using CustomECS;
 using PFE.Core.NPCs;
 using PFE.Gameplay.Scripts.NPCs;
 

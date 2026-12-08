@@ -1,6 +1,5 @@
 using System;
-using PFE.Core.ECS;
-using PFE.Core.ECS.Attributes;
+using CustomECS;
 using PFE.Gameplay.Scripts.Components;
 
 namespace PFE.Gameplay.Entities

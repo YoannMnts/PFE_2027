@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
+using CustomECS;
 using Helteix.ChanneledProperties;
 using Helteix.ChanneledProperties.Priorities;
-using PFE.Core.ECS;
 using PFE.Gameplay.Entities;
 using PFE.Gameplay.Npcs;
 using UnityEngine;

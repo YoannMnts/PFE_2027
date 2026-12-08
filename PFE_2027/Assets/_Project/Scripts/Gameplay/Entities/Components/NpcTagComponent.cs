@@ -1,4 +1,4 @@
-using PFE.Core.ECS;
+using CustomECS;
 using PFE.Core.NPCs;
 
 namespace PFE.Gameplay.Scripts.Components

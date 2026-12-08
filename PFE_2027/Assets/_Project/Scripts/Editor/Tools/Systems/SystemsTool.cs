@@ -1,11 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Reflection;
-using UnityEditor;
-using UnityEngine.LowLevel;
-using UnityEngine.UIElements;
-using PFE.Core.ECS;
-
 namespace PFE.Editor.Tools
 {
     /*

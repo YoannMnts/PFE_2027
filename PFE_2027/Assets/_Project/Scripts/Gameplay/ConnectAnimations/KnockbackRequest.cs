@@ -1,5 +1,5 @@
-﻿using UnityEngine;
-using PFE.Core.ECS;
+﻿using CustomECS;
+using UnityEngine;
 
 namespace PFE.Gameplay.ConnectAnimations
 {
@@ -15,7 +15,6 @@ namespace PFE.Gameplay.ConnectAnimations
 
         public KnockbackRequest(Vector3 direction, float strength, Entity[] chain)
         {
-            Debug.Log($"KnockbackRequest: direction: {direction}, strength: {strength}");
             direction.y = 0f;
             this.direction = direction.sqrMagnitude < MIN_DIRECTION_SQR ? Vector3.zero : direction.normalized;
             this.strength = Mathf.Max(0f, strength);

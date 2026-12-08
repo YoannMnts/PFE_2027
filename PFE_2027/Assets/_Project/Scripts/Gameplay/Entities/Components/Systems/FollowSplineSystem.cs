@@ -1,5 +1,4 @@
-using PFE.Core.ECS;
-using PFE.Core.ECS.Attributes;
+using CustomECS;
 using PFE.Gameplay.Scripts.Components;
 using Unity.Mathematics;
 using UnityEngine;

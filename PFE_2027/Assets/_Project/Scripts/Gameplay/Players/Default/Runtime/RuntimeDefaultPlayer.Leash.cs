@@ -1,4 +1,4 @@
-using PFE.Core.ECS;
+using CustomECS;
 using Sirenix.OdinInspector;
 using TraversalPro;
 using UnityEngine;

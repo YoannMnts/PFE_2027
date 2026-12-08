@@ -1,5 +1,5 @@
 using System;
-using PFE.Core.ECS;
+using CustomECS;
 
 namespace PFE.Gameplay.Entities
 {

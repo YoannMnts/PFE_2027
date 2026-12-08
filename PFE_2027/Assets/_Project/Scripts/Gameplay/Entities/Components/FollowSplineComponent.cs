@@ -1,4 +1,4 @@
-using PFE.Core.ECS;
+using CustomECS;
 using UnityEngine.Splines;
 
 namespace PFE.Gameplay.Scripts.Components

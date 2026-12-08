@@ -1,10 +1,10 @@
-﻿using PFE.Core.ConnectAnimations;
+﻿using CustomECS;
+using PFE.Core.ConnectAnimations;
 using PrimeTween;
 using Sirenix.OdinInspector;
 using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.AI;
-using PFE.Core.ECS;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.Entities;

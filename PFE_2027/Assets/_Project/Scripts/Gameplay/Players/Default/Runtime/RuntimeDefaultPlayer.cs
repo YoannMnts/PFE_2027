@@ -1,9 +1,9 @@
+using CustomECS;
 using Sirenix.OdinInspector;
 using TraversalPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using PFE.Core.ConnectAnimations;
-using PFE.Core.ECS;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Gameplay.BulletTimes;
 using PFE.Gameplay.CrossRoadGameModes;

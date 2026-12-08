@@ -1,5 +1,5 @@
+using CustomECS;
 using UnityEngine;
-using PFE.Core.ECS;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Gameplay.Entities;
 

@@ -1,4 +1,4 @@
-﻿using PFE.Core.ECS;
+﻿using CustomECS;
 using PFE.Core.NPCs.Pilgrims;
 using PFE.Gameplay.Entities;
 using PFE.Gameplay.Scripts.Components;

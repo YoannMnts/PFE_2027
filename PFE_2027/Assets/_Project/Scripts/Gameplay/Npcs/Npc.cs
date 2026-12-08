@@ -1,6 +1,6 @@
 using PFE.Gameplay.Scripts.Components;
 using UnityEngine;
-using PFE.Core.ECS;
+using CustomECS;
 using PFE.Core.NPCs;
 using PFE.Gameplay.Entities;
 using PFE.Gameplay.Scripts.NPCs;

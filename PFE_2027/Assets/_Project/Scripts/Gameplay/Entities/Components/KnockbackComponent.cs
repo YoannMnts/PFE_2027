@@ -1,6 +1,6 @@
 using System;
+using CustomECS;
 using PFE.Core.Curves;
-using PFE.Core.ECS;
 using UnityEngine;
 
 namespace PFE.Gameplay.Entities

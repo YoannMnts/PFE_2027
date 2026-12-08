@@ -1,6 +1,6 @@
+using CustomECS;
 using Helteix.ChanneledProperties;
 using Helteix.ChanneledProperties.Formulas;
-using PFE.Core.ECS;
 
 
 namespace PFE.Gameplay.Entities

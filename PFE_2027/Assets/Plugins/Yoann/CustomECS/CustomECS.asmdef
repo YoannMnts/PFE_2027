@@ -1,0 +1,14 @@
+{
+    "name": "CustomECS",
+    "rootNamespace": "CustomECS",
+    "references": ["GUID:69c3572db0bba5443b66954e42a3ea35"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

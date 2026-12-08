@@ -1,6 +1,5 @@
-﻿
+﻿using CustomECS;
 using UnityEngine;
-using PFE.Core.ECS;
 using PFE.Gameplay.Npcs;
 
 namespace PFE.Gameplay.ConnectAnimations
