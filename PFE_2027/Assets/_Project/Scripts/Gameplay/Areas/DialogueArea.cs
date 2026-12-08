@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace PFE.Gameplay.Areas
 {
-    public class DialogueArea : IArea<DialogueAreaData>
+    public partial class DialogueArea : IArea<DialogueAreaData>
     {
         public async Awaitable LaunchPhase(DialogueAreaData data, CrossRoadGameModeContext context)
         {

@@ -15,8 +15,8 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires
         private readonly CrossRoadGameModeContext gameModeContext;
         private ChannelKey playerKey;
         public IEnumerable<IPlayer> Players => gameModeContext.gameMode.Players;
-        
-        private readonly CampfireAreaData currentArea;
+
+        public readonly CampfireAreaData currentArea;
         
         
         public CampfirePhase(CrossRoadGameModeContext gameModeContext, CampfireAreaData currentArea)
@@ -51,7 +51,7 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires
             var generateNpcPhase = new GenerateNpcPhase(gameModeContext, currentArea, runtimeArea);
             await generateNpcPhase.Run();
             
-            var campPhase = new CampPhase(gameModeContext, runtimeArea, currentArea.DialogueAreaData);
+            var campPhase = new WaitForRestPhase(gameModeContext, runtimeArea, currentArea.DialogueAreaData);
             var campResult = await campPhase.Run();
             
             return campResult.value;

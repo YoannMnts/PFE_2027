@@ -11,7 +11,7 @@ using PFE.Gameplay.Areas;
 
 namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires
 {
-    public class CampPhase : PhaseCompletionSource<bool>
+    public class WaitForRestPhase : PhaseCompletionSource<bool>
     {
         private readonly CrossRoadGameModeContext gameModeContext;
         private ChannelKey playerKey;
@@ -19,7 +19,7 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires
         private readonly IRuntimeArea currentArea;
         public readonly DialogueAreaData dialogueArea;
 
-        public CampPhase(CrossRoadGameModeContext gameModeContext, IRuntimeArea currentArea,  DialogueAreaData dialogueArea)
+        public WaitForRestPhase(CrossRoadGameModeContext gameModeContext, IRuntimeArea currentArea,  DialogueAreaData dialogueArea)
         {
             this.gameModeContext = gameModeContext;
             this.currentArea = currentArea;

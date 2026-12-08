@@ -1,6 +1,7 @@
 using System;
 using Helteix.Tools.Phases;
 using CustomECS;
+using PFE.Core.Area;
 using Sirenix.OdinInspector;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -19,7 +20,7 @@ namespace PFE.Gameplay.Npcs.Pilgrims
 {
     public class RuntimePilgrim : RuntimeNpc, IInteractable,
         IPhaseListener<ProtectPilgrimPhase>, 
-        IPhaseListener<CampPhase>
+        IPhaseListener<WaitForRestPhase>
     {
         [SerializeField, BoxGroup("Debugs")]
         private bool isCameraOnPilgrim = true;
@@ -33,9 +34,9 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         private Action interaction;
         private CrossRoadGameModeContext gameModeContext;
         
-        private CampPhase campPhase;
         private ProtectPilgrimPhase protectPhase;
-        
+        private IAreaData dialogueArea;
+
         //--------------------------------------------------
         
         protected override void OnSetup(CrossRoadGameModeContext context)
@@ -51,14 +52,14 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         {
             base.OnEnable();
             this.Register<ProtectPilgrimPhase>();
-            this.Register<CampPhase>();
+            this.Register<WaitForRestPhase>();
         }
 
         protected override void OnDisable()
         {
             base.OnDisable();
             this.Unregister<ProtectPilgrimPhase>();
-            this.Unregister<CampPhase>();
+            this.Unregister<WaitForRestPhase>();
         }
         
         //--------------------------------------------------
@@ -83,22 +84,20 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         
         private void BattleInteraction()
         {
-            //TODO faire le launch de competence
+            if(!Address.TryGetComponent<FollowSplineComponent>(out var followSpline))
+                return;
+            
+            if(followSpline.Progression >= .98f)
+                protectPhase.SetResult(true);
         }
         
         //----------------------- CAMPFIRE ---------------------------
         
         private void CampInteraction()
         {
-            if (campPhase.dialogueArea == null)
-            {
-                return;
-            }
+            if (dialogueArea.TryGet(out IAreaContainer container))
+                container.LaunchPhase(dialogueArea, gameModeContext).LogExceptionsAndForget();
             
-            campPhase.SetResult(true);
-            
-            if(campPhase.dialogueArea.TryGet(out IAreaContainer container))
-                container.LaunchPhase(campPhase.dialogueArea, gameModeContext).LogExceptionsAndForget();
         }
         
         //--------------------------------------------------
@@ -110,19 +109,18 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         }
 
 
-        public void OnPhaseEnd(ProtectPilgrimPhase phase)
+        void IPhaseListener<ProtectPilgrimPhase>.OnPhaseEnd(ProtectPilgrimPhase phase)
         {
-            Debug.Log($"ProtectPhase is finish");
         }
 
-        public void OnPhaseBegin(CampPhase phase)
+        void IPhaseListener<WaitForRestPhase>.OnPhaseBegin(WaitForRestPhase phase)
         {
 
             interaction = CampInteraction;
-            campPhase = phase;
+            dialogueArea = phase.dialogueArea;
         }
 
-        public void OnPhaseEnd(CampPhase phase)
+        void IPhaseListener<WaitForRestPhase>.OnPhaseEnd(WaitForRestPhase phase)
         {
         }
     }
