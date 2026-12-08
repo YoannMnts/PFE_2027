@@ -4,6 +4,7 @@ using TraversalPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using PFE.Core.ConnectAnimations;
+using PFE.Core.GameControllers;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Gameplay.BulletTimes;
 using PFE.Gameplay.CrossRoadGameModes;
@@ -31,8 +32,10 @@ namespace PFE.Gameplay.Players.Default
         [SerializeField, BoxGroup("References")]
         private Transform view;
         
+        public World World => gameModeContext.gameMode?.World;
+        
         private CrossRoadGameModeContext gameModeContext;
-        public World World => gameModeContext.gameMode?.World; 
+        private BulletTimePhase bulletTimePhase;
         
         protected override void OnConnected()
         {
@@ -100,8 +103,8 @@ namespace PFE.Gameplay.Players.Default
 
         private void ComputeTimeScale(ICharacterMotor motor)
         {
-            motor.MoveInput *= TimeScaleManager.TimeMultiplier;
-            motor.LocalVelocityGoal *= TimeScaleManager.TimeMultiplier;
+            motor.MoveInput *= GameController.TimeScaleManager.TimeMultiplier.Value;
+            motor.LocalVelocityGoal *= GameController.TimeScaleManager.TimeMultiplier.Value;
         }
 
         private void SetUIMode(bool showUI)

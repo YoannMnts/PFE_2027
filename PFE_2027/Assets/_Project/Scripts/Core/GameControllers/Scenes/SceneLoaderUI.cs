@@ -1,7 +1,7 @@
-﻿using UnityEngine;
-using PFE.Utilities;
+﻿using PFE.Utilities;
+using UnityEngine;
 
-namespace PFE.Core.GameSettings
+namespace PFE.Core.GameControllers
 {
     public class SceneLoaderUI : MonoBehaviour
     {

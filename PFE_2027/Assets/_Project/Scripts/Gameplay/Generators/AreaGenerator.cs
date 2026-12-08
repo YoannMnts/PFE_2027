@@ -3,7 +3,7 @@ using Helteix.Tools;
 using Helteix.Tools.Phases;
 using UnityEngine;
 using PFE.Core;
-using PFE.Core.GameSettings;
+using PFE.Core.GameControllers;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Generations;
 using PFE.Gameplay.Areas;
 

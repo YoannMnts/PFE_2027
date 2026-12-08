@@ -1,10 +1,9 @@
 ﻿using PFE.Core.Audio;
-using UnityEngine;
 using PFE.Core.Databases;
 using PFE.Core.GameModes;
-using PFE.Core.GameSettings;
+using UnityEngine;
 
-namespace PFE.Core
+namespace PFE.Core.GameControllers
 {
     public static class GameController
     {
@@ -13,6 +12,7 @@ namespace PFE.Core
         public static GameDatabase GameDatabase { get; private set; }
         public static MusicManager  MusicManager { get; private set; }
         public static SFXManager  SfxManager { get; private set; }
+        public static TimeScaleManager TimeScaleManager { get; private set; }
 
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -23,6 +23,7 @@ namespace PFE.Core
             GameDatabase = new GameDatabase();
             MusicManager = new MusicManager();
             SfxManager = new SFXManager();
+            TimeScaleManager = new TimeScaleManager();
             
             GameDatabase.Load();
         }

@@ -4,6 +4,7 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 using PFE.Core.ConnectAnimations;
 using PFE.Core.Fight;
+using PFE.Core.GameControllers;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Core.Players;
 using PFE.Gameplay.BulletTimes;
@@ -39,7 +40,7 @@ namespace PFE.Gameplay.Players.Default
             if (Time.time - attackRequestTime > data.AttackInputBuffer)
                 return;
 
-            TimeScaleManager.StopBulletTime();
+            bulletTimePhase?.SetResult(false);
             
             AttackData attack;
             if (!animationRunner.IsRunning)

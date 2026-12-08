@@ -1,5 +1,6 @@
 
 
+using PFE.Core.GameControllers;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PFE.Gameplay.Animations;
@@ -64,7 +65,7 @@ namespace PFE.Gameplay.Npcs
 
             float runValue = runSpeedToValue.Evaluate(animatedSpeed);
             ActionAnimator.SetFloat(VELOCITY_Y_ID, runValue);
-            ActionAnimator.SetFloat(ANIMATION_SPEED_ID, TimeScaleManager.TimeMultiplier);
+            ActionAnimator.SetFloat(ANIMATION_SPEED_ID, GameController.TimeScaleManager.TimeMultiplier.Value);
         }
     }
 }

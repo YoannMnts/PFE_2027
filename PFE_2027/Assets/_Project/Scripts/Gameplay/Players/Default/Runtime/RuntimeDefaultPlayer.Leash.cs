@@ -1,8 +1,8 @@
 using CustomECS;
+using PFE.Core.GameControllers;
 using Sirenix.OdinInspector;
 using TraversalPro;
 using UnityEngine;
-using PFE.Core.GameSettings;
 using PFE.Gameplay.Entities;
 
 namespace PFE.Gameplay.Players.Default

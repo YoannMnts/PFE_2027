@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using Helteix.ChanneledProperties;
 using Helteix.ChanneledProperties.Priorities;
+using PFE.Core.GameControllers;
 using PrimeTween;
 using UnityEngine;
-using PFE.Core.GameSettings;
 
 namespace PFE.Core.Audio
 {

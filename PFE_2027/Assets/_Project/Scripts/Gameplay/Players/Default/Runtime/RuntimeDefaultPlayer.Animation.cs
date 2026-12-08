@@ -1,5 +1,6 @@
 
 
+using PFE.Core.GameControllers;
 using Sirenix.OdinInspector;
 using TraversalPro;
 using UnityEngine;
@@ -70,7 +71,7 @@ namespace PFE.Gameplay.Players.Default
             float runValue = runSpeedToValue.Evaluate(horizontal.magnitude);
             
             actionAnimator.SetFloat(VELOCITY_Y_ID, runValue);
-            actionAnimator.SetFloat(ANIMATION_SPEED_ID,TimeScaleManager.TimeMultiplier);
+            actionAnimator.SetFloat(ANIMATION_SPEED_ID,GameController.TimeScaleManager.TimeMultiplier.Value);
 
             bool hasRecentlyJumped = jump != null && Time.timeAsDouble < jump.LastJumpTime + recentJumpDuration;
             actionAnimator.SetBool(JUMP_ID, hasRecentlyJumped);

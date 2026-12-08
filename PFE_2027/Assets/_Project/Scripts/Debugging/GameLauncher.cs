@@ -7,7 +7,7 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using PFE.Core.Area;
-using PFE.Core.GameSettings;
+using PFE.Core.GameControllers;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.Areas;
 

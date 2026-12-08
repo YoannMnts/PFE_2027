@@ -2,7 +2,7 @@ using System;
 using Helteix.Tools.Settings;
 using UnityEngine;
 
-namespace PFE.Core.GameSettings
+namespace PFE.Core.GameControllers
 {
     [Serializable, AutoGenerateGameSettings, GameSettingsTitle("Game Assets"), GameSettingsPath("PFE/Game Assets")]
     public class GameAssets : GameSettings<GameAssets>
