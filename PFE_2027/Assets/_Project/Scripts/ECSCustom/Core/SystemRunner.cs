@@ -6,6 +6,7 @@ namespace PFE.Core.ECS
 {
     public sealed partial class SystemRunner : IDisposable
     {
+        
         public World World { get; private set; }
 
         private readonly IReadOnlyDictionary<WorldUpdateStage, SystemGroup> groups = 
@@ -47,7 +48,7 @@ namespace PFE.Core.ECS
                 groups[entry.stage].Add(entry.create());
             }
         }
-        //private void TickFixedUpdateGroup() => Tick(FixedUpdateGroup);
+
         private void Tick()
         {
             foreach (var (worldUpdateStage, systemGroup) in groups)
