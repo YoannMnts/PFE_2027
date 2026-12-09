@@ -28,7 +28,11 @@ namespace PFE.Gameplay.Players.Default
         [SerializeField, BoxGroup("References")]
         private CharacterMotor characterMotor;
 
-        // Same View transform as the CharacterRun: stick inputs are relative to it
+        [SerializeField, BoxGroup("References")]
+        private CharacterRun characterRun;
+
+        // Reference of the stick inputs (yaw only), shared with the CharacterRun.
+        // Replaced by the main camera on connection; the prefab's View is only the fallback.
         [SerializeField, BoxGroup("References")]
         private Transform view;
         
@@ -46,6 +50,8 @@ namespace PFE.Gameplay.Players.Default
                 characterMotor.Moving += OnCharacterMoving;
             else
                 Debug.LogError("[RuntimeDefaultPlayer] No CharacterMotor assigned, movement won't be locked during attacks.", this);
+
+            UseMainCameraAsView();
 
             InitializeAnimation();
             
@@ -90,6 +96,21 @@ namespace PFE.Gameplay.Players.Default
             ApplyPilgrimLeash(motor);
             
             ComputeTimeScale(motor);
+        }
+
+        // Inputs follow the rendered camera (its yaw): turning the camera turns the controls with it,
+        // Cinemachine blends included, so the world never has to be rotated
+        private void UseMainCameraAsView()
+        {
+            Camera mainCamera = Camera.main;
+            if (mainCamera == null)
+            {
+                Debug.LogError("[RuntimeDefaultPlayer] No main camera found, inputs stay relative to the prefab's View.", this);
+                return;
+            }
+
+            view = mainCamera.transform;
+            characterRun.view = view;
         }
 
         private void LockMovementDuringAttack(ICharacterMotor motor)
