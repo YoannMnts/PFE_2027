@@ -40,9 +40,6 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires
         
         protected override async Awaitable<bool> Execute(CancellationToken token)
         {
-            var cleanupPhase = new CleanupPhase(gameModeContext);
-            await cleanupPhase.Run();
-            
             var generateCampfireAreaPhase = new GenerateAreaPhase(gameModeContext, currentArea);
             var campfireResult = await generateCampfireAreaPhase.Run();
             

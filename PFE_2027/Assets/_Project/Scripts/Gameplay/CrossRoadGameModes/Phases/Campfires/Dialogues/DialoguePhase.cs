@@ -1,3 +1,4 @@
+using System;
 using System.Threading;
 using Helteix.ChanneledProperties;
 using Helteix.ChanneledProperties.Priorities;
@@ -20,6 +21,7 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues
         private readonly TalkData talkData;
         
         private ChannelKey key;
+        private TempAreaContext tempAreaContext;
 
         public DialoguePhase(CrossRoadGameModeContext gameModeContext, DialogueAreaData currentArea)
         {
@@ -41,13 +43,12 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues
         
         protected override async Awaitable<bool> Execute(CancellationToken token)
         {
-            var cleanupPhase = new CleanupPhase(gameModeContext);
-            await cleanupPhase.Run();
-            
-            var generateAreaPhase = new GenerateAreaPhase(gameModeContext, currentArea);
-            var arenaResult = await generateAreaPhase.Run();
-        
-            var generateNpcPhase = new GenerateNpcPhase(gameModeContext, currentArea, arenaResult.value);
+            var generateAreaPhase = new GenerateTempArea(currentArea);
+            var areaResult = await generateAreaPhase.Run();
+
+            tempAreaContext = areaResult.value;
+
+            var generateNpcPhase = new GenerateNpcPhase(gameModeContext, currentArea, tempAreaContext.runtimeArea);
             await generateNpcPhase.Run();
 
             var currentTalkData = talkData;
@@ -79,6 +80,8 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues
             {
                 player.ShowUI.RemovePriority(key);
             }
+            
+            tempAreaContext.Release();
             
             return base.Dispose(token);
         }

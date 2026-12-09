@@ -1,6 +1,8 @@
-﻿using Helteix.ChanneledProperties.Priorities;
+﻿using System;
+using Helteix.ChanneledProperties.Priorities;
 using Helteix.Tools;
 using Helteix.Tools.Phases;
+using Helteix.Tools.Phases.Listeners;
 using UnityEngine;
 using PFE.Core;
 using PFE.Core.GameControllers;
@@ -9,40 +11,33 @@ using PFE.Gameplay.Areas;
 
 namespace PFE.Gameplay.Generators
 {
-    public class AreaGenerator : MonoBehaviour, IPhaseListener<GenerateAreaPhase>, IPhaseListener<CleanupPhase>
+    public class AreaGenerator : MonoPhaseListener<GenerateAreaPhase>, IPhaseListener<GenerateTempArea>
     {
         [SerializeField]
         private Transform container;
         
         private AudioSource audioSource;
 
-        private void OnEnable()
+        protected override void OnEnable()
         {
-            this.Register<CleanupPhase>();
-            this.Register<GenerateAreaPhase>();
+            base.OnEnable();
+            this.Register<GenerateTempArea>();
         }
 
-        private void OnDisable()
+        protected override void OnDisable()
         {
-            this.Unregister<CleanupPhase>();
-            this.Unregister<GenerateAreaPhase>();
+            base.OnDisable();
+            this.Unregister<GenerateTempArea>();
         }
 
         //---------------------------------------------
-        
-        void IPhaseListener<CleanupPhase>.OnPhaseBegin(CleanupPhase phase)
-        {
-            GameController.MusicManager.RemoveMusic(gameObject);
-            container.ClearChildren();
-        }
 
-        void IPhaseListener<CleanupPhase>.OnPhaseEnd(CleanupPhase phase)
+        protected override void OnPhaseBegin(GenerateAreaPhase phase)
         {
-        }
-        
-        
-        void IPhaseListener<GenerateAreaPhase>.OnPhaseBegin(GenerateAreaPhase phase)
-        {
+            base.OnPhaseBegin(phase);
+
+            Cleanup();
+            
             Transform runtime = phase.areaData.AreaPrefab.InstantiatePrefab();
             runtime.transform.SetParent(container);
 
@@ -51,13 +46,33 @@ namespace PFE.Gameplay.Generators
             
             GameController.MusicManager.AddMusic(currentGlobalSound, gameObject, (int)priority, phase.areaData.GlobalSfxVolume);
 
-            if (!runtime.TryGetComponent(out IRuntimeArea arena))
+            if (!runtime.TryGetComponent(out IRuntimeArea runtimeArea))
                 Debug.LogError($"[AreaGenerator] Area prefab '{phase.areaData.AreaPrefab.name}' has no RuntimeArena on its root.", runtime);
-
-            phase.SetResult(arena);
+            
+            phase.SetResult(runtimeArea);
         }
 
-        void IPhaseListener<GenerateAreaPhase>.OnPhaseEnd(GenerateAreaPhase phase)
+        private void Cleanup()
+        {
+            GameController.MusicManager.RemoveMusic(gameObject);
+            container.ClearChildren();
+        }
+
+        void IPhaseListener<GenerateTempArea>.OnPhaseBegin(GenerateTempArea phase)
+        {
+            Transform runtime = phase.areaData.AreaPrefab.InstantiatePrefab();
+            runtime.SetParent(container);
+
+            PriorityTags priority = GameMetricsSettings.Current.AreaPriority;
+            GameController.MusicManager.AddMusic(phase.areaData.GlobalSfx, runtime.gameObject, (int)priority + 1, phase.areaData.GlobalSfxVolume);
+
+            if (!runtime.TryGetComponent(out IRuntimeArea runtimeArea))
+                Debug.LogError($"[AreaGenerator] Area prefab '{phase.areaData.AreaPrefab.name}' has no RuntimeArea on its root.", runtime);
+
+            phase.SetResult(new TempAreaContext(runtimeArea, runtime.gameObject));
+        }
+
+        void IPhaseListener<GenerateTempArea>.OnPhaseEnd(GenerateTempArea phase)
         {
         }
     }

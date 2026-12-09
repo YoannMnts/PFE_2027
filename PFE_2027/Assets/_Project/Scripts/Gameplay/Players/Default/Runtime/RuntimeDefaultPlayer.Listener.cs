@@ -14,7 +14,6 @@ namespace PFE.Gameplay.Players.Default
         IPhaseListener<CampfirePhase>, 
         IPhaseListener<DialoguePhase>, 
         IPhaseListener<GenerateNpcPhase>, 
-        IPhaseListener<CleanupPhase>, 
         IPhaseListener<InventoryPhase>
     {
         private void OnEnable()
@@ -24,7 +23,6 @@ namespace PFE.Gameplay.Players.Default
             this.Register<ProtectPilgrimPhase>();
             this.Register<DialoguePhase>();
             this.Register<GenerateNpcPhase>();
-            this.Register<CleanupPhase>();
             this.Register<InventoryPhase>();
         }
 
@@ -35,12 +33,12 @@ namespace PFE.Gameplay.Players.Default
             this.Unregister<ProtectPilgrimPhase>();
             this.Unregister<DialoguePhase>();
             this.Unregister<GenerateNpcPhase>();
-            this.Unregister<CleanupPhase>();
             this.Unregister<InventoryPhase>();
         }
 
         void IPhaseListener<BattlePhase>.OnPhaseBegin(BattlePhase phase)
         {
+            rigidBody.constraints = RigidbodyConstraints.FreezeAll;
         }
 
         void IPhaseListener<BattlePhase>.OnPhaseEnd(BattlePhase phase)
@@ -83,15 +81,6 @@ namespace PFE.Gameplay.Players.Default
         }
 
         void IPhaseListener<GenerateNpcPhase>.OnPhaseEnd(GenerateNpcPhase phase)
-        {
-        }
-
-        void IPhaseListener<CleanupPhase>.OnPhaseBegin(CleanupPhase phase)
-        {
-            rigidBody.constraints = RigidbodyConstraints.FreezeAll;
-        }
-
-        void IPhaseListener<CleanupPhase>.OnPhaseEnd(CleanupPhase phase)
         {
         }
 

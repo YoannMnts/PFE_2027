@@ -1,6 +1,7 @@
 using CustomECS;
 using Helteix.Tools;
 using Helteix.Tools.Phases;
+using Helteix.Tools.Phases.Listeners;
 using PFE.Core.Scripts.DataMapping;
 using PFE.Gameplay.Scripts.Components;
 using UnityEngine;
@@ -18,27 +19,22 @@ namespace PFE.Gameplay.Generators
 {
     // Spawns every NPC of the area up front (no Instantiate during the fight), then reveals them one by one
     // as the pilgrim progresses along its path.
-    public class NpcGenerator : MonoBehaviour, 
-        IPhaseListener<CleanupPhase>,
-        IPhaseListener<GenerateNpcPhase>
+    public class NpcGenerator : MonoPhaseListener<GenerateNpcPhase>
     {
         [SerializeField]
         private Transform container;
 
         private NpcManager npcManager;
 
-        private void OnEnable()
+        protected override void OnEnable()
         {
-            this.Register<CleanupPhase>();
-            this.Register<GenerateNpcPhase>();
-            
+            base.OnEnable();
             PendingNpcSystem.OnNpcActivate += OnNpcActivate;
         }
-        private void OnDisable()
+
+        protected override void OnDisable()
         {
-            this.Unregister<CleanupPhase>();
-            this.Unregister<GenerateNpcPhase>();
-            
+            base.OnDisable();
             PendingNpcSystem.OnNpcActivate -= OnNpcActivate;
         }
         
@@ -47,19 +43,11 @@ namespace PFE.Gameplay.Generators
             npcManager?.runtimeEntityRegistry.GetRef(entity.id).SetActive();
         }
 
-        // ---------------------CLEANUP & GENERATION------------------------------
-
-        void IPhaseListener<CleanupPhase>.OnPhaseBegin(CleanupPhase phase)
+        // ---------------------GENERATION------------------------------
+        protected override void OnPhaseBegin(GenerateNpcPhase phase)
         {
-            phase.SetResult(true);
-        }
-
-        void IPhaseListener<CleanupPhase>.OnPhaseEnd(CleanupPhase phase)
-        {
-        }
-        
-        void IPhaseListener<GenerateNpcPhase>.OnPhaseBegin(GenerateNpcPhase phase)
-        {
+            base.OnPhaseBegin(phase);
+            
             container.ClearChildren();
             
             IRuntimeArea runtimeArea = phase.currentRuntimeArea;
@@ -80,10 +68,7 @@ namespace PFE.Gameplay.Generators
             
             phase.SetResult(true);
         }
-
-        void IPhaseListener<GenerateNpcPhase>.OnPhaseEnd(GenerateNpcPhase phase)
-        {
-        }
+        
         
         private void Spawn(GenerateNpcPhase.SpawnedNpc spawnedNpc, IRuntimeArea runtimeArea, CrossRoadGameModeContext context)
         {
