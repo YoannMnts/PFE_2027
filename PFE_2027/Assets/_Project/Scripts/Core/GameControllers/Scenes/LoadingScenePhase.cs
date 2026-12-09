@@ -5,7 +5,7 @@ using Helteix.Tools.Phases;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace PFE.Core.GameSettings
+namespace PFE.Core.GameControllers
 {
     public class LoadingScenePhase : Phase<IEnumerable<Scene>>
     {

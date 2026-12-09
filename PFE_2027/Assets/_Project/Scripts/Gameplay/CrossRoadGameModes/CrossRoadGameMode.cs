@@ -6,8 +6,10 @@ using UnityEngine;
 using UnityEngine.Pool;
 using PFE.Core;
 using PFE.Core.Area;
+using PFE.Core.GameControllers;
 using PFE.Core.GameModes;
-using PFE.Core.GameSettings;
+using PFE.Core.Scripts.DataMapping;
+using PFE.Gameplay.Areas;
 using PFE.Gameplay.Npcs;
 using PFE.Gameplay.Players;
 using PFE.Gameplay.Players.Default;
@@ -15,7 +17,7 @@ using SystemRunner = CustomECS.SystemRunner;
 
 namespace PFE.Gameplay.CrossRoadGameModes
 {
-    public class CrossRoadGameMode :  GameMode<bool>
+    public class CrossRoadGameMode : GameMode<bool>
     {
         public IEnumerable<IPlayer> Players => players.Values;
         public int PlayerCount => players.Count;
@@ -25,15 +27,12 @@ namespace PFE.Gameplay.CrossRoadGameModes
         public NpcManager NpcManager { get; private set; }
         
         private SceneReference sceneToLoad;
-        private AreaData currentAreaData;
-        private int startLaunchIndex = int.MaxValue;
         private Dictionary<int, IPlayer> players;
         
         
-        public CrossRoadGameMode(SceneReference sceneToLoad, AreaData currentAreaData)
+        public CrossRoadGameMode(SceneReference sceneToLoad)
         {
             this.sceneToLoad = sceneToLoad;
-            this.currentAreaData = currentAreaData;
         }
         
         protected override async Awaitable Initialize(CancellationToken token)
@@ -55,31 +54,13 @@ namespace PFE.Gameplay.CrossRoadGameModes
 
         protected override async Awaitable<bool> Execute(CancellationToken token)
         {
-            /*
-            CrossRoadGameModeContext context = new CrossRoadGameModeContext(this);
+            var context = new CrossRoadGameModeContext(this);
             await GameController.GameSceneController.HideLoadingScreen();
-    
-            for (var i = 0; i < GameMetricsSettings.Current.AreaDatas.Length; i++)
-            { 
-                AreaData areaData = GameMetricsSettings.Current.AreaDatas[i];
-                    
-                if (areaData == currentAreaData)
-                {
-                    startLaunchIndex = i;
-                }
 
-                if (i >= startLaunchIndex)
-                {
-                    currentAreaData = areaData;
-                        
-                    if (currentAreaData.TryGet(out IAreaContainer container))
-                    {
-                        await container.LaunchPhase(currentAreaData, context);
-                    }
-                }
-            }
-            //TODO fin du jeu => renvoie écran de fin => renvoie écran de start
-            */
+            foreach (var areaData in GameMetricsSettings.Current.AreaDatas)
+                if(areaData.TryGet(out IAreaContainer container))
+                    await container.LaunchPhase(areaData, context);
+
             return true;
         }
 

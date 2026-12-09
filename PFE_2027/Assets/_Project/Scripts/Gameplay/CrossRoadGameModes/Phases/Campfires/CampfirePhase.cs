@@ -15,17 +15,13 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires
         private readonly CrossRoadGameModeContext gameModeContext;
         private ChannelKey playerKey;
         public IEnumerable<IPlayer> Players => gameModeContext.gameMode.Players;
+
+        public readonly CampfireAreaData currentArea;
         
-        private readonly CampfireAreaData currentArea;
         
-        
-        public CampfirePhase(CrossRoadGameModeContext gameModeContext, CampfireAreaData currentArea) : this(gameModeContext)
+        public CampfirePhase(CrossRoadGameModeContext gameModeContext, CampfireAreaData currentArea)
         {
             this.currentArea = currentArea;
-        }
-
-        private CampfirePhase(CrossRoadGameModeContext gameModeContext)
-        {
             this.gameModeContext = gameModeContext;
         }
         
@@ -44,33 +40,18 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires
         
         protected override async Awaitable<bool> Execute(CancellationToken token)
         {
-            //TODO mettre le clean up => generate dans initialize 
-            var cleanupPhase = new CleanupPhase(gameModeContext);
-            await cleanupPhase.Run();
-            
-            //generate campfire zone
             var generateCampfireAreaPhase = new GenerateAreaPhase(gameModeContext, currentArea);
             var campfireResult = await generateCampfireAreaPhase.Run();
             
-            //generate pilgrim
-            var generateNpcPhase = new GenerateNpcPhase(gameModeContext, currentArea, campfireResult.value);
+            var runtimeArea = campfireResult.value;
+
+            var generateNpcPhase = new GenerateNpcPhase(gameModeContext, currentArea, runtimeArea);
             await generateNpcPhase.Run();
             
-                
-            //TOUT CHANGER => la camp ne doit pas attendre la phase de dialogue
-            //campPhase se termine quand la dialogue est lancée (car dialogue = area + npc propre)
-            var campPhase = new CampPhase(gameModeContext, campfireResult.value, currentArea.DialogueAreaData);
+            var campPhase = new WaitForRestPhase(gameModeContext, runtimeArea, currentArea.DialogueAreaData);
             var campResult = await campPhase.Run();
-
-            if (campResult.value == null)
-            {
-                return false;
-            }
-
-            var dialoguePhase = await campResult.value.Run();
-            var dialogueResult = dialoguePhase.value;
-                
-            return dialogueResult;
+            
+            return campResult.value;
         }
         
         protected override Awaitable Dispose(CancellationToken token)

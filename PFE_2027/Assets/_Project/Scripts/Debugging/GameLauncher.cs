@@ -7,7 +7,7 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using PFE.Core.Area;
-using PFE.Core.GameSettings;
+using PFE.Core.GameControllers;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.Areas;
 
@@ -21,7 +21,7 @@ namespace PFE.Debugging
             
             private int startLaunchIndex = int.MaxValue;
 
-            public DebugGameMode(AreaData currentAreaData) : base(SceneReference.FromScenePath(SceneManager.GetActiveScene().path), currentAreaData)
+            public DebugGameMode(AreaData currentAreaData) : base(SceneReference.FromScenePath(SceneManager.GetActiveScene().path))
             {
                 this.currentAreaData = currentAreaData;
             }

@@ -1,10 +1,13 @@
 using System;
 using Helteix.Tools.Phases;
 using CustomECS;
+using PFE.Core.Area;
 using Sirenix.OdinInspector;
 using Unity.Cinemachine;
 using UnityEngine;
 using PFE.Core.NPCs.Pilgrims;
+using PFE.Core.Scripts.DataMapping;
+using PFE.Gameplay.Areas;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Battles;
@@ -17,8 +20,7 @@ namespace PFE.Gameplay.Npcs.Pilgrims
 {
     public class RuntimePilgrim : RuntimeNpc, IInteractable,
         IPhaseListener<ProtectPilgrimPhase>, 
-        IPhaseListener<CampPhase>,
-        IPhaseListener<DebugWaitingDialoguePhase>
+        IPhaseListener<WaitForRestPhase>
     {
         [SerializeField, BoxGroup("Debugs")]
         private bool isCameraOnPilgrim = true;
@@ -32,11 +34,8 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         private Action interaction;
         private CrossRoadGameModeContext gameModeContext;
         
-        private CampPhase campPhase;
         private ProtectPilgrimPhase protectPhase;
-        private DebugWaitingDialoguePhase debugWaitingDialogue;
-
-
+        private IAreaData dialogueArea;
 
         //--------------------------------------------------
         
@@ -53,16 +52,14 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         {
             base.OnEnable();
             this.Register<ProtectPilgrimPhase>();
-            this.Register<CampPhase>();
-            this.Register<DebugWaitingDialoguePhase>();
+            this.Register<WaitForRestPhase>();
         }
 
         protected override void OnDisable()
         {
             base.OnDisable();
             this.Unregister<ProtectPilgrimPhase>();
-            this.Unregister<CampPhase>();
-            this.Unregister<DebugWaitingDialoguePhase>();
+            this.Unregister<WaitForRestPhase>();
         }
         
         //--------------------------------------------------
@@ -87,40 +84,20 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         
         private void BattleInteraction()
         {
-            //TODO grappin
-            Debug.Log($"{this} is interacting on battle");
+            if(!Address.TryGetComponent<FollowSplineComponent>(out var followSpline))
+                return;
+            
+            if(followSpline.Progression >= .98f)
+                protectPhase.SetResult(true);
         }
         
         //----------------------- CAMPFIRE ---------------------------
         
-        private void LaunchCampfirePhase()
-        {
-            Debug.Log($"lAUNCH CAMPFIRE Phase");
-
-            protectPhase.SetResult(true);
-        }
-        
         private void CampInteraction()
         {
-            if (campPhase.dialogueArea == null)
-            {
-                return;
-            }
+            if (dialogueArea.TryGet(out IAreaContainer container))
+                container.LaunchPhase(dialogueArea, gameModeContext).LogExceptionsAndForget();
             
-            //TODO mettre une methode dans l'instance pour lancer le dialogue 
-            var dialoguePhase = new DialoguePhase(gameModeContext, campPhase.dialogueArea);
-            //dialoguePhase.Run();
-            //lancer et attendre la dialogue phase
-            campPhase.SetResult(dialoguePhase);
-        }
-        
-        //----------------------- DIALOGUE ---------------------------
-        
-        //debug a retirer
-        private void DialogueInteraction()
-        {
-            Debug.Log($"{this} is interacting on dialogue");
-            debugWaitingDialogue.SetResult(true);
         }
         
         //--------------------------------------------------
@@ -132,29 +109,18 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         }
 
 
-        public void OnPhaseEnd(ProtectPilgrimPhase phase)
+        void IPhaseListener<ProtectPilgrimPhase>.OnPhaseEnd(ProtectPilgrimPhase phase)
         {
-            Debug.Log($"ProtectPhase is finish");
         }
 
-        public void OnPhaseBegin(CampPhase phase)
+        void IPhaseListener<WaitForRestPhase>.OnPhaseBegin(WaitForRestPhase phase)
         {
 
             interaction = CampInteraction;
-            campPhase = phase;
+            dialogueArea = phase.dialogueArea;
         }
 
-        public void OnPhaseEnd(CampPhase phase)
-        {
-        }
-
-        public void OnPhaseBegin(DebugWaitingDialoguePhase phase)
-        {
-            debugWaitingDialogue = phase;
-            interaction = DialogueInteraction;
-        }
-
-        public void OnPhaseEnd(DebugWaitingDialoguePhase phase)
+        void IPhaseListener<WaitForRestPhase>.OnPhaseEnd(WaitForRestPhase phase)
         {
         }
     }

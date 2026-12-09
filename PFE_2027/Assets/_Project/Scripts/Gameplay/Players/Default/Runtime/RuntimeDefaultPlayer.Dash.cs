@@ -1,7 +1,9 @@
+using Helteix.Tools.Phases;
 using UnityEngine;
 using PFE.Core.ConnectAnimations;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Core.Fight.Dashes;
+using PFE.Core.GameControllers;
 using PFE.Gameplay.BulletTimes;
 using PFE.Gameplay.Npcs.Enemies;
 
@@ -41,7 +43,7 @@ namespace PFE.Gameplay.Players.Default
                 return;
             }
             
-            TimeScaleManager.StopBulletTime();
+            bulletTimePhase?.SetResult(true);
             
             // The CharacterMotor only drives the velocity on the ground
             if (characterMotor == null || !characterMotor.IsGrounded)
@@ -72,7 +74,9 @@ namespace PFE.Gameplay.Players.Default
             if (currentData == null || !currentData.TryGetFlag(out ChargeOnHit chargeOnHit) || chargeOnHit.Charge == null)
                 return;
 
-            TimeScaleManager.StartBulletTime();
+            bulletTimePhase = new BulletTimePhase();
+            bulletTimePhase.RunAndForget();
+            
             animationRunner.BeginChargeAt(chargeOnHit.Charge);
         }
     }

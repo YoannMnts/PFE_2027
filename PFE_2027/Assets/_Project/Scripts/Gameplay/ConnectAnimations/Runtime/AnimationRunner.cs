@@ -6,6 +6,7 @@ using PFE.Core.Fight.Charges;
 using PFE.Gameplay.Animations;
 using PFE.Core.ConnectAnimations;
 using PFE.Core;
+using PFE.Core.GameControllers;
 
 namespace PFE.Gameplay.ConnectAnimations
 {
