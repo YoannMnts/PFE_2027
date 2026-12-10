@@ -51,6 +51,11 @@ namespace PlayerLoopSystemInjector.Systems
             hooks.Clear();
         }
 
+        public static void InjectManually(Action<float> updateAction, LoopType loopType = LoopType.Update)
+        {
+            hooks.Add(new PlayerLoopHook(typeof(PlayerLoopInjector), loopType, () => updateAction(Time.deltaTime)));
+        }
+
         // 'entries' is already sorted: keeps its order
         private static Action<float>[] Collect(List<InjectedSystemRegistry.Entry> entries, LoopType loopType)
         {

@@ -10,8 +10,6 @@ namespace PFE.Core.Audio
     [SuppressMessage("ReSharper", "Unity.PerformanceCriticalCodeCameraMain")]
     public class GameAudioListener : MonoSingleton<GameAudioListener>
     {
-        public event Action OnAudioUpdate;
-        
         private Camera currentCam;
 
         protected override void OnAwake()
@@ -36,8 +34,6 @@ namespace PFE.Core.Audio
                 transform.position = Vector3.zero;
                 transform.rotation = Quaternion.identity;
             }
-            
-            OnAudioUpdate?.Invoke();
         }
 
         private void RefreshMainCamera()
