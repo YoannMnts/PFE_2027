@@ -526,6 +526,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  animationEvents: {fileID: 0}
   hitboxAnchors: {fileID: 3214791242139422452}
   hitMask:
     serializedVersion: 2
