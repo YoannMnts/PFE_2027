@@ -27,9 +27,8 @@ MonoBehaviour:
     - rid: 1685276616162542583
       type: {class: SfxLauncher, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:
-        <Window>k__BackingField:
-          <Start>k__BackingField: 0.36
-          <End>k__BackingField: 0.44
+        <Event>k__BackingField:
+          <LaunchFrame>k__BackingField: 0.4
         <Clip>k__BackingField:
           _entity: {fileID: 11400000, guid: 2e4d8a3f628316a47bdc827ad315f4f6, type: 2}
           ID: 0

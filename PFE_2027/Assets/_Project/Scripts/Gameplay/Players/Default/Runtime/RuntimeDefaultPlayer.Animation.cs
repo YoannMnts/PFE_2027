@@ -6,6 +6,7 @@ using TraversalPro;
 using UnityEngine;
 using PFE.Gameplay.Animations;
 using PFE.Gameplay.BulletTimes;
+using PFE.Gameplay.Npcs;
 
 namespace PFE.Gameplay.Players.Default
 {
@@ -36,6 +37,8 @@ namespace PFE.Gameplay.Players.Default
             new Keyframe(7f, 1.25f));
 
         private ActionAnimator actionAnimator;
+        [SerializeField]
+        private AnimationRelayEvents animationEvents;
         private IJump jump;
 
         private Vector3 runVelocity;
@@ -47,6 +50,8 @@ namespace PFE.Gameplay.Players.Default
         {
             if (!animator.TryGetComponent(out actionAnimator))
                 Debug.LogError("[RuntimeDefaultPlayer] No ActionAnimator next to the Animator.", this);
+            if (!animator.TryGetComponent(out animationEvents))
+                Debug.LogError("[RuntimeDefaultPlayer] No AnimationEvents next to the Animator.", this);
 
             jump = transform.root.GetComponentInChildren<IJump>();
         }

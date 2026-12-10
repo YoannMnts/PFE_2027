@@ -15,28 +15,26 @@ MonoBehaviour:
   guidText: 9ff707ef-a00e-4a54-b22a-d0b624f46919
   <AnimationClip>k__BackingField: {fileID: 7400000, guid: bc5d144dba6ea954eb6e2bf52e8218b8, type: 2}
   flags:
-  - rid: 1685276642545500313
-  - rid: 1685276642545500314
+  - rid: 1685276664131485781
+  - rid: 1685276664131485782
   references:
     version: 2
     RefIds:
-    - rid: 1685276642545500313
+    - rid: 1685276664131485781
       type: {class: SfxLauncher, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:
-        <Window>k__BackingField:
-          <Start>k__BackingField: 0.31034482
-          <End>k__BackingField: 0.31034482
+        <Event>k__BackingField:
+          <LaunchFrame>k__BackingField: 0.3448276
         <Clip>k__BackingField:
-          _entity: {fileID: 0}
+          _entity: {fileID: 11400000, guid: 37a91f1c0f790c34ebe73ed04fdc0c84, type: 2}
           ID: 0
           <DebugObject>k__BackingField: {fileID: 0}
-    - rid: 1685276642545500314
+    - rid: 1685276664131485782
       type: {class: SfxLauncher, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:
-        <Window>k__BackingField:
-          <Start>k__BackingField: 0.79310346
-          <End>k__BackingField: 0.79310346
+        <Event>k__BackingField:
+          <LaunchFrame>k__BackingField: 0.82758623
         <Clip>k__BackingField:
-          _entity: {fileID: 0}
+          _entity: {fileID: 11400000, guid: 37a91f1c0f790c34ebe73ed04fdc0c84, type: 2}
           ID: 0
           <DebugObject>k__BackingField: {fileID: 0}

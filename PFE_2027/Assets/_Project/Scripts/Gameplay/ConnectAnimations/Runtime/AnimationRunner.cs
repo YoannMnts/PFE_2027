@@ -199,7 +199,9 @@ namespace PFE.Gameplay.ConnectAnimations
             // A callback (hit, window enter) may start another action: then this one is over, stop reading its flags.
             int tickingPlayId = playId;
             activeFlags.Clear();
+            
             ReadOnlySpan<IAnimationFlag> flags = current.Flags;
+            
             for (int i = 0; i < flags.Length; i++)
             {
                 IAnimationFlag flag = flags[i];
@@ -207,44 +209,46 @@ namespace PFE.Gameplay.ConnectAnimations
                     continue;
 
                 // No window: active during the whole action
-                if (flag is not ITimedFlag timed)
+                if (flag is  ITimedFlag timed)
                 {
-                    activeFlags.Add(flag);
-                    continue;
+                    TimeWindow window = timed.Window;
+                    if (window.IsContains(time))
+                        activeFlags.Add(flag);
+
+                    // Crossed since the last tick (also catches a window shorter than a frame)
+                    if (!window.Overlaps(previousTime, time))
+                        continue;
+
+                    if (!window.IsContains(previousTime))
+                    {
+                        onWindowEnter?.Invoke(timed, (window.End - window.Start) * currentSeconds);
+                        if (playId != tickingPlayId)
+                            return;
+                    }
                 }
-
-                if (timed is SfxLauncher launcher)
-                {
-                    currentSound = launcher.Clip;
-                }
-
-                TimeWindow window = timed.Window;
-                if (window.Contains(time))
-                    activeFlags.Add(flag);
-
-                // Crossed since the last tick (also catches a window shorter than a frame)
-                if (!window.Overlaps(previousTime, time))
-                    continue;
-
-                if (!window.Contains(previousTime))
-                {
-                    onWindowEnter?.Invoke(timed, (window.End - window.Start) * currentSeconds);
-                    if (playId != tickingPlayId)
-                        return;
-                }
-
+                
                 if (flag is Hitbox hitbox)
                 {
                     Query(in hitbox, resolvedAnchors[i]);
                     if (playId != tickingPlayId)
                         return;
                 }
-
-                if (flag is SfxLauncher)
+                
+                if (flag is IFrameFlag framed)
                 {
-                    GameController.SfxManager.PlaySfx(currentSound);
-                    Debug.Log($"[AnimationRunner] animation should play {currentSound}");
+                    if (framed is SfxLauncher launcher)
+                    {
+                        var frameEvent = launcher.Event;
+                        if (frameEvent.IsOverlaped(previousTime, time))
+                        {
+                            currentSound = launcher.Clip;
+                            GameController.SfxManager.PlaySfx(currentSound);
+                            Debug.Log($"[AnimationRunner] animation should play {currentSound}");
+                        }
+                    }
                 }
+                
+                activeFlags.Add(flag);
             }
 
             previousTime = time;

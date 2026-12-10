@@ -94,7 +94,7 @@ namespace PFE.Editor.Tools.AnimationConnector
                 // Drawing: on Repaint only
                 if (isRepaint)
                 {
-                    bool active = hitbox.Window.Contains(time);
+                    bool active = hitbox.Window.IsContains(time);
                     DrawHitbox(in hitbox, center, rotation, GetColor(i), active || selected);
                     Handles.Label(center, $"#{i}");
                 }

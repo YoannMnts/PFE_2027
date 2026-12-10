@@ -19,17 +19,16 @@ MonoBehaviour:
   - rid: 425731070110728283
   - rid: 4376917844571979785
   - rid: 4376917799354237014
-  - rid: 1685276616162542582
+  - rid: 1685276661182365840
   <AttackRange>k__BackingField: 1
   references:
     version: 2
     RefIds:
-    - rid: 1685276616162542582
+    - rid: 1685276661182365840
       type: {class: SfxLauncher, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:
-        <Window>k__BackingField:
-          <Start>k__BackingField: 0.32
-          <End>k__BackingField: 0.35999998
+        <Event>k__BackingField:
+          <LaunchFrame>k__BackingField: 0.36
         <Clip>k__BackingField:
           _entity: {fileID: 11400000, guid: 2e4d8a3f628316a47bdc827ad315f4f6, type: 2}
           ID: 0

@@ -1555,6 +1555,7 @@ GameObject:
   - component: {fileID: 3613105988870299437}
   - component: {fileID: 4874183184640388744}
   - component: {fileID: 6812436598550636135}
+  - component: {fileID: 3023324764861455204}
   m_Layer: 0
   m_Name: UnityRobot
   m_TagString: Untagged
@@ -1914,6 +1915,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6f1b2e600d432c488283da32b850049, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Animations.ActionAnimator
+--- !u!114 &3023324764861455204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5919868635067743845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ec37ca6a3992be49a47b280145177ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Npcs.AnimationRelayEvents
 --- !u!1 &5965795078211804496
 GameObject:
   m_ObjectHideFlags: 0
