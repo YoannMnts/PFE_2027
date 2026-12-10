@@ -12,7 +12,7 @@ namespace PFE.Core.ConnectAnimations
         [field: SerializeField, Range(0f, 1f)]
         public float End { get; private set; }
         
-        public bool Contains(float t)
+        public bool IsContains(float t)
         {
             return t >= Start && t <= End;
         }

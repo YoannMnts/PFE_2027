@@ -1,5 +1,6 @@
 ﻿
 
+using Ami.BroAudio;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PFE.Core.Databases;
@@ -26,6 +27,9 @@ namespace PFE.Core.Players
         [field: SerializeField, Min(0f), BoxGroup("Metrics")]
         public float FocusDistanceWeight { get; private set; } = 0.3f;
 
+        [field: SerializeField, BoxGroup("Walk")]
+        public SoundID FootstepsSound { get; private set; }
+        
         // First attack of the combo chain (the next ones follow AttackData.Next)
         [field: SerializeField, BoxGroup("Attack")]
         public BasicAttackData BasicAttack { get; private set; }

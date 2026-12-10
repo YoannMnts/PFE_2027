@@ -11,14 +11,14 @@ namespace PFE.Core.Audio
             BroAudio.Play(clip);
         }
         
-        public void PlaySfxOnOwner(SoundID clip, Transform owner, float fadeIn)
+        public void PlaySfxOnOwner(SoundID clip, Transform owner)
         {
-            BroAudio.Play(clip, owner, fadeIn);
+            BroAudio.Play(clip, owner);
         }
         
-        public void PlaySfxOnPosition(SoundID clip, Vector3 position,  float fadeIn)
+        public void PlaySfxOnPosition(SoundID clip, Vector3 position)
         {
-            BroAudio.Play(clip, position, fadeIn);
+            BroAudio.Play(clip, position);
         }
     }
 }

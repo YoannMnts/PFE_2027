@@ -6,7 +6,7 @@ namespace PFE.Gameplay.Npcs
     // Receiver of the Animation Events baked in the shared Traversal Pro clips (walk / run / land).
     // Must sit on the same GameObject as the Animator, otherwise Unity logs "has no receiver".
     [RequireComponent(typeof(Animator))]
-    public sealed class NpcAnimationEvents : MonoBehaviour
+    public sealed class AnimationRelayEvents : MonoBehaviour
     {
         public event Action OnFootstepped;
         public event Action OnLanded;

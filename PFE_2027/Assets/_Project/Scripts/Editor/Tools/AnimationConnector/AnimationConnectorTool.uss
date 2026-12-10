@@ -127,6 +127,31 @@
     right: 0;
 }
 
+/* Frame flag (SfxLauncher...): a vertical marker on its launch frame, centered on it */
+.attack-track__marker {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    margin-left: -2px;
+    border-radius: 1px;
+    cursor: resize-horizontal;
+}
+
+.attack-track__marker:hover {
+    width: 6px;
+    margin-left: -3px;
+}
+
+/* One small tick per clip frame on a frame track: where a marker can land */
+.attack-track__frame-tick {
+    position: absolute;
+    top: 9px;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--pe-hairline);
+}
+
 .attack-track__playhead {
     position: absolute;
     top: 0;

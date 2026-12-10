@@ -4,5 +4,6 @@ namespace PFE.Core.ConnectAnimations
     public interface ITimedFlag : IAnimationFlag
     {
         TimeWindow Window { get; }
+        
     }
 }

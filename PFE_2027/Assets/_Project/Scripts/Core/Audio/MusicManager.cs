@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using Helteix.ChanneledProperties;
 using Helteix.ChanneledProperties.Priorities;
 using PFE.Core.GameControllers;
+using PlayerLoopSystemInjector.Attributes;
+using PlayerLoopSystemInjector.Core;
+using PlayerLoopSystemInjector.Systems;
 using PrimeTween;
 using UnityEngine;
 
@@ -22,13 +25,30 @@ namespace PFE.Core.Audio
         private List<ChannelKey> activeKeys;
         
         private Transform musicRoot;
-
-
+        
         public MusicManager()
         {
             activeKeys = new List<ChannelKey>();
             activeMusic = new Priority<MusicProfile>();
-            GameAudioListener.Instance.OnAudioUpdate += Refresh;
+            PlayerLoopInjector.InjectManually(LateUpdate, LoopType.LateUpdate);
+        }
+
+
+        private void LateUpdate(float deltaTime)
+        {
+            foreach (ChannelKey key in activeKeys)
+            {
+                MusicProfile musicProfile = activeMusic[key];
+                float targetVolume = activeMusic.IsMainChannel(key) ? musicProfile.volume : 0;
+                float currentVolume = musicProfile.source.volume;
+
+                float smoothness = GameMetricsSettings.Current.BGMTransitionSmoothness;
+                
+                musicProfile.source.volume = Mathf.Lerp(currentVolume, targetVolume, smoothness * deltaTime);
+                
+                if(targetVolume > 0 && !musicProfile.source.isPlaying)
+                    musicProfile.source.Play();
+            }
         }
 
         private Transform GetMusicRoot()
@@ -96,24 +116,6 @@ namespace PFE.Core.Audio
                 float fadeTime = GameMetricsSettings.Current.BGMFadeOutTime;
                 Tween.AudioVolume(profile.source, 0, fadeTime)
                     .OnComplete(() => Object.Destroy(profile.source));
-            }
-        }
-
-        private void Refresh()
-        {
-            foreach (ChannelKey key in activeKeys)
-            {
-                MusicProfile musicProfile = activeMusic[key];
-                float targetVolume = activeMusic.IsMainChannel(key) ? musicProfile.volume : 0;
-                float currentVolume = musicProfile.source.volume;
-
-                float deltaTime = Time.deltaTime;
-                float smoothness = GameMetricsSettings.Current.BGMTransitionSmoothness;
-                
-                musicProfile.source.volume = Mathf.Lerp(currentVolume, targetVolume, smoothness * deltaTime);
-                
-                if(targetVolume > 0 && !musicProfile.source.isPlaying)
-                    musicProfile.source.Play();
             }
         }
     }

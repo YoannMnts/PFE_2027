@@ -6,12 +6,13 @@ using UnityEngine;
 namespace PFE.Core.ConnectAnimations
 {
     [Serializable]
-    public struct SfxLauncher : ITimedFlag
+    public struct SfxLauncher : IFrameFlag
     {
         [field: SerializeField]
-        public TimeWindow Window { get; private set; }
+        public FrameEvent Event { get; private set; }
         
         [field: SerializeField]
         public SoundID Clip { get; private set; }
+
     }
 }

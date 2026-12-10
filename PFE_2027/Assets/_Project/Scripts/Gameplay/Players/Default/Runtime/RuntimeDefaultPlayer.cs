@@ -1,3 +1,4 @@
+using PFE.Core;
 using CustomECS;
 using Sirenix.OdinInspector;
 using TraversalPro;
@@ -54,6 +55,7 @@ namespace PFE.Gameplay.Players.Default
             UseMainCameraAsView();
 
             InitializeAnimation();
+            animationEvents.OnFootstepped += OnFootstep;
             
             var context = new AnimationContext(actionAnimator, hitboxAnchors, this, hitMask, OnDefaultHit, OnWindowEnter);
             // The player is not IDamageable yet: no owner to exclude
@@ -65,9 +67,11 @@ namespace PFE.Gameplay.Players.Default
         protected override void OnDisconnected()
         {
             Player.ShowUI.OnValueChanged -= SetUIMode;
-
+            
             if (characterMotor != null)
                 characterMotor.Moving -= OnCharacterMoving;
+            
+            animationEvents.OnFootstepped -= OnFootstep;
             
             DisposeFacing();
         }
@@ -84,6 +88,15 @@ namespace PFE.Gameplay.Players.Default
             TryConsumeAttackRequest();
         }
 
+
+        private void OnFootstep()
+        {
+            var footstepsSound = Player.Data.FootstepsSound;
+            GameController.SfxManager.PlaySfxOnOwner(footstepsSound, mesh);
+            Debug.Log($"[AnimationRunner] animation should play {footstepsSound}");
+        }
+        
+        
         // Called by the CharacterMotor every FixedUpdate, after CharacterRun wrote the velocity goal
         // and before the motor applies it: every movement constraint goes here.
         private void OnCharacterMoving(ICharacterMotor motor)

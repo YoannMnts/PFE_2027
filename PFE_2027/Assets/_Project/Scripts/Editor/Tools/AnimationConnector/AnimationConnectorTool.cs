@@ -29,6 +29,7 @@ namespace PFE.Editor.Tools.AnimationConnector
             { nameof(MovementLock), new Color(0.6f, 0.6f, 0.65f) },
             { nameof(Combo), new Color(0.35f, 0.6f, 1f) },
             { nameof(Displacement), new Color(0.85f, 0.45f, 0.75f) },
+            { nameof(SfxLauncher), new Color(0.95f, 0.65f, 0.2f) },
         };
 
         // Flags without a color of their own (VFX, SFX...) get one of these, always the same for a given type
@@ -60,6 +61,8 @@ namespace PFE.Editor.Tools.AnimationConnector
         private SerializedObject serializedData;
         private VisualElement trackContainer;
         private readonly List<TimeWindowTrack> tracks = new();
+        // One marker track per IFrameFlag (SfxLauncher...): a single frame instead of a window
+        private readonly List<FrameEventTrack> frameTracks = new();
         private readonly List<VisualElement> hitboxRows = new();
         // Type of every flag when the tracks were built: a change rebuilds them (title, color, rows)
         private readonly List<string> trackedFlagTypes = new();
@@ -245,6 +248,7 @@ namespace PFE.Editor.Tools.AnimationConnector
             StopPlayback();
             editPanel.Clear();
             tracks.Clear();
+            frameTracks.Clear();
             hitboxRows.Clear();
             trackedFlagTypes.Clear();
             serializedData = null;
@@ -351,6 +355,7 @@ namespace PFE.Editor.Tools.AnimationConnector
         {
             trackContainer.Clear();
             tracks.Clear();
+            frameTracks.Clear();
             hitboxRows.Clear();
             trackedFlagTypes.Clear();
 
@@ -360,6 +365,14 @@ namespace PFE.Editor.Tools.AnimationConnector
                 SerializedProperty flag = flags.GetArrayElementAtIndex(i);
                 string flagType = GetFlagTypeName(flag);
                 trackedFlagTypes.Add(flagType);
+
+                // Frame flags (SfxLauncher...) happen on a single frame: a marker instead of a window
+                SerializedProperty frameEvent = flag.FindPropertyRelative(AnimationConnectorPropertyPaths.Event);
+                if (frameEvent != null)
+                {
+                    AddFrameEventRow($"{GetWindowTitle(flagType)} #{i}", frameEvent, GetWindowColor(flagType));
+                    continue;
+                }
 
                 // Flags without window (LoopAnimation, ChargeUp...) apply to the whole action: no track
                 SerializedProperty window = flag.FindPropertyRelative(AnimationConnectorPropertyPaths.Window);
@@ -376,8 +389,7 @@ namespace PFE.Editor.Tools.AnimationConnector
 
             AnimationConnectorStage stage = AnimationConnectorStage.Current;
             if (stage != null)
-                foreach (TimeWindowTrack track in tracks)
-                    track.SetPlayhead(stage.NormalizedTime);
+                SetPlayheads(stage.NormalizedTime);
         }
 
         private void AddTrackRow(string title, SerializedProperty window, Color color, int hitboxIndex)
@@ -405,6 +417,23 @@ namespace PFE.Editor.Tools.AnimationConnector
             TimeWindowTrack track = new(window, color, totalFrames);
             row.Add(track);
             tracks.Add(track);
+            trackContainer.Add(row);
+        }
+
+        // Same row layout as a window track (fixed title + stretching area): the marker lines up with the playhead
+        // and with the Frame slider below
+        private void AddFrameEventRow(string title, SerializedProperty frameEvent, Color color)
+        {
+            VisualElement row = new();
+            row.AddToClassList("attack-track-row");
+
+            Label label = new(title) { tooltip = title };
+            label.AddToClassList("attack-track-row__label");
+            row.Add(label);
+
+            FrameEventTrack track = new(frameEvent, color, totalFrames);
+            row.Add(track);
+            frameTracks.Add(track);
             trackContainer.Add(row);
         }
 
@@ -438,8 +467,12 @@ namespace PFE.Editor.Tools.AnimationConnector
             if (HasTrackLayoutChanged())
                 BuildTracks();
             else
+            {
                 foreach (TimeWindowTrack track in tracks)
                     track.Refresh();
+                foreach (FrameEventTrack frameTrack in frameTracks)
+                    frameTrack.Refresh();
+            }
 
             RefreshRedirectSection();
 
@@ -565,8 +598,15 @@ namespace PFE.Editor.Tools.AnimationConnector
             timeLabel.text =
                 $"{GetFrame(stage)} / {GetTotalFrames(clip)}   ·   t = {stage.NormalizedTime:0.00}   ·   {stage.CurrentSeconds:0.00}s";
 
+            SetPlayheads(stage.NormalizedTime);
+        }
+
+        private void SetPlayheads(float normalizedTime)
+        {
             foreach (TimeWindowTrack track in tracks)
-                track.SetPlayhead(stage.NormalizedTime);
+                track.SetPlayhead(normalizedTime);
+            foreach (FrameEventTrack frameTrack in frameTracks)
+                frameTrack.SetPlayhead(normalizedTime);
         }
 
         // ---------------------------------------------------------------- playback
