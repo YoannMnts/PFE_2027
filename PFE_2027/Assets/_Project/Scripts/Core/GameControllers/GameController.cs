@@ -13,8 +13,7 @@ namespace PFE.Core.GameControllers
         public static MusicManager  MusicManager { get; private set; }
         public static SFXManager  SfxManager { get; private set; }
         public static TimeScaleManager TimeScaleManager { get; private set; }
-
-
+        
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Initialize()
         {
@@ -24,6 +23,8 @@ namespace PFE.Core.GameControllers
             MusicManager = new MusicManager();
             SfxManager = new SFXManager();
             TimeScaleManager = new TimeScaleManager();
+            
+            GameAudioListener.Instance.Init();
             
             GameDatabase.Load();
         }
