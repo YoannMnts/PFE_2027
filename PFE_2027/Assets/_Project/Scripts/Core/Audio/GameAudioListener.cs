@@ -18,6 +18,8 @@ namespace PFE.Core.Audio
             RefreshMainCamera();
             gameObject.AddComponent<AudioListener>();
         }
+        
+        public void Init(){}
 
         private void LateUpdate()
         {
