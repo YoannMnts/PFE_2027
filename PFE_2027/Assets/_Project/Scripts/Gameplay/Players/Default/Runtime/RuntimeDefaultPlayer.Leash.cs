@@ -26,12 +26,12 @@ namespace PFE.Gameplay.Players.Default
             var entityQuery = EntityQuery.Base.WithAll<FeYnnTagComponent>().WithAll<AIMovementComponent>();
             foreach (var pilgrim in World.Query(entityQuery))
             {
-                if(!pilgrim.TryGetComponent(out AIMovementComponent movementComponent))
+                if(!pilgrim.TryGetComponent(out PositionComponent positionComponent))
                     continue;
                 
                 float radius = LeashRadius;
 
-                Vector3 fromCenter = motor.Rigidbody.position - movementComponent.CurrentPosition;
+                Vector3 fromCenter = motor.Rigidbody.position - positionComponent.CurrentPosition;
                 fromCenter.y = 0f;
 
                 float distance = fromCenter.magnitude;

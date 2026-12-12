@@ -115,6 +115,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 0597784635d6a8c4aaa6cfa98fdc0306, type: 2}
+    - target: {fileID: 5301264351556348081, guid: 1feeafec36291e34081cf2e234487898, type: 3}
+      propertyPath: m_Speed
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6121783003334947803, guid: 1feeafec36291e34081cf2e234487898, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1

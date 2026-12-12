@@ -1,22 +1,17 @@
-﻿
-
-using Ami.BroAudio;
-using Sirenix.OdinInspector;
-using UnityEngine;
+﻿using Ami.BroAudio;
 using PFE.Core.Databases;
 using PFE.Core.Fight.BasicAttacks;
 using PFE.Core.Fight.Dashes;
+using Sirenix.OdinInspector;
+using UnityEngine;
 
-namespace PFE.Core.Players
+namespace PFE.Core.Characters.Players
 {
     // Stats of a playable character. The game mode gives it to the player when creating it,
     // GameMetricsSettings only references the default one.
     [CreateAssetMenu(menuName = "PFE/Player", fileName = "Player")]
-    public class PlayerData : GameDatabaseObject
+    public class PlayerData : CharacterData
     {
-        [field: SerializeField, Min(1f), BoxGroup("Metrics")]
-        public float MaxHealth { get; private set; } = 100f;
-        
         [field: SerializeField, Min(1f), BoxGroup("Metrics")]
         public float FocusRadius { get; private set; } = 10;
 

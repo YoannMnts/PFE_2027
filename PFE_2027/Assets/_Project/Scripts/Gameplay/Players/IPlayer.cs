@@ -1,19 +1,18 @@
 ﻿using System;
+using CustomECS;
 using Helteix.ChanneledProperties.Priorities;
+using PFE.Core.Characters.Players;
 
 namespace PFE.Gameplay.Players
 {
     public interface IPlayer
     {
-        public event Action OnHealthModified;
-        public event Action OnDeath;
-        
-        public float Health { get; }
+        public float CurrentHealth { get; }
         public float MaxHealth { get; }
         public Priority<bool> ShowUI { get; }
-        
-        public void AddOrRemoveHealth(float amount);
-
-        public void Death();
+        public Entity Puppet { get; }
+        public PlayerData Data { get; }
+        public void SetHealth(float amount);
+        public void SetPuppet(Entity entity);
     }
 }

@@ -1,9 +1,8 @@
 using CustomECS;
 using PFE.Core.Area;
+using PFE.Core.Characters;
 using PFE.Core.Scripts.DataMapping;
 using PFE.Gameplay.Scripts.Components;
-using PFE.Core.NPCs;
-using PFE.Core.NPCs.Pilgrims;
 using PFE.Gameplay.Areas;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.Entities;
@@ -11,7 +10,7 @@ using PFE.Gameplay.Scripts.NPCs;
 
 namespace PFE.Gameplay.Npcs
 {
-    public class NpcManager
+    public class CharacterManager
     {
         public World World => context.gameMode.World;
         
@@ -19,15 +18,15 @@ namespace PFE.Gameplay.Npcs
         
         private readonly CrossRoadGameModeContext context;
         
-        public NpcManager(CrossRoadGameModeContext context)
+        public CharacterManager(CrossRoadGameModeContext context)
         {
             this.context = context;
         }
         
-        public bool TryCreate(NpcData data) => TryCreate(data, out _);
-        public bool TryCreate(NpcData data, out EntityAddress address)
+        public bool TryCreate(CharacterData data) => TryCreate(data, out _);
+        public bool TryCreate(CharacterData data, out EntityAddress address)
         {
-            if (!data.TryGet(out INpcContainer container))
+            if (!data.TryGet(out ICharacterContainer container))
             {
                 address = new EntityAddress(World, Entity.None);
                 return false;
@@ -46,7 +45,7 @@ namespace PFE.Gameplay.Npcs
         {
             runtimeEntityRegistry.Set(entity.id, runtimeEntity);
             var address = new EntityAddress(World, entity);
-            runtimeEntity.Connect(context, address);
+            runtimeEntity.Bind(context, address);
         }
     }
 }

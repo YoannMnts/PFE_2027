@@ -4,9 +4,9 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
+using PFE.Core.Characters;
 using UnityEditor;
 using UnityEngine;
-using PFE.Core.NPCs;
 
 namespace PFE.Editor.Tools.Npcs
 {

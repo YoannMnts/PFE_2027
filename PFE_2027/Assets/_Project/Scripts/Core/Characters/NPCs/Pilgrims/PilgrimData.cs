@@ -1,9 +1,10 @@
 ﻿
 
+using PFE.Core.Characters;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace PFE.Core.NPCs.Pilgrims
+namespace PFE.Core.Characters.Pilgrims
 {
     [CreateAssetMenu(menuName = "PFE/Npcs/Pilgrims/Pilgrim", fileName = "Pilgrim")]
     public class PilgrimData : NpcData

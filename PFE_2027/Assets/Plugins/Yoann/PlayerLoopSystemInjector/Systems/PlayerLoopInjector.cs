@@ -41,7 +41,6 @@ namespace PlayerLoopSystemInjector.Systems
                 hooks.Add(new PlayerLoopHook(typeof(PlayerLoopInjector), LoopType.Update, () => Tick(updates, Time.deltaTime)));
             if (lateUpdates.Length > 0)
                 hooks.Add(new PlayerLoopHook(typeof(PlayerLoopInjector), LoopType.LateUpdate, () => Tick(lateUpdates, Time.deltaTime)));
-            Debug.Log("bbbbb");
         }
 
         private static void Stop()
@@ -55,7 +54,6 @@ namespace PlayerLoopSystemInjector.Systems
         public static void InjectManually(Action<float> updateAction, LoopType loopType = LoopType.Update)
         {
             hooks.Add(new PlayerLoopHook(typeof(PlayerLoopInjector), loopType, () => updateAction(Time.deltaTime)));
-            Debug.Log("cccc");
         }
 
         // 'entries' is already sorted: keeps its order

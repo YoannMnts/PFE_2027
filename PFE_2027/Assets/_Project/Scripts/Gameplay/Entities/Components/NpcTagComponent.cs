@@ -1,5 +1,5 @@
 using CustomECS;
-using PFE.Core.NPCs;
+using PFE.Core.Characters;
 
 namespace PFE.Gameplay.Scripts.Components
 {

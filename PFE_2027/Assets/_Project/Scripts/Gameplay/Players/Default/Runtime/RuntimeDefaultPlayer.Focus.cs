@@ -152,10 +152,10 @@ namespace PFE.Gameplay.Players.Default
 
         private Vector3 GetFocusDirection()
         {
-            if(!World.TryGetComponent<AIMovementComponent>(currentFocusTarget,out var aiMovementComponent))
+            if(!World.TryGetComponent<PositionComponent>(currentFocusTarget,out var positionComponent))
                 return Vector3.zero;
                 
-            Vector3 direction = aiMovementComponent.CurrentPosition - mesh.position;
+            Vector3 direction = positionComponent.CurrentPosition - mesh.position;
             direction.y = 0f;
             return direction;
         }
@@ -204,13 +204,13 @@ namespace PFE.Gameplay.Players.Default
                 if(!address.TryGetComponent<PlayerAllyComponent>(out var playerAllyComponent))
                     continue;
                 
-                if(!address.TryGetComponent<AIMovementComponent>(out var aiMovementComponent))
+                if(!address.TryGetComponent<PositionComponent>(out var positionComponent))
                     continue;
                 
                 if(playerAllyComponent.isPlayerAlly)
                     continue;
                 
-                Vector3 toEnemy = aiMovementComponent.CurrentPosition - origin;
+                Vector3 toEnemy = positionComponent.CurrentPosition - origin;
                 toEnemy.y = 0f;
                 if (toEnemy.sqrMagnitude < MIN_SQR_DISTANCE)
                     continue;

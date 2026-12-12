@@ -1,22 +1,19 @@
 using System;
+using CustomECS;
 using Helteix.ChanneledProperties.Priorities;
+using PFE.Core.Characters.Players;
 using UnityEngine;
-using PFE.Core.Players;
 
 namespace PFE.Gameplay.Players.Default
 {
-    public class DefaultPlayer : IPlayer, IDisposable
+    public class DefaultPlayer : IPlayer
     {
-        public event Action OnHealthModified;
-        public event Action OnDeath;
-        
         public PlayerData Data { get; private set; }
         public Inventory Inventory { get;  private set; }
-        
-        public float Health { get; private set; }
+        public float CurrentHealth { get; private set; }
         public float MaxHealth => Data != null ? Data.MaxHealth : 0f;
-        public bool IsDead { get; private set; }
         public Priority<bool> ShowUI { get; private set; }
+        public Entity Puppet { get; private set; }
 
         public DefaultPlayer(PlayerData data)
         {
@@ -25,34 +22,15 @@ namespace PFE.Gameplay.Players.Default
 
             Data = data;
             Inventory = new Inventory();
-            Health = MaxHealth;
+            CurrentHealth = MaxHealth;
             ShowUI = new Priority<bool>(false);
         }
         
-        public void AddOrRemoveHealth(float amount)
+        public void SetPuppet(Entity puppet) => Puppet = puppet;
+        
+        public void SetHealth(float amount)
         {
-            if (IsDead)
-                return;
-
-            // Heals never go above the max, damage never below 0
-            Health = Mathf.Clamp(Health + amount, 0f, MaxHealth);
-            OnHealthModified?.Invoke();
-            
-            if (Health <= 0f)
-                Death();
-        }
-
-        public void Death()
-        {
-            if (IsDead)
-                return;
-
-            IsDead = true;
-            OnDeath?.Invoke();
-        }
-
-        public void Dispose()
-        {
+            CurrentHealth = Mathf.Clamp(amount, 0f, MaxHealth);
         }
     }
 }

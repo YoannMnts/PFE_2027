@@ -16,8 +16,16 @@ MonoBehaviour:
   MulticlipsPlayMode: 2
   _group: {fileID: 0}
   Clips:
+  - AudioClip: {fileID: 8300000, guid: c94fd6c9e0e011b4faa40c52b784f51c, type: 3}
+    Volume: 0.13828276
+    Delay: 0
+    StartPosition: 0
+    EndPosition: 0
+    FadeIn: 0
+    FadeOut: 0
+    Weight: 0
   - AudioClip: {fileID: 8300000, guid: 8a0561bbcf827d0498a337c6aac8bc1e, type: 3}
-    Volume: 10
+    Volume: 0.22163804
     Delay: 0
     StartPosition: 0
     EndPosition: 0
@@ -25,15 +33,7 @@ MonoBehaviour:
     FadeOut: 0
     Weight: 0
   - AudioClip: {fileID: 8300000, guid: b75773ea88e1eef4ea93a154e89ac6e9, type: 3}
-    Volume: 10
-    Delay: 0
-    StartPosition: 0
-    EndPosition: 0
-    FadeIn: 0
-    FadeOut: 0
-    Weight: 0
-  - AudioClip: {fileID: 8300000, guid: c94fd6c9e0e011b4faa40c52b784f51c, type: 3}
-    Volume: 10
+    Volume: 0.12680522
     Delay: 0
     StartPosition: 0
     EndPosition: 0
@@ -41,7 +41,7 @@ MonoBehaviour:
     FadeOut: 0
     Weight: 0
   - AudioClip: {fileID: 8300000, guid: d1a5b8219b504404d922bb0f3791373f, type: 3}
-    Volume: 10
+    Volume: 0.13828276
     Delay: 0
     StartPosition: 0
     EndPosition: 0

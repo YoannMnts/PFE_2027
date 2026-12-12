@@ -12,7 +12,10 @@ namespace PFE.Gameplay.Entities
         public void OnUpdate(in WorldState worldState, float deltaTime)
         {
             var world = worldState.world;
-            var query = EntityQuery.Base.WithAll<FollowSplineComponent>().WithAll<AIMovementComponent>();
+            var query = EntityQuery.Base
+                .WithAll<FollowSplineComponent>()
+                .WithAll<AIMovementComponent>()
+                .WithAll<PositionComponent>();
             
             foreach (var address in world.Query(query))
             {
@@ -21,14 +24,18 @@ namespace PFE.Gameplay.Entities
                 
                 if(!address.TryGetComponentRef<AIMovementComponent>(out var movementRef))
                     continue;
+                
+                if(!address.TryGetComponentRef<PositionComponent>(out var positionRef))
+                    continue;
 
                 ref var followSpline = ref followSplineRef.GetValue();
                 ref var movement = ref movementRef.GetValue();
+                ref var position = ref positionRef.GetValue();
 
                 if (!followSpline.TryGetSplineContainer(out var splineContainer))
                     continue;
 
-                var goal = Evaluate(splineContainer, movement.CurrentPosition, followSpline.TargetDistance, out float progression);
+                var goal = Evaluate(splineContainer, position.CurrentPosition, followSpline.TargetDistance, out float progression);
                 followSpline.UpdateProgression(progression);
                 movement.SetGoal(goal);
             }

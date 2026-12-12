@@ -2,8 +2,8 @@ using System;
 using Helteix.ChanneledProperties.Priorities;
 using Helteix.Tools.Settings;
 using PFE.Core.Area;
-using PFE.Core.NPCs.Pilgrims;
-using PFE.Core.Players;
+using PFE.Core.Characters.Pilgrims;
+using PFE.Core.Characters.Players;
 using Sirenix.OdinInspector;
 using UnityEngine;
 

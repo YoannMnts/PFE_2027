@@ -1,6 +1,9 @@
 ﻿using System.Collections.Generic;
+using CustomECS;
 using UnityEngine;
 using PFE.Gameplay.ConnectAnimations;
+using PFE.Gameplay.CrossRoadGameModes;
+using PFE.Gameplay.Entities;
 
 namespace PFE.Gameplay.Players
 {
@@ -9,11 +12,13 @@ namespace PFE.Gameplay.Players
         public abstract void Disconnect();
     }
 
-    public abstract class RuntimePlayer<T> : RuntimePlayer, IDamageable, IRuntimePlayer<T> where T : class, IPlayer
+    public abstract class RuntimePlayer<T> : RuntimePlayer, IDamageable, IRuntimeEntity, IRuntimePlayer<T> 
+        where T : class, IPlayer
     {
         protected static readonly List<RuntimePlayer<T>> RuntimeBattlePlayers = new();
         
         public T Player { get; private set; }
+        public EntityAddress Address { get; private set; }
         
         public void Connect(T player)
         {
@@ -28,18 +33,41 @@ namespace PFE.Gameplay.Players
         {
             if (Player != null)
             {
+                Unbind();
                 OnDisconnected();
                 Player = null;
             }
         }
         
-        public void TakeDamage(int amount)
+        public void Bind(CrossRoadGameModeContext context, EntityAddress address)
         {
-            Player.AddOrRemoveHealth(-amount);
+            Unbind();
+            Address = address;
+            OnBound(context);
+        }
+
+
+        public void Unbind()
+        {
+            if(Address.world == null)
+                return;
+
+            OnUnbound();
+            Address = EntityAddress.None;
         }
 
         protected abstract void OnConnected();
+        protected virtual void OnBound(CrossRoadGameModeContext context){}
+        
         protected abstract void OnDisconnected();
+        protected virtual void OnUnbound(){}
+        
+        
+        public void TakeDamage(int amount)
+        {
+            if(Address.TryGetComponentRef<HealthComponent>(out var healthComponentRef))
+                healthComponentRef.GetValue().AddOrRemove(amount);
+        }
         
         public static bool TryGetRuntimePlayerFor<TRuntimePlayer>(T player, out TRuntimePlayer runtimePlayer)
             where TRuntimePlayer : RuntimePlayer<T>
@@ -54,5 +82,8 @@ namespace PFE.Gameplay.Players
             runtimePlayer = null;
             return false;
         }
+
+        //Only for Npc with PendingComponent
+        public virtual void SetActive() {} 
     }
 }

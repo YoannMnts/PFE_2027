@@ -1,12 +1,12 @@
 
 
+using PFE.Core.Characters.Players;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PFE.Core.ConnectAnimations;
 using PFE.Core.Fight;
 using PFE.Core.GameControllers;
 using PFE.Gameplay.ConnectAnimations;
-using PFE.Core.Players;
 using PFE.Gameplay.BulletTimes;
 using PFE.Gameplay.Npcs;
 

@@ -1,4 +1,4 @@
-﻿using PFE.Core.NPCs.Enemy;
+﻿using PFE.Core.Characters.Enemy;
 
 
 namespace PFE.Editor.Tools.Npcs

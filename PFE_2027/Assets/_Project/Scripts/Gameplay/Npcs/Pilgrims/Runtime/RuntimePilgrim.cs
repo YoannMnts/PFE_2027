@@ -5,7 +5,6 @@ using PFE.Core.Area;
 using Sirenix.OdinInspector;
 using Unity.Cinemachine;
 using UnityEngine;
-using PFE.Core.NPCs.Pilgrims;
 using PFE.Core.Scripts.DataMapping;
 using PFE.Gameplay.Areas;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues;

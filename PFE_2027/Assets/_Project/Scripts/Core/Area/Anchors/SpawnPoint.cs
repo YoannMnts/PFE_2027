@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
+using PFE.Core.Characters;
 using Sirenix.OdinInspector;
 using UnityEngine;
-using PFE.Core.NPCs;
 #if UNITY_EDITOR
 using Sirenix.OdinInspector.Editor;
 #endif

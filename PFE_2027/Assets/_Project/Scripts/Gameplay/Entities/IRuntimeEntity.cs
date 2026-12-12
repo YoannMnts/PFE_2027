@@ -9,7 +9,7 @@ namespace PFE.Gameplay.Entities
     {
         public EntityAddress Address { get; }
         public void SetActive();
-        void Connect(CrossRoadGameModeContext context, EntityAddress address);
-        void Disconnect();
+        void Bind(CrossRoadGameModeContext context, EntityAddress address);
+        void Unbind();
     }
 }

@@ -1,5 +1,6 @@
-﻿using PFE.Core.NPCs.Pilgrims;
+﻿
 
+using PFE.Core.Characters.Pilgrims;
 
 namespace PFE.Editor.Tools.Npcs
 {

@@ -24,7 +24,7 @@ namespace PFE.Gameplay.CrossRoadGameModes
         
         public World World { get; private set; }
         public SystemRunner SystemRunner { get; private set; }
-        public NpcManager NpcManager { get; private set; }
+        public CharacterManager CharacterManager { get; private set; }
         
         private SceneReference sceneToLoad;
         private Dictionary<int, IPlayer> players;
@@ -49,7 +49,7 @@ namespace PFE.Gameplay.CrossRoadGameModes
             players = DictionaryPool<int, IPlayer>.Get();
             players.Add(0, new DefaultPlayer(GameMetricsSettings.Current.PlayerData));
             
-            NpcManager = new NpcManager(new CrossRoadGameModeContext(this));
+            CharacterManager = new CharacterManager(new CrossRoadGameModeContext(this));
         }
 
         protected override async Awaitable<bool> Execute(CancellationToken token)
