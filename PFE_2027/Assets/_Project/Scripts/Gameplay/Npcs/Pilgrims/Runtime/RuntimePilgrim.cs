@@ -17,24 +17,15 @@ using PFE.Gameplay.Scripts.Components;
 
 namespace PFE.Gameplay.Npcs.Pilgrims
 {
-    public class RuntimePilgrim : RuntimeNpc, IInteractable,
-        IPhaseListener<ProtectPilgrimPhase>, 
-        IPhaseListener<WaitForRestPhase>
+    public abstract class RuntimePilgrim : RuntimeNpc, IInteractable
     {
-        [SerializeField, BoxGroup("Debugs")]
-        private bool isCameraOnPilgrim = true;
-        
-        [SerializeField, BoxGroup("Debugs")]
-        private CinemachineCamera targetCamera;
+        [SerializeField, BoxGroup("Debugs")] 
+        protected CinemachineCamera targetCamera;
         
         [SerializeField, BoxGroup("References")]
-        private CinemachineTargetGroup targetGroup;
+        protected CinemachineTargetGroup targetGroup;
 
-        private Action interaction;
-        private CrossRoadGameModeContext gameModeContext;
-        
-        private ProtectPilgrimPhase protectPhase;
-        private IAreaData dialogueArea;
+        protected CrossRoadGameModeContext gameModeContext;
 
         //--------------------------------------------------
         
@@ -42,23 +33,6 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         {
             base.OnSetup(context);
             gameModeContext = context;
-            
-            if (!isCameraOnPilgrim)
-                targetCamera.Priority.Value = -1;
-        }
-
-        protected override void OnEnable()
-        {
-            base.OnEnable();
-            this.Register<ProtectPilgrimPhase>();
-            this.Register<WaitForRestPhase>();
-        }
-
-        protected override void OnDisable()
-        {
-            base.OnDisable();
-            this.Unregister<ProtectPilgrimPhase>();
-            this.Unregister<WaitForRestPhase>();
         }
         
         //--------------------------------------------------
@@ -72,55 +46,6 @@ namespace PFE.Gameplay.Npcs.Pilgrims
             targetGroup.RemoveMember(member);
         }
 
-        //--------------------------------------------------
-        
-        public void LaunchInteract()
-        {
-            interaction?.Invoke();
-        }
-        
-        //----------------------- BATTLE ---------------------------
-        
-        private void BattleInteraction()
-        {
-            if(!Address.TryGetComponent<FollowSplineComponent>(out var followSpline))
-                return;
-            
-            if(followSpline.Progression >= .98f)
-                protectPhase.SetResult(true);
-        }
-        
-        //----------------------- CAMPFIRE ---------------------------
-        
-        private void CampInteraction()
-        {
-            if (dialogueArea.TryGet(out IAreaContainer container))
-                container.LaunchPhase(dialogueArea, gameModeContext).LogExceptionsAndForget();
-            
-        }
-        
-        //--------------------------------------------------
-
-        public void OnPhaseBegin(ProtectPilgrimPhase phase)
-        {
-            interaction = BattleInteraction;
-            protectPhase =  phase;
-        }
-
-
-        void IPhaseListener<ProtectPilgrimPhase>.OnPhaseEnd(ProtectPilgrimPhase phase)
-        {
-        }
-
-        void IPhaseListener<WaitForRestPhase>.OnPhaseBegin(WaitForRestPhase phase)
-        {
-
-            interaction = CampInteraction;
-            dialogueArea = phase.dialogueArea;
-        }
-
-        void IPhaseListener<WaitForRestPhase>.OnPhaseEnd(WaitForRestPhase phase)
-        {
-        }
+        public abstract void LaunchInteract();
     }
 }

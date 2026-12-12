@@ -92,12 +92,16 @@ namespace PFE.Gameplay.Players.Default
 
         private void LateUpdate()
         {
+            // The puppet follows the body: position and facing read by the systems (focus, leash, aggro...)
+            if (Address.TryGetComponentRef<PositionComponent>(out var positionRef))
+                positionRef.GetValue().UpdateCurrentPosition(mesh.position);
+
+            if (Address.TryGetComponentRef<FacingComponent>(out var facingRef))
+                facingRef.GetValue().SetForward(mesh.forward);
+
             UpdateLocomotionAnimation();
             UpdateFocus();
-            
-            if(Address.TryGetComponentRef<PositionComponent>(out var positionComponentRef))
-                positionComponentRef.GetValue().UpdateCurrentPosition(mesh.position);
-            
+
             if (animationRunner == null)
                 return;
 

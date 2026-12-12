@@ -373,14 +373,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 976033839827954936, guid: b41997d280b81544d842c3cd01d40c3e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8145677744692593546}
+      addedObject: {fileID: 6375531670778245993}
   m_SourcePrefab: {fileID: 100100000, guid: b41997d280b81544d842c3cd01d40c3e, type: 3}
 --- !u!1 &1175252419184655985 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 976033839827954936, guid: b41997d280b81544d842c3cd01d40c3e, type: 3}
   m_PrefabInstance: {fileID: 2145055110573576841}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8145677744692593546
+--- !u!114 &6375531670778245993
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -389,9 +389,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1175252419184655985}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b525921f2a1540179fef626572530aa8, type: 3}
+  m_Script: {fileID: 11500000, guid: d815328eb1a04ea1b24e3638e2dc3ee5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Npcs.Pilgrims.RuntimePilgrim
+  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Npcs.Pilgrims.CampfireRuntimePilgrim
   <Animator>k__BackingField: {fileID: 330234539627392525}
   runSpeedToValue:
     serializedVersion: 2
@@ -399,8 +399,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 0
-      outSlope: 0
+      inSlope: 2
+      outSlope: 2
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -423,9 +423,10 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 8
-  isCameraOnPilgrim: 0
+  <DebugFocusModeUI>k__BackingField: {fileID: 8000774295833333963}
   targetCamera: {fileID: 5046666570399940840}
   targetGroup: {fileID: 714099636857059863}
+  isCameraOnPilgrim: 1
 --- !u!195 &2798386395812822293 stripped
 NavMeshAgent:
   m_CorrespondingSourceObject: {fileID: 4256211554114645916, guid: b41997d280b81544d842c3cd01d40c3e, type: 3}
@@ -434,5 +435,10 @@ NavMeshAgent:
 --- !u!4 &5948916770853213431 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5713387920011691646, guid: b41997d280b81544d842c3cd01d40c3e, type: 3}
+  m_PrefabInstance: {fileID: 2145055110573576841}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8000774295833333963 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8272181878046786114, guid: b41997d280b81544d842c3cd01d40c3e, type: 3}
   m_PrefabInstance: {fileID: 2145055110573576841}
   m_PrefabAsset: {fileID: 0}

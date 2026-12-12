@@ -22,6 +22,14 @@ namespace PFE.Core.Characters.Players
         [field: SerializeField, Min(0f), BoxGroup("Metrics")]
         public float FocusDistanceWeight { get; private set; } = 0.3f;
 
+        // Right stick: magnitude needed to switch target, and the one under which the stick counts as released
+        // (re-arms the switch). Reset must stay below Threshold
+        [field: SerializeField, Range(0f, 1f), BoxGroup("Metrics")]
+        public float SwitchFocusThreshold { get; private set; } = 0.7f;
+
+        [field: SerializeField, Range(0f, 1f), BoxGroup("Metrics")]
+        public float SwitchFocusReset { get; private set; } = 0.3f;
+
         [field: SerializeField, BoxGroup("Walk")]
         public SoundID FootstepsSound { get; private set; }
         
