@@ -8,12 +8,13 @@ using UnityEngine.AI;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.Entities;
+using PFE.Gameplay.Interactions;
 using PFE.Gameplay.Scripts.Components;
 
 namespace PFE.Gameplay.Npcs
 {
     [RequireComponent(typeof(BehaviorGraphAgent))]
-    public abstract partial class RuntimeNpc : MonoBehaviour, IRuntimeNpc, IRuntimeEntity
+    public abstract partial class RuntimeNpc : MonoBehaviour, IRuntimeNpc, IRuntimeCharacterEntity, IInteractable
     {
         protected const string BEHAVIOR_SELF_NPC = "SelfNpc";
         protected const string BEHAVIOR_TARGET_POSITION = "TargetPosition";
@@ -60,6 +61,9 @@ namespace PFE.Gameplay.Npcs
             
             if(Address.TryGetComponentRef<FocusableTagComponent>(out var focusableTagRef))
                 focusableTagRef.GetValue().SetFocusAction(SetFocusTarget);
+            
+            if(Address.TryGetComponentRef<InteractableTagComponent>(out var interactableTagRef))
+                interactableTagRef.GetValue().SetInteraction(LaunchInteract);
 
             NavMeshAgent.speed = npcTagComponent.npcData.Speed;
             
@@ -175,5 +179,7 @@ namespace PFE.Gameplay.Npcs
             
             OnModifyHealth();
         }
+
+        public abstract void LaunchInteract();
     }
 }

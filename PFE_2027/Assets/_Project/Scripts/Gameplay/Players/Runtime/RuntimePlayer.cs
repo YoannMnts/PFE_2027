@@ -12,7 +12,7 @@ namespace PFE.Gameplay.Players
         public abstract void Disconnect();
     }
 
-    public abstract class RuntimePlayer<T> : RuntimePlayer, IDamageable, IRuntimeEntity, IRuntimePlayer<T> 
+    public abstract class RuntimePlayer<T> : RuntimePlayer, IDamageable, IRuntimeCharacterEntity, IRuntimePlayer<T> 
         where T : class, IPlayer
     {
         protected static readonly List<RuntimePlayer<T>> RuntimeBattlePlayers = new();

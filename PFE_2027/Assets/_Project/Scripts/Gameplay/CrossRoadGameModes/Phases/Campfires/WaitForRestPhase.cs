@@ -13,7 +13,7 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires
 {
     public class WaitForRestPhase : PhaseCompletionSource<bool>
     {
-        private readonly CrossRoadGameModeContext gameModeContext;
+        public readonly CrossRoadGameModeContext gameModeContext;
         private ChannelKey playerKey;
         public IEnumerable<IPlayer> Players => gameModeContext.gameMode.Players;
         private readonly IRuntimeArea currentArea;

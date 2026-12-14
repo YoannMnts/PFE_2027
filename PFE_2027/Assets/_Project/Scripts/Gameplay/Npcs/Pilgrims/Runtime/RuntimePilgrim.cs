@@ -17,7 +17,7 @@ using PFE.Gameplay.Scripts.Components;
 
 namespace PFE.Gameplay.Npcs.Pilgrims
 {
-    public abstract class RuntimePilgrim : RuntimeNpc, IInteractable
+    public abstract class RuntimePilgrim : RuntimeNpc
     {
         [SerializeField, BoxGroup("Debugs")] 
         protected CinemachineCamera targetCamera;
@@ -46,6 +46,6 @@ namespace PFE.Gameplay.Npcs.Pilgrims
             targetGroup.RemoveMember(member);
         }
 
-        public abstract void LaunchInteract();
+        public abstract override void LaunchInteract();
     }
 }
