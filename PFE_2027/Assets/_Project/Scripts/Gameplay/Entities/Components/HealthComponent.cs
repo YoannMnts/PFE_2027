@@ -1,25 +1,27 @@
 using CustomECS;
 using Helteix.ChanneledProperties;
 using Helteix.ChanneledProperties.Formulas;
+using UnityEngine;
 
 
 namespace PFE.Gameplay.Entities
 {
     public struct HealthComponent : IEntityComponent
     {
-        public Formula<float> Health { get; private set; }
+        public float Current { get; private set; }
+        public readonly float max;
         
-        private readonly ChannelKey key;
-
-        public HealthComponent(float maxHealth)
+        public HealthComponent(float max)
         {
-            Health = new Formula<float>(maxHealth);
-            key = ChannelKey.GetUniqueChannelKey();
+            this.max = max;
+            Current = max;
         }
 
-        public void AddOrRemove(int amount)
+        public void SetCurrent(float current) => Current = Mathf.Clamp(current, 0, max);
+
+        public void AddOrRemove(float amount)
         {
-            Health.Subtract(key, amount);
+            Current += Mathf.Clamp(Current + amount, 0f, max);
         }
     }
 }

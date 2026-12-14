@@ -11,14 +11,16 @@ namespace PFE.Gameplay.Entities
         {
             var world = worldState.world;
 
-            var moveEntityQuery = EntityQuery.Base.WithAll<FollowTargetComponent>().WithAll<AIMovementComponent>();
+            var moveEntityQuery = EntityQuery.Base
+                .WithAll<FollowTargetComponent>()
+                .WithAll<AIMovementComponent>();
             
-            foreach (var moveableAddress in world.Query(moveEntityQuery))
+            foreach (var address in world.Query(moveEntityQuery))
             {
-                if(!moveableAddress.TryGetComponent<FollowTargetComponent>(out var followTarget))
+                if(!address.TryGetComponent<FollowTargetComponent>(out var followTarget))
                     continue;
                 
-                if(!moveableAddress.TryGetComponentRef<AIMovementComponent>(out var aiMovementRef))
+                if(!address.TryGetComponentRef<AIMovementComponent>(out var aiMovementRef))
                     continue;
                 
                 if(!followTarget.HasTarget)
@@ -26,11 +28,11 @@ namespace PFE.Gameplay.Entities
                 
                 var targetAddress = new EntityAddress(world, followTarget.Target);
                 
-                if(!targetAddress.TryGetComponent<AIMovementComponent>(out var targetMovement))
+                if(!targetAddress.TryGetComponent<PositionComponent>(out var targetPosition))
                     continue;
 
                 ref var aiMovement = ref aiMovementRef.GetValue();
-                aiMovement.SetGoal(targetMovement.CurrentPosition);
+                aiMovement.SetGoal(targetPosition.CurrentPosition);
             }
         }
     }

@@ -15,15 +15,27 @@ MonoBehaviour:
   guidText: 7a62d3e6-85a8-405b-ad92-6c6e2e494ed5
   <AnimationClip>k__BackingField: {fileID: 7400000, guid: 1a22b4adb1839474baa7ceca0ee6622f, type: 2}
   flags:
-  - rid: 425731070110728286
-  - rid: 425731070110728373
+  - rid: 425731160193630395
   - rid: 4376917799354236995
   - rid: 4376917799354237000
   - rid: 1685276616162542583
-  <AttackRange>k__BackingField: 0
+  <AttackRange>k__BackingField: 2
   references:
     version: 2
     RefIds:
+    - rid: 425731160193630395
+      type: {class: Hitbox, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
+      data:
+        <Window>k__BackingField:
+          <Start>k__BackingField: 0.4
+          <End>k__BackingField: 0.47999996
+        <Anchor>k__BackingField: {fileID: 11400000, guid: 986baf6aaab4268409fbd936ed68c5e3, type: 2}
+        <Shape>k__BackingField: 0
+        <Offset>k__BackingField: {x: 0, y: 0, z: 0}
+        <Size>k__BackingField: {x: 0.3, y: 0.5, z: 0.3}
+        <Rotation>k__BackingField: {x: 0, y: 0, z: 0}
+        <Damage>k__BackingField: 10
+        <Strength>k__BackingField: 0.5
     - rid: 1685276616162542583
       type: {class: SfxLauncher, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:

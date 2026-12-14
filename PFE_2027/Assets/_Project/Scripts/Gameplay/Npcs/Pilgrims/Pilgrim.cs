@@ -1,5 +1,5 @@
 ﻿using CustomECS;
-using PFE.Core.NPCs.Pilgrims;
+using PFE.Core.Characters.Pilgrims;
 using PFE.Gameplay.Entities;
 using PFE.Gameplay.Scripts.Components;
 using PFE.Gameplay.Scripts.NPCs;
@@ -15,9 +15,9 @@ namespace PFE.Gameplay.Npcs.Pilgrims
             base.SetupEntity(data, context);
 
             var address = context.address;
-            address.AddComponent<HealthComponent>(new(data.MaxHealth));
-            address.AddComponent<FeYnnTagComponent>(new ());
-            address.AddComponent<AIMovementComponent>(new ());
+            address.AddComponent(new FeYnnTagComponent());
+            address.AddComponent(new LeashCenterTag());
+            address.AddComponent(new AIMovementComponent());
             address.AddComponent(new FollowSplineComponent(data.TargetPositionDistance));
         }
     }

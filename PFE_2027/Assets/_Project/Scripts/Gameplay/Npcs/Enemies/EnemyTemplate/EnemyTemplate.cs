@@ -1,5 +1,5 @@
 ﻿using CustomECS;
-using PFE.Core.NPCs.Enemy;
+using PFE.Core.Characters.Enemy;
 using PFE.Gameplay.Entities;
 
 namespace PFE.Gameplay.Npcs.Enemies

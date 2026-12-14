@@ -5,7 +5,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Splines;
 using PFE.Core.Area;
-using PFE.Core.NPCs.Pilgrims;
+using PFE.Core.Characters.Pilgrims;
 using PFE.Gameplay.Areas;
 
 namespace PFE.Editor.Tools

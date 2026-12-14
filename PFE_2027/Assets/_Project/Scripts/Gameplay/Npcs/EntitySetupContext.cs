@@ -7,13 +7,13 @@ namespace PFE.Gameplay.Scripts.NPCs
 {
     public readonly struct EntitySetupContext
     {
-        public readonly NpcManager npcManager;
+        public readonly CharacterManager characterManager;
         public readonly CrossRoadGameMode crossRoadGameMode;
         public readonly EntityAddress address;
 
         public EntitySetupContext(CrossRoadGameModeContext context, EntityAddress address)
         {
-            npcManager = context.NpcManager;
+            characterManager = context.CharacterManager;
             crossRoadGameMode = context.gameMode;
             this.address = address;
         }

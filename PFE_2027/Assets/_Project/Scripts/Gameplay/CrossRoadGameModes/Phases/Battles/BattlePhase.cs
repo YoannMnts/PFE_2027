@@ -45,7 +45,7 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Battles
             
             var currentRuntimeArea = arenaResult.value;
 
-            var generateNpcPhase = new GenerateNpcPhase(gameModeContext, currentArea, currentRuntimeArea);
+            var generateNpcPhase = new GenerateCharacterPhase(gameModeContext, currentArea, currentRuntimeArea);
             await generateNpcPhase.Run();
             
             

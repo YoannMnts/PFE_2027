@@ -10,7 +10,7 @@ namespace PFE.Gameplay.ConnectAnimations
         public static void PushBackWithDamage<T>(this T target, int damage, in KnockbackRequest request) 
             where T : IRuntimeNpc
         {
-            target.TakeDamage(damage);
+            target.TakeDamage(-damage);
             
             PushBackNoDamage(target, request);
         }

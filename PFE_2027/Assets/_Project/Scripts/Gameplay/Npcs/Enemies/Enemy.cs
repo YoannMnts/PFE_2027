@@ -1,6 +1,6 @@
 using CustomECS;
+using PFE.Core.Characters.Enemy;
 using UnityEngine;
-using PFE.Core.NPCs.Enemy;
 using PFE.Gameplay.Entities;
 using PFE.Gameplay.Scripts.Components;
 using PFE.Gameplay.Scripts.NPCs;
@@ -14,7 +14,6 @@ namespace PFE.Gameplay.Npcs.Enemies
             base.SetupEntity(data, context);
             
             var address = context.address;
-            address.AddComponent(new HealthComponent(data.MaxHealth));
             address.AddComponent(new FollowTargetComponent(Entity.None));
             address.AddComponent(new FocusableTagComponent(null));
             

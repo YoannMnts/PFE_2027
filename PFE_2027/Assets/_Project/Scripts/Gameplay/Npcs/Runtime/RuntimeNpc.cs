@@ -39,7 +39,7 @@ namespace PFE.Gameplay.Npcs
         public void SetFocusTarget(bool active) => DebugFocusModeUI.gameObject.SetActive(active);
 
         public virtual EntityAddress Address { get; protected set; }
-        public virtual NpcManager NpcManager { get; protected set; }
+        public virtual CharacterManager CharacterManager { get; protected set; }
         public void SetActive()
         {
             if(gameObject.activeSelf)
@@ -48,12 +48,12 @@ namespace PFE.Gameplay.Npcs
             gameObject.SetActive(true);
         }
 
-        public virtual void Connect(CrossRoadGameModeContext context, EntityAddress address)
+        public virtual void Bind(CrossRoadGameModeContext context, EntityAddress address)
         {
-            Disconnect();
+            Unbind();
             
             Address = address;
-            NpcManager = context.NpcManager;
+            CharacterManager = context.CharacterManager;
             
             if(!Address.TryGetComponent<NpcTagComponent>(out var npcTagComponent))
                 return;
@@ -74,7 +74,7 @@ namespace PFE.Gameplay.Npcs
         
         protected virtual void OnSetup(CrossRoadGameModeContext context) { }
 
-        public virtual void Disconnect()
+        public virtual void Unbind()
         {
             Address = EntityAddress.None;
         }
@@ -113,17 +113,16 @@ namespace PFE.Gameplay.Npcs
             // First: the position synced to the ECS includes this frame's slide
             ApplyKnockbackDisplacement();
 
-            if (Address.TryGetComponentRef<AIMovementComponent>(out var componentRef))
-            {
-                ref var component = ref componentRef.GetValue();
-                component.UpdateCurrentPosition(transform.position);
-                behaviorGraphAgent.SetVariableValue(BEHAVIOR_TARGET_POSITION, component.TargetPosition);
-            }
+            if (Address.TryGetComponentRef<PositionComponent>(out var componentRef))
+                componentRef.GetValue().UpdateCurrentPosition(transform.position);
+            
+            if(Address.TryGetComponent<AIMovementComponent>(out var aiMovementComponent))
+                behaviorGraphAgent.SetVariableValue(BEHAVIOR_TARGET_POSITION, aiMovementComponent.TargetPosition);
 
             AnimationRunner?.LateTick();
         }
         
-        protected virtual void OnDestroy() => Disconnect();
+        protected virtual void OnDestroy() => Unbind();
         
         public virtual void MoveTo(Vector3 destination)
         {
@@ -161,7 +160,7 @@ namespace PFE.Gameplay.Npcs
                 NavMeshAgent.velocity = Vector3.zero;
         }
         
-        protected virtual void OnModifyHealth(float currentHealth)
+        protected virtual void OnModifyHealth()
         {
             Tween.PunchScale(transform, Vector3.one * .2f, .3f);
         }
@@ -173,6 +172,8 @@ namespace PFE.Gameplay.Npcs
             
             ref var healthComponent = ref healthComponentRef.GetValue();
             healthComponent.AddOrRemove(amount);
+            
+            OnModifyHealth();
         }
     }
 }

@@ -9,6 +9,7 @@ using PFE.Core.GameControllers;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Gameplay.BulletTimes;
 using PFE.Gameplay.CrossRoadGameModes;
+using PFE.Gameplay.Entities;
 
 namespace PFE.Gameplay.Players.Default
 {
@@ -37,7 +38,7 @@ namespace PFE.Gameplay.Players.Default
         [SerializeField, BoxGroup("References")]
         private Transform view;
         
-        public World World => gameModeContext.gameMode?.World;
+        public World World => Address.world;
         
         private CrossRoadGameModeContext gameModeContext;
         private BulletTimePhase bulletTimePhase;
@@ -58,7 +59,6 @@ namespace PFE.Gameplay.Players.Default
             animationEvents.OnFootstepped += OnFootstep;
             
             var context = new AnimationContext(actionAnimator, hitboxAnchors, this, hitMask, OnDefaultHit, OnWindowEnter);
-            // The player is not IDamageable yet: no owner to exclude
             animationRunner = new AnimationRunner(context);
             
             InitializeFacing();
@@ -76,11 +76,32 @@ namespace PFE.Gameplay.Players.Default
             DisposeFacing();
         }
 
+        protected override void OnBound(CrossRoadGameModeContext context)
+        {
+            base.OnBound(context);
+            if(Address.TryGetComponentRef<HealthComponent>(out var healthComponentRef))
+                healthComponentRef.GetValue().SetCurrent(Player.CurrentHealth);
+        }
+
+        protected override void OnUnbound()
+        {
+            base.OnUnbound();
+            if(Address.TryGetComponent<HealthComponent>(out var healthComponent))
+                Player.SetHealth(healthComponent.Current);
+        }
+
         private void LateUpdate()
         {
+            // The puppet follows the body: position and facing read by the systems (focus, leash, aggro...)
+            if (Address.TryGetComponentRef<PositionComponent>(out var positionRef))
+                positionRef.GetValue().UpdateCurrentPosition(mesh.position);
+
+            if (Address.TryGetComponentRef<FacingComponent>(out var facingRef))
+                facingRef.GetValue().SetForward(mesh.forward);
+
             UpdateLocomotionAnimation();
             UpdateFocus();
-            
+
             if (animationRunner == null)
                 return;
 

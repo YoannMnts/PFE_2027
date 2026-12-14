@@ -1,7 +1,7 @@
 ﻿using System;
+using PFE.Core.Characters;
 using UnityEngine;
 using UnityEngine.UIElements;
-using PFE.Core.NPCs;
 using PFE.Editor.DatabaseBrowser;
 
 namespace PFE.Editor.Tools.Npcs

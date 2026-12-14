@@ -34,10 +34,10 @@ namespace PFE.Gameplay.Entities
             // Active only: a hidden pending NPC still has a stale position
             foreach (var candidate in world.Query(CANDIDATES, onlyActive: true))
             {
-                if (candidate.entity == self || !candidate.TryGetComponent(out AIMovementComponent movement))
+                if (candidate.entity == self || !candidate.TryGetComponent(out PositionComponent positionComponent))
                     continue;
 
-                Vector3 toOther = movement.CurrentPosition - origin;
+                Vector3 toOther = positionComponent.CurrentPosition - origin;
                 toOther.y = 0f;
 
                 float distanceSqr = toOther.sqrMagnitude;

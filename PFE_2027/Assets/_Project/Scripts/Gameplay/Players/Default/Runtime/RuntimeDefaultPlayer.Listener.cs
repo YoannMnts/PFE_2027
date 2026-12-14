@@ -10,30 +10,18 @@ namespace PFE.Gameplay.Players.Default
 {
     public partial class RuntimeDefaultPlayer : 
         IPhaseListener<BattlePhase>, 
-        IPhaseListener<ProtectPilgrimPhase>,
-        IPhaseListener<CampfirePhase>, 
-        IPhaseListener<DialoguePhase>, 
-        IPhaseListener<GenerateNpcPhase>, 
-        IPhaseListener<InventoryPhase>
+        IPhaseListener<GenerateCharacterPhase>
     {
         private void OnEnable()
         {
             this.Register<BattlePhase>();
-            this.Register<CampfirePhase>();
-            this.Register<ProtectPilgrimPhase>();
-            this.Register<DialoguePhase>();
-            this.Register<GenerateNpcPhase>();
-            this.Register<InventoryPhase>();
+            this.Register<GenerateCharacterPhase>();
         }
 
         private void OnDisable()
         {
             this.Unregister<BattlePhase>();
-            this.Unregister<CampfirePhase>();
-            this.Unregister<ProtectPilgrimPhase>();
-            this.Unregister<DialoguePhase>();
-            this.Unregister<GenerateNpcPhase>();
-            this.Unregister<InventoryPhase>();
+            this.Unregister<GenerateCharacterPhase>();
         }
 
         void IPhaseListener<BattlePhase>.OnPhaseBegin(BattlePhase phase)
@@ -45,51 +33,17 @@ namespace PFE.Gameplay.Players.Default
         {
         }
 
-
-        void IPhaseListener<CampfirePhase>.OnPhaseBegin(CampfirePhase phase)
-        {
-        }
-
-        void IPhaseListener<CampfirePhase>.OnPhaseEnd(CampfirePhase phase)
-        {
-        }
-        
-        void IPhaseListener<ProtectPilgrimPhase>.OnPhaseBegin(ProtectPilgrimPhase phase)
-        {
-            gameModeContext = phase.gameModeContext;
-        }
-
-        void IPhaseListener<ProtectPilgrimPhase>.OnPhaseEnd(ProtectPilgrimPhase phase)
-        {
-        }
-
-        void IPhaseListener<DialoguePhase>.OnPhaseBegin(DialoguePhase phase)
-        {
-        }
-
-        void IPhaseListener<DialoguePhase>.OnPhaseEnd(DialoguePhase phase)
-        {
-            
-        }
-
-        void IPhaseListener<GenerateNpcPhase>.OnPhaseBegin(GenerateNpcPhase phase)
+        void IPhaseListener<GenerateCharacterPhase>.OnPhaseBegin(GenerateCharacterPhase phase)
         {
             var playerSpawn = phase.currentRuntimeArea.SpawnPosition;
             
             rigidBody.position = playerSpawn == null ? Vector3.zero : playerSpawn.position;
             rigidBody.constraints = RigidbodyConstraints.FreezeRotation;
-        }
-
-        void IPhaseListener<GenerateNpcPhase>.OnPhaseEnd(GenerateNpcPhase phase)
-        {
-        }
-
-        void IPhaseListener<InventoryPhase>.OnPhaseBegin(InventoryPhase phase)
-        {
             
+            phase.gameModeContext.CharacterManager.Bind(Player.Puppet, this);
         }
 
-        void IPhaseListener<InventoryPhase>.OnPhaseEnd(InventoryPhase phase)
+        void IPhaseListener<GenerateCharacterPhase>.OnPhaseEnd(GenerateCharacterPhase phase)
         {
         }
     }

@@ -7,7 +7,6 @@ using PFE.Gameplay.Scripts.Components;
 using UnityEngine;
 using UnityEngine.Pool;
 using PFE.Core.Area;
-using PFE.Core.NPCs.Pilgrims;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Battles;
 using PFE.Gameplay.CrossRoadGameModes.Phases.Generations;
@@ -19,12 +18,12 @@ namespace PFE.Gameplay.Generators
 {
     // Spawns every NPC of the area up front (no Instantiate during the fight), then reveals them one by one
     // as the pilgrim progresses along its path.
-    public class NpcGenerator : MonoPhaseListener<GenerateNpcPhase>
+    public class NpcGenerator : MonoPhaseListener<GenerateCharacterPhase>
     {
         [SerializeField]
         private Transform container;
 
-        private NpcManager npcManager;
+        private CharacterManager characterManager;
 
         protected override void OnEnable()
         {
@@ -40,11 +39,11 @@ namespace PFE.Gameplay.Generators
         
         private void OnNpcActivate(Entity entity)
         {
-            npcManager?.runtimeEntityRegistry.GetRef(entity.id).SetActive();
+            characterManager?.runtimeEntityRegistry.GetRef(entity.id).SetActive();
         }
 
         // ---------------------GENERATION------------------------------
-        protected override void OnPhaseBegin(GenerateNpcPhase phase)
+        protected override void OnPhaseBegin(GenerateCharacterPhase phase)
         {
             base.OnPhaseBegin(phase);
             
@@ -58,7 +57,7 @@ namespace PFE.Gameplay.Generators
             }
 
             var context = phase.gameModeContext;
-            npcManager = context.NpcManager;
+            characterManager = context.CharacterManager;
             
             for (int i = 0; i < phase.SpawnedNpcs.Count; i++)
             {
@@ -70,7 +69,7 @@ namespace PFE.Gameplay.Generators
         }
         
         
-        private void Spawn(GenerateNpcPhase.SpawnedNpc spawnedNpc, IRuntimeArea runtimeArea, CrossRoadGameModeContext context)
+        private void Spawn(GenerateCharacterPhase.SpawnedNpc spawnedNpc, IRuntimeArea runtimeArea, CrossRoadGameModeContext context)
         {
             var spawnPoint = spawnedNpc.spawnPoint;
             var entity = spawnedNpc.entity;
@@ -94,7 +93,7 @@ namespace PFE.Gameplay.Generators
                 return;
             }
 
-            context.NpcManager.Bind(entity, runtimeEntity);
+            context.CharacterManager.Bind(entity, runtimeEntity);
 
             // Inactive entity (e.g. waiting for Fe-Ynn's progression): its body stays hidden until OnNpcActivate
             if (!context.gameMode.World.IsActive(entity))

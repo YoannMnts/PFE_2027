@@ -48,7 +48,7 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues
 
             tempAreaContext = areaResult.value;
 
-            var generateNpcPhase = new GenerateNpcPhase(gameModeContext, currentArea, tempAreaContext.runtimeArea);
+            var generateNpcPhase = new GenerateCharacterPhase(gameModeContext, currentArea, tempAreaContext.runtimeArea);
             await generateNpcPhase.Run();
 
             var currentTalkData = talkData;

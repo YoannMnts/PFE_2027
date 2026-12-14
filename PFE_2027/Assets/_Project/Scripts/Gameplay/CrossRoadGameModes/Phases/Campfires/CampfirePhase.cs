@@ -45,7 +45,7 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires
             
             var runtimeArea = campfireResult.value;
 
-            var generateNpcPhase = new GenerateNpcPhase(gameModeContext, currentArea, runtimeArea);
+            var generateNpcPhase = new GenerateCharacterPhase(gameModeContext, currentArea, runtimeArea);
             await generateNpcPhase.Run();
             
             var campPhase = new WaitForRestPhase(gameModeContext, runtimeArea, currentArea.DialogueAreaData);
