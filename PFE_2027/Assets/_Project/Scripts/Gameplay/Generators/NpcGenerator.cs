@@ -46,8 +46,11 @@ namespace PFE.Gameplay.Generators
         protected override void OnPhaseBegin(GenerateCharacterPhase phase)
         {
             base.OnPhaseBegin(phase);
-            
-            container.ClearChildren();
+
+            // A temporary area keeps the NPCs of the area below: nothing is cleared, and its own NPCs live under
+            // its root, so releasing the area destroys them with it (and their entities, see RuntimeNpc.OnDestroy)
+            if (!phase.isTemporary)
+                container.ClearChildren();
             
             IRuntimeArea runtimeArea = phase.currentRuntimeArea;
             if (runtimeArea == null)
@@ -59,17 +62,18 @@ namespace PFE.Gameplay.Generators
             var context = phase.gameModeContext;
             characterManager = context.CharacterManager;
             
+            Transform parent = phase.isTemporary ? runtimeArea.Root : container;
             for (int i = 0; i < phase.SpawnedNpcs.Count; i++)
             {
                 var spawnedNpc = phase.SpawnedNpcs[i];
-                Spawn(spawnedNpc, runtimeArea, context);
+                Spawn(spawnedNpc, runtimeArea, context, parent);
             }
             
             phase.SetResult(true);
         }
         
         
-        private void Spawn(GenerateCharacterPhase.SpawnedNpc spawnedNpc, IRuntimeArea runtimeArea, CrossRoadGameModeContext context)
+        private void Spawn(GenerateCharacterPhase.SpawnedNpc spawnedNpc, IRuntimeArea runtimeArea, CrossRoadGameModeContext context, Transform parent)
         {
             var spawnPoint = spawnedNpc.spawnPoint;
             var entity = spawnedNpc.entity;
@@ -83,7 +87,7 @@ namespace PFE.Gameplay.Generators
 
             Transform runtimeNpc = spawnPoint.Npc.Prefab.InstantiatePrefab();
             runtimeNpc.SetPositionAndRotation(anchor.position, anchor.rotation);
-            runtimeNpc.SetParent(container);
+            runtimeNpc.SetParent(parent);
 
             if (!runtimeNpc.TryGetComponent<IRuntimeCharacterEntity>(out var runtimeEntity))
             {

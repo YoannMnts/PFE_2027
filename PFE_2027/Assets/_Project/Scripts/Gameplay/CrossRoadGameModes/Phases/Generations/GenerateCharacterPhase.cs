@@ -30,13 +30,16 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Generations
         public readonly IRuntimeArea currentRuntimeArea;
         
         public readonly CrossRoadGameModeContext gameModeContext;
+        public readonly bool isTemporary;
         private readonly List<SpawnedNpc> spawnedNpcs = new();
 
-        public GenerateCharacterPhase(CrossRoadGameModeContext gameModeContext, IAreaData areaData, IRuntimeArea currentRuntimeArea)
+        public GenerateCharacterPhase(CrossRoadGameModeContext gameModeContext, IAreaData areaData,
+            IRuntimeArea currentRuntimeArea, bool isTemporary = false)
         {
             this.areaData = areaData;
             this.currentRuntimeArea = currentRuntimeArea;
             this.gameModeContext = gameModeContext;
+            this.isTemporary = isTemporary;
         }
         
         protected override Awaitable Initialize(CancellationToken token)
@@ -66,6 +69,11 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Generations
                 
                 spawnedNpcs.Add(new SpawnedNpc(npcAddress.entity, spawnPoint));
             }
+
+            // A temporary area (dialogue) only adds its own NPCs on top of the current one: the fight setup
+            // and the player's puppet belong to the area below, which is still there
+            if (isTemporary)
+                return base.Initialize(token);
 
             var enemyQuery = EntityQuery.Base.WithAll<FollowTargetComponent>().WithAll<PlayerAllyComponent>();
             var world = characterManager.World;

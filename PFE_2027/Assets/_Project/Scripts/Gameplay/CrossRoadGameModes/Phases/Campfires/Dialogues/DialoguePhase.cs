@@ -51,7 +51,7 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires.Dialogues
             var generateInteractablePhase = new GenerateInteractablePhase(gameModeContext);
             generateInteractablePhase.RunAndForget();
 
-            var generateNpcPhase = new GenerateCharacterPhase(gameModeContext, currentArea, tempAreaContext.runtimeArea);
+            var generateNpcPhase = new GenerateCharacterPhase(gameModeContext, currentArea, tempAreaContext.runtimeArea, isTemporary: true);
             await generateNpcPhase.Run();
 
             var currentTalkData = talkData;

@@ -17,6 +17,8 @@ namespace PFE.Gameplay.Areas
         
         public Transform SpawnPosition => playerSpawn != null ? playerSpawn.transform : null;
 
+        public Transform Root => transform;
+
         [field: SerializeField, BoxGroup("References")]
         public SplineContainer Path { get; private set; }
 
