@@ -10,6 +10,7 @@ using PFE.Gameplay.ConnectAnimations;
 using PFE.Gameplay.BulletTimes;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.Entities;
+using PFE.Utilities.Timers;
 
 namespace PFE.Gameplay.Players.Default
 {
@@ -62,6 +63,10 @@ namespace PFE.Gameplay.Players.Default
             animationRunner = new AnimationRunner(context);
             
             InitializeFacing();
+
+            var dashData = Player.Data.DefaultDash;
+            currentCharge = dashData.MaxCharge;
+            dashCooldown = new Timer(dashData.Cooldown, Time.deltaTime);
         }
 
         protected override void OnDisconnected()
