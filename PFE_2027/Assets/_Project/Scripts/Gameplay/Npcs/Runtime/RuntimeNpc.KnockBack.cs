@@ -23,7 +23,7 @@ namespace PFE.Gameplay.Npcs
 
         // An NPC can't push one that already pushed it, directly or through others (no loop A -> B -> C -> B)
         protected bool WasPushedBy(IRuntimeNpc npc)
-            => npc is IRuntimeEntity other
+            => npc is IRuntimeCharacterEntity other
                && Address.TryGetComponent(out KnockbackComponent knockback)
                && knockback.ChainContains(other.Address.entity);
 

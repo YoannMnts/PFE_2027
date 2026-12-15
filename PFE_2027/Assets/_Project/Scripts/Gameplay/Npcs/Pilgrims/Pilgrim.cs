@@ -7,7 +7,6 @@ using UnityEngine;
 
 namespace PFE.Gameplay.Npcs.Pilgrims
 {
-    // Stateless pilgrim behaviour, its state (position...) lives in PilgrimInstance
     public partial class Pilgrim : Npc<PilgrimData>
     {
         public override void SetupEntity(PilgrimData data, EntitySetupContext context)
@@ -16,9 +15,9 @@ namespace PFE.Gameplay.Npcs.Pilgrims
 
             var address = context.address;
             address.AddComponent(new FeYnnTagComponent());
-            address.AddComponent(new LeashCenterTag());
             address.AddComponent(new AIMovementComponent());
             address.AddComponent(new FollowSplineComponent(data.TargetPositionDistance));
+            address.AddComponent(new InteractableTagComponent());
         }
     }
 }

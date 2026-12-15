@@ -8,12 +8,13 @@ using UnityEngine.AI;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.Entities;
+using PFE.Gameplay.Interactions;
 using PFE.Gameplay.Scripts.Components;
 
 namespace PFE.Gameplay.Npcs
 {
     [RequireComponent(typeof(BehaviorGraphAgent))]
-    public abstract partial class RuntimeNpc : MonoBehaviour, IRuntimeNpc, IRuntimeEntity
+    public abstract partial class RuntimeNpc : MonoBehaviour, IRuntimeNpc, IRuntimeCharacterEntity, IInteractable
     {
         protected const string BEHAVIOR_SELF_NPC = "SelfNpc";
         protected const string BEHAVIOR_TARGET_POSITION = "TargetPosition";
@@ -60,6 +61,9 @@ namespace PFE.Gameplay.Npcs
             
             if(Address.TryGetComponentRef<FocusableTagComponent>(out var focusableTagRef))
                 focusableTagRef.GetValue().SetFocusAction(SetFocusTarget);
+            
+            if(Address.TryGetComponentRef<InteractableTagComponent>(out var interactableTagRef))
+                interactableTagRef.GetValue().SetInteraction(LaunchInteract);
 
             NavMeshAgent.speed = npcTagComponent.npcData.Speed;
             
@@ -122,7 +126,16 @@ namespace PFE.Gameplay.Npcs
             AnimationRunner?.LateTick();
         }
         
-        protected virtual void OnDestroy() => Unbind();
+        // The body leaves with its area: its entity leaves the World with it, so no ghost stays in the queries
+        // (an old Fe-Ynn would otherwise get the leash of the next protection). Unity destroys at the end of the
+        // frame, outside the ECS tick: no query is running here
+        protected virtual void OnDestroy()
+        {
+            if (Address.IsValid && Address.world.IsAlive(Address.entity))
+                Address.world.DestroyEntity(Address.entity);
+
+            Unbind();
+        }
         
         public virtual void MoveTo(Vector3 destination)
         {
@@ -175,5 +188,7 @@ namespace PFE.Gameplay.Npcs
             
             OnModifyHealth();
         }
+
+        public abstract void LaunchInteract();
     }
 }

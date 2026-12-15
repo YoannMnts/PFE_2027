@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6913892b82c642b487d20c412e2ba8e0, type: 3}
-  m_Name: PilgrimData
+  m_Name: RoadPilgrimDummyData
   m_EditorClassIdentifier: PFE.Core::PFE.Core.NPCs.Pilgrims.PilgrimData
-  guidText: 85569184-5153-49e2-8fd7-f8ae296aef1e
-  <Name>k__BackingField: "InGameMode_P\xE8lerin"
+  guidText: a83904ee-2458-40ab-be1a-51c805b7e723
+  <Name>k__BackingField: DummyPilgrim
   <MaxHealth>k__BackingField: 100
-  <IsPlayerAlly>k__BackingField: 1
-  <Speed>k__BackingField: 1.5
-  <AttackData>k__BackingField: {fileID: 0}
   <PushbackData>k__BackingField: {fileID: 0}
-  <Prefab>k__BackingField: {fileID: 1606105754538817475, guid: f4c1b18d0c05645429923c02179173ff, type: 3}
+  <IsPlayerAlly>k__BackingField: 1
+  <Speed>k__BackingField: 0
+  <AttackData>k__BackingField: {fileID: 0}
+  <Prefab>k__BackingField: {fileID: 4017200208047385960, guid: 17841fa7123f1bd47a5d07773af31572, type: 3}
   <TargetPositionDistance>k__BackingField: 2

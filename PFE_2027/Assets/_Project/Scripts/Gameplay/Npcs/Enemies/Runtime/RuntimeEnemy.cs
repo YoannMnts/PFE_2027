@@ -6,9 +6,9 @@ using PFE.Gameplay.Scripts.Components;
 
 namespace PFE.Gameplay.Npcs.Enemies
 {
-    public abstract class RuntimeEnemy : RuntimeNpc, IInteractable
+    public abstract class RuntimeEnemy : RuntimeNpc
     {
-        public void LaunchInteract()
+        public override void LaunchInteract()
         {
             
         }

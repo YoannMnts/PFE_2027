@@ -85,7 +85,7 @@ namespace PFE.Gameplay.Generators
             runtimeNpc.SetPositionAndRotation(anchor.position, anchor.rotation);
             runtimeNpc.SetParent(container);
 
-            if (!runtimeNpc.TryGetComponent<IRuntimeEntity>(out var runtimeEntity))
+            if (!runtimeNpc.TryGetComponent<IRuntimeCharacterEntity>(out var runtimeEntity))
             {
                 Debug.LogError($"[NpcGenerator] '{runtimeNpc.name}' has no runtime", this);
                 Destroy(runtimeNpc.gameObject);

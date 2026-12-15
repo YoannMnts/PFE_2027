@@ -16,7 +16,7 @@ namespace CustomECS
             this.updateStage = updateStage;
         }
 
-        public EntityQuery QueryEvents<T>() where T : IEntityEvent
+        public EntityQuery GetEventQuery<T>() where T : IEntityEvent
         {
             return EntityQuery.Base.WithAny<EventContainerComponent<T>>();
         }

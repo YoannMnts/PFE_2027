@@ -33,9 +33,24 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Battles
             {
                 if (feYnn.TryGetComponentRef<FollowSplineComponent>(out var followSpline))
                     followSpline.GetValue().SetPath(currentArea.Path);
+
+                // The leash only exists while the pilgrim is being protected
+                feYnn.AddComponent(new LeashCenterTag());
             }
             
             return base.Initialize(token);
+        }
+
+        protected override Awaitable Dispose(CancellationToken token)
+        {
+            var world = gameModeContext.gameMode.World;
+
+            // The protection is over: no more leash. Removing during a query goes through the CommandBuffer
+            var centerQuery = EntityQuery.Base.WithAll<LeashCenterTag>();
+            foreach (var center in world.Query(centerQuery))
+                center.ScheduleRemoveComponent<LeashCenterTag>();
+
+            return base.Dispose(token);
         }
     }
 }

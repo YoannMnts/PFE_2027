@@ -45,6 +45,9 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Campfires
             
             var runtimeArea = campfireResult.value;
 
+            var generateInteractablePhase = new GenerateInteractablePhase(gameModeContext);
+            generateInteractablePhase.RunAndForget();
+
             var generateNpcPhase = new GenerateCharacterPhase(gameModeContext, currentArea, runtimeArea);
             await generateNpcPhase.Run();
             

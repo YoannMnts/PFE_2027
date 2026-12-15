@@ -16,10 +16,10 @@ namespace PFE.Gameplay.Npcs
             address.AddComponent(new PlayerTagComponent());
             address.AddComponent(new PlayerAllyComponent(true));
 
-            // Leash rules come from the game settings: they belong to the "protect the pilgrim" mode, not to the character
             var settings = GameMetricsSettings.Current;
             address.AddComponent(new LeashComponent(settings.LeashRadius, settings.LeashPullBackSpeed));
 
+            address.AddComponent(new InteractLauncherComponent(data.InteractRadius));
             address.AddComponent(new FocusComponent(data.FocusRadius, data.FocusAngleWeight, data.FocusDistanceWeight));
             address.AddComponent(new FacingComponent());
         }

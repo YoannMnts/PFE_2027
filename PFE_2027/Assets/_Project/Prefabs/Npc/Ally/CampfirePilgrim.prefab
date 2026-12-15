@@ -100,7 +100,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Priority:
     Enabled: 1
-    m_Value: 10
+    m_Value: -1
   OutputChannel: 1
   StandbyUpdate: 1
   m_StreamingVersion: 20241001
@@ -317,6 +317,10 @@ PrefabInstance:
     - target: {fileID: 3714202827338493080, guid: b41997d280b81544d842c3cd01d40c3e, type: 3}
       propertyPath: m_Center.y
       value: 0.8018312
+      objectReference: {fileID: 0}
+    - target: {fileID: 4256211554114645916, guid: b41997d280b81544d842c3cd01d40c3e, type: 3}
+      propertyPath: m_Speed
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5713387920011691646, guid: b41997d280b81544d842c3cd01d40c3e, type: 3}
       propertyPath: m_LocalPosition.x

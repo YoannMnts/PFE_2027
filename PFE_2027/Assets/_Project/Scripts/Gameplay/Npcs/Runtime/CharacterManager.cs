@@ -41,11 +41,12 @@ namespace PFE.Gameplay.Npcs
             return true;
         }
 
-        public void Bind(Entity entity, IRuntimeEntity runtimeEntity)
+        
+        public void Bind(Entity entity, IRuntimeCharacterEntity runtimeCharacterEntity)
         {
-            runtimeEntityRegistry.Set(entity.id, runtimeEntity);
-            var address = new EntityAddress(World, entity);
-            runtimeEntity.Bind(context, address);
+            runtimeEntityRegistry.Set(entity.id, runtimeCharacterEntity);
+            var address = new EntityAddress(context.gameMode.World, entity);
+            runtimeCharacterEntity.Bind(context, address);
         }
     }
 }

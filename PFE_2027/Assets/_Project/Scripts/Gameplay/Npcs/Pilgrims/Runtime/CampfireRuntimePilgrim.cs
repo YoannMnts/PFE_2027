@@ -33,8 +33,6 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         {
             base.OnSetup(context);
 
-            Address.RemoveComponent<LeashCenterTag>();
-            
             if (!isCameraOnPilgrim)
                 targetCamera.Priority.Value = -1;
         }

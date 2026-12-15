@@ -44,6 +44,9 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Battles
             var arenaResult = await generateAreaPhase.Run();
             
             var currentRuntimeArea = arenaResult.value;
+            
+            var generateInteractablePhase = new GenerateInteractablePhase(gameModeContext);
+            generateInteractablePhase.RunAndForget();
 
             var generateNpcPhase = new GenerateCharacterPhase(gameModeContext, currentArea, currentRuntimeArea);
             await generateNpcPhase.Run();
