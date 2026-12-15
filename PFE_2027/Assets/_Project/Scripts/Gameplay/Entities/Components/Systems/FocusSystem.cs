@@ -10,11 +10,13 @@ namespace PFE.Gameplay.Entities
     {
         private const float MIN_SQR_DISTANCE = 0.0001f;
 
+        //owner
         private static readonly EntityQuery FOCUSER_QUERY = EntityQuery.Base
             .WithAll<FocusComponent>()
             .WithAll<PositionComponent>()
             .WithAll<FacingComponent>();
 
+        //target
         private static readonly EntityQuery FOCUSABLE_QUERY = EntityQuery.Base
             .WithAll<FocusableTagComponent>()
             .WithAll<PlayerAllyComponent>()
