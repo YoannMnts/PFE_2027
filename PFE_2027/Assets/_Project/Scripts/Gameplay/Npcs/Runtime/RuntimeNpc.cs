@@ -126,7 +126,16 @@ namespace PFE.Gameplay.Npcs
             AnimationRunner?.LateTick();
         }
         
-        protected virtual void OnDestroy() => Unbind();
+        // The body leaves with its area: its entity leaves the World with it, so no ghost stays in the queries
+        // (an old Fe-Ynn would otherwise get the leash of the next protection). Unity destroys at the end of the
+        // frame, outside the ECS tick: no query is running here
+        protected virtual void OnDestroy()
+        {
+            if (Address.IsValid && Address.world.IsAlive(Address.entity))
+                Address.world.DestroyEntity(Address.entity);
+
+            Unbind();
+        }
         
         public virtual void MoveTo(Vector3 destination)
         {

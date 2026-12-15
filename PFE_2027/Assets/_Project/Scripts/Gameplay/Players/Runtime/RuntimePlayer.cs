@@ -41,7 +41,15 @@ namespace PFE.Gameplay.Players
         
         public void Bind(CrossRoadGameModeContext context, EntityAddress address)
         {
+            EntityAddress previous = Address;
+
+            // Saves what the Player keeps (OnUnbound) while the old puppet still exists
             Unbind();
+
+            // One puppet per area: the old one leaves the World once its state is saved
+            if (previous.IsValid && previous.world.IsAlive(previous.entity))
+                previous.world.DestroyEntity(previous.entity);
+
             Address = address;
             OnBound(context);
         }

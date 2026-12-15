@@ -15,7 +15,6 @@ namespace PFE.Gameplay.Npcs.Pilgrims
 
             var address = context.address;
             address.AddComponent(new FeYnnTagComponent());
-            address.AddComponent(new LeashCenterTag());
             address.AddComponent(new AIMovementComponent());
             address.AddComponent(new FollowSplineComponent(data.TargetPositionDistance));
             address.AddComponent(new InteractableTagComponent());
