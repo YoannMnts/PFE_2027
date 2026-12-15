@@ -11,9 +11,9 @@ namespace PFE.Gameplay.ConnectAnimations
 
         public readonly Vector3 direction;      // Flat and normalized (zero when invalid)
         public readonly float strength;         // 1 = standard hit, multiplies the target's distance per strength
-        public readonly Entity[] chain;         // Who pushed whom before this hit, hitter included (null = the player)
+        public readonly EntityAddress[] chain;         // Who pushed whom before this hit, hitter included (oldest first: [0] started the series)
 
-        public KnockbackRequest(Vector3 direction, float strength, Entity[] chain)
+        public KnockbackRequest(Vector3 direction, float strength, EntityAddress[] chain)
         {
             direction.y = 0f;
             this.direction = direction.sqrMagnitude < MIN_DIRECTION_SQR ? Vector3.zero : direction.normalized;

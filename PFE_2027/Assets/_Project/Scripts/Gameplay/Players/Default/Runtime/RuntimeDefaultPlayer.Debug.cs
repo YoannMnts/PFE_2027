@@ -8,7 +8,7 @@ namespace PFE.Gameplay.Players.Default
         [Button, DisableInEditorMode]
         public void DebugDamage(int damage)
         {
-            TakeDamage(damage);
+            TakeDamage(Address, damage);
         }
         
         private void OnDrawGizmosSelected()

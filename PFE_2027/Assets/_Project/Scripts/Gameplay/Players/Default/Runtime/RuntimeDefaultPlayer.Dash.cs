@@ -65,7 +65,7 @@ namespace PFE.Gameplay.Players.Default
             if (hit.target is not RuntimeEnemy npc)
                 return;
 
-            KnockbackRequest request = PushBackExtension.FromHit(mesh.transform.position, hit, mesh.forward);
+            KnockbackRequest request = PushBackExtension.FromHit(mesh.transform.position, hit, mesh.forward, chain: new[] { Address });
             npc.PushBackWithDamage(hit.hitbox.Damage, request);
 
             // Dash chain: the dash is replaced by the charge level of its ChargeOnHit flag. Only once: for the next

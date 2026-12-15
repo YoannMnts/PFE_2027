@@ -71,8 +71,11 @@ namespace PFE.Gameplay.Players
         protected virtual void OnUnbound(){}
         
         
-        public void TakeDamage(int amount)
+        public void TakeDamage(EntityAddress source, int amount)
         {
+            if (PlayerAllyComponent.AreAllies(source, Address))
+                return;
+
             if(Address.TryGetComponentRef<HealthComponent>(out var healthComponentRef))
                 healthComponentRef.GetValue().AddOrRemove(amount);
         }

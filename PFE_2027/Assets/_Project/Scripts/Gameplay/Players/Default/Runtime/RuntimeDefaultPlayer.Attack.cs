@@ -63,7 +63,7 @@ namespace PFE.Gameplay.Players.Default
             if (hit.target is not IRuntimeNpc npc)
                 return;
             
-            KnockbackRequest request = PushBackExtension.FromHit(mesh.transform.position, hit, mesh.forward);
+            KnockbackRequest request = PushBackExtension.FromHit(mesh.transform.position, hit, mesh.forward, chain: new[] { Address });
             npc.PushBackWithDamage(hit.hitbox.Damage, request);
         }
         

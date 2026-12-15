@@ -1,7 +1,9 @@
-﻿namespace PFE.Gameplay.ConnectAnimations
+﻿using CustomECS;
+
+namespace PFE.Gameplay.ConnectAnimations
 {
     public interface IDamageable
     {
-        void TakeDamage(int amount);
+        void TakeDamage(EntityAddress source ,int amount);
     }
 }

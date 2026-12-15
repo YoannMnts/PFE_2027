@@ -1,3 +1,4 @@
+using Helteix.ChanneledProperties;
 using PFE.Core.Characters.Players;
 using PFE.Core.GameControllers;
 using PFE.Gameplay.Entities;
@@ -13,7 +14,7 @@ namespace PFE.Gameplay.Npcs
             
             var address = context.address;
 
-            address.AddComponent(new PlayerTagComponent());
+            address.AddComponent(new PlayerTagComponent(ChannelKey.GetUniqueChannelKey()));
             address.AddComponent(new PlayerAllyComponent(true));
 
             var settings = GameMetricsSettings.Current;

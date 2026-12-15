@@ -64,6 +64,9 @@ namespace PFE.Gameplay.Npcs
             
             if(Address.TryGetComponentRef<InteractableTagComponent>(out var interactableTagRef))
                 interactableTagRef.GetValue().SetInteraction(LaunchInteract);
+            
+            if(Address.TryGetComponentRef<HealthComponent>(out var healthComponentRef))
+                healthComponentRef.GetValue().SetDeathAction(Death);
 
             NavMeshAgent.speed = npcTagComponent.npcData.Speed;
             
@@ -150,7 +153,7 @@ namespace PFE.Gameplay.Npcs
         
         private void OnAttackHit(in HitboxHit hit)
         {
-            if (hit.target is not IRuntimeNpc npc || WasPushedBy(npc))
+            if (hit.target is not RuntimeNpc npc || WasPushedBy(npc))
                 return;
 
             KnockbackRequest request = PushBackExtension.FromHit(transform.position, hit, HitFallbackDirection, StrengthScale, ChainForMyHits());
@@ -178,8 +181,11 @@ namespace PFE.Gameplay.Npcs
             Tween.PunchScale(transform, Vector3.one * .2f, .3f);
         }
 
-        public virtual void TakeDamage(int amount)
+        public virtual void TakeDamage(EntityAddress source, int amount)
         {
+            if (PlayerAllyComponent.AreAllies(source, Address))
+                return;
+
             if(!Address.TryGetComponentRef<HealthComponent>(out var healthComponentRef))
                 return;
             
@@ -187,6 +193,11 @@ namespace PFE.Gameplay.Npcs
             healthComponent.AddOrRemove(amount);
             
             OnModifyHealth();
+        }
+
+        protected virtual void Death()
+        {
+            Destroy(gameObject);
         }
 
         public abstract void LaunchInteract();

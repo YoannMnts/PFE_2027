@@ -1,4 +1,5 @@
 ﻿using CustomECS;
+using Helteix.ChanneledProperties;
 using PFE.Core.Characters.Pilgrims;
 using PFE.Gameplay.Entities;
 using PFE.Gameplay.Scripts.Components;

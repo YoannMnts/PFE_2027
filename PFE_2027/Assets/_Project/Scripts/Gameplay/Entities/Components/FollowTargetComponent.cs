@@ -1,23 +1,39 @@
 using CustomECS;
+using Helteix.ChanneledProperties;
+using Helteix.ChanneledProperties.Priorities;
 
 namespace PFE.Gameplay.Scripts.Components
 {
-    public struct FollowTargetComponent : IEntityComponent
+    public readonly struct FollowTargetComponent : IEntityComponent
     {
-        public Entity Target { get; private set; }
-        public bool HasTarget => Target.IsValid;
+        private readonly Priority<Entity> targetPriority;
 
         public FollowTargetComponent(Entity target)
         {
-            Target = target;
+            targetPriority = new Priority<Entity>(target);
         }
 
-        public void AssignTarget(Entity newTarget)
+        public bool TryGetTarget(out Entity target)
         {
-            if (!newTarget.IsValid)
-                return;
+            if (!targetPriority.Value.IsValid)
+            {
+                target = Entity.None;
+                return false;
+            }
             
-            Target = newTarget;
+            target = targetPriority.Value;
+            return true;
+        }
+
+        public void AssignTarget(ChannelKey key, Entity entity, PriorityTags priority = PriorityTags.Default)
+        {
+            if (targetPriority.HasChannel(key))
+            {
+                targetPriority.Write(key, entity);
+                return;
+            }
+            
+            targetPriority.AddPriority(key, priority, entity);
         }
     }
 }

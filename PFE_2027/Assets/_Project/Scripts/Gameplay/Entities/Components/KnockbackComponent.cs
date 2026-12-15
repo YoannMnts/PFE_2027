@@ -14,18 +14,18 @@ namespace PFE.Gameplay.Entities
         public readonly float strength;          // Received, passed on (fading) to what this entity bumps into
         public readonly float duration;
 
-        // Who pushed whom before reaching this entity, oldest first (null = pushed by the player).
+        // Who pushed whom before reaching this entity, oldest first ([0] started the series).
         // Never modified once given: a new hit always builds a new array (see ChainFor)
-        private readonly Entity[] chain;
+        private readonly EntityAddress[] chain;
 
-        public ReadOnlySpan<Entity> Chain => chain;
+        public ReadOnlySpan<EntityAddress> Chain => chain;
 
         public float Elapsed { get; private set; }
 
         // Accumulated by KnockbackSystem, applied then reset by the runtime on its NavMeshAgent
         private Vector3 pendingDisplacement;
 
-        public KnockbackComponent(AnimationCurve curve, Vector3 direction, float distance, float strength, Entity[] chain)
+        public KnockbackComponent(AnimationCurve curve, Vector3 direction, float distance, float strength, EntityAddress[] chain)
         {
             this.curve = curve;
             this.direction = direction;
@@ -44,14 +44,14 @@ namespace PFE.Gameplay.Entities
         public float RemainingStrength => strength * (1f - Mathf.Clamp01(curve.EvaluateProgress(Elapsed)));
 
         // True when 'entity' already pushed someone in the chain that led to this entity: it can't be pushed by it
-        public bool ChainContains(Entity entity)
+        public bool ChainContains(EntityAddress entity)
         {
             if (chain == null)
                 return false;
 
             for (int i = 0; i < chain.Length; i++)
             {
-                if (chain[i] == entity)
+                if (chain[i].entity == entity.entity)
                     return true;
             }
             return false;
@@ -59,10 +59,10 @@ namespace PFE.Gameplay.Entities
 
         // Chain given to what this entity pushes: its own chain + itself.
         // Always a new array: copies of this component share the current one
-        public Entity[] ChainFor(Entity self)
+        public EntityAddress[] ChainFor(EntityAddress self)
         {
             int length = chain?.Length ?? 0;
-            var next = new Entity[length + 1];
+            var next = new EntityAddress[length + 1];
             if (length > 0)
                 Array.Copy(chain, next, length);
             next[length] = self;
