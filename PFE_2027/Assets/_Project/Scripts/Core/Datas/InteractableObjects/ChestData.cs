@@ -4,7 +4,7 @@ using UnityEngine;
 namespace PFE.Core.InteractableObjects
 {
     [CreateAssetMenu(menuName = "PFE/InteractableObjects/Chest")]
-    public class ChestData : InteractableObjectData, IData
+    public class ChestData : InteractableObjectData
     {
         
     }
