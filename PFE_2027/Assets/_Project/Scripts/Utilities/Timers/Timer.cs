@@ -6,6 +6,7 @@ namespace PFE.Utilities.Timers
 {
     public class Timer
     {
+        public event Action<float> OnTick;
         public bool IsFinish => elapsed >= duration;
         
         private readonly float duration;
@@ -20,6 +21,7 @@ namespace PFE.Utilities.Timers
         public Timer(float duration, float interval = .1f)
         {
             this.duration = duration;
+            elapsed = duration;
             this.interval = interval;
         }
 
@@ -27,7 +29,6 @@ namespace PFE.Utilities.Timers
         {
             try
             {
-                // A fresh run always gets a fresh token - a cancelled CancellationTokenSource can't be reused.
                 cts?.Cancel();
                 cts?.Dispose();
                 cts = new CancellationTokenSource();
@@ -38,8 +39,6 @@ namespace PFE.Utilities.Timers
                 {
                     if (isPaused)
                     {
-                        // Reset before awaiting: the source completes once, so it must be armed again
-                        // for every pause, not just the first one.
                         resumeSignal.Reset();
                         await resumeSignal.Awaitable;
                         continue;
@@ -47,6 +46,7 @@ namespace PFE.Utilities.Timers
 
                     await Awaitable.WaitForSecondsAsync(interval, cts.Token);
                     elapsed += interval;
+                    OnTick?.Invoke(elapsed);
                 }
             }
             catch (OperationCanceledException)

@@ -6,34 +6,32 @@ using PFE.Core.Fight.Dashes;
 using PFE.Core.GameControllers;
 using PFE.Gameplay.BulletTimes;
 using PFE.Gameplay.Npcs.Enemies;
+using PFE.Utilities.Timers;
 
 namespace PFE.Gameplay.Players.Default
 {
-    // Dash: plays its DashData through the AnimationRunner like an attack. The movement comes from its Displacement
-    // flag (RuntimeDefaultPlayer.Displacement), a Combo flag can chain it into an attack.
-    // Charge: the ChargeUp flag of the default dash gives its charge levels, played while the input is held; the dash
-    // that comes out is the Release of the level playing at the release of the input.
-    // Dash chain: a dash that hits an enemy starts the bullet time and puts the player straight into the charge level
-    // of its ChargeOnHit flag: the next release brings out its Release.
     public partial class RuntimeDefaultPlayer
     {
-        private float dashReadyTime;
-
+        private Timer dashCooldown;
+        private int currentCharge;
         public bool IsDashing => animationRunner != null && animationRunner.Current is DashData;
 
-        // Called by the input when the dash is pressed: starts the charge of the dash (ChargeUp flag).
-        // Already charging (put in it by a dash hit): nothing to start, the release brings it out.
         public void StartCharging()
         {
+            if(currentCharge <= 0)
+                return;
+            
             if (animationRunner == null || animationRunner.IsCharging || !CanStartDash())
                 return;
 
             animationRunner.BeginCharge(Player.Data.DefaultDash);
         }
 
-        // Called by the input when the dash is released: the Release of the charge level playing comes out
         public void Dash()
         {
+            if(currentCharge <= 0)
+                return;
+            
             if (animationRunner == null || !animationRunner.TryReleaseCharge(out AnimationData released) || released == null)
                 return;
 
@@ -45,19 +43,17 @@ namespace PFE.Gameplay.Players.Default
             
             bulletTimePhase?.SetResult(true);
             
-            // The CharacterMotor only drives the velocity on the ground
             if (characterMotor == null || !characterMotor.IsGrounded)
                 return;
 
             Debug.Log($"[Runtime player Dash] {dash.name}");
 
-            // Replaces the current action; the cooldown counts from the end of the dash
             animationRunner.Begin(dash, OnDashHit);
-            dashReadyTime = Time.time + dash.PlaySeconds + dash.Cooldown;
+            dashCooldown.Run();
+            currentCharge--;
         }
 
-        // Conditions to start charging a dash. A dash hit bypasses them: it puts the player in the charge itself.
-        private bool CanStartDash() => !IsDashing && Time.time >= dashReadyTime
+        private bool CanStartDash() => !IsDashing && dashCooldown.IsFinish
             && characterMotor != null && characterMotor.IsGrounded;
 
         private void OnDashHit(in HitboxHit hit)
@@ -68,8 +64,6 @@ namespace PFE.Gameplay.Players.Default
             KnockbackRequest request = PushBackExtension.FromHit(mesh.transform.position, hit, mesh.forward, chain: new[] { Address });
             npc.PushBackWithDamage(hit.hitbox.Damage, request);
 
-            // Dash chain: the dash is replaced by the charge level of its ChargeOnHit flag. Only once: for the next
-            // enemies of the same hit, the current action is already that charge (no ChargeOnHit flag)
             AnimationData currentData = animationRunner.Current;
             if (currentData == null || !currentData.TryGetFlag(out ChargeOnHit chargeOnHit) || chargeOnHit.Charge == null)
                 return;

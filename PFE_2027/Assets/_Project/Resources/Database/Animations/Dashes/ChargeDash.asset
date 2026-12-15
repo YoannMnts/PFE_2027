@@ -21,7 +21,7 @@ MonoBehaviour:
   - rid: 1685276619941347337
   <Duration>k__BackingField: 0
   <Cooldown>k__BackingField: 0.4
-  <MaxCooldown>k__BackingField: 0
+  <MaxCharge>k__BackingField: 6
   references:
     version: 2
     RefIds:

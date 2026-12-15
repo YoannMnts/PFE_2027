@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PFE.Core::PFE.Core.Characters.Pilgrims.CampfirePilgrimData
   guidText: 0b7cf989-9956-4d86-a74a-26556f918574
   <Name>k__BackingField: CampfirePilgrim
-  <MaxHealth>k__BackingField: 0
+  <MaxHealth>k__BackingField: 100
   <PushbackData>k__BackingField: {fileID: 0}
   <IsPlayerAlly>k__BackingField: 1
   <Speed>k__BackingField: 1.5
