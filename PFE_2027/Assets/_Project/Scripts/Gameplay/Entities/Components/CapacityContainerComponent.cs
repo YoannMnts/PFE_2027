@@ -2,18 +2,26 @@
 using PFE.Core.Characters.Pilgrims;
 using PFE.Core.Fight.Competences;
 using PFE.Gameplay.CrossRoadGameModes;
+using PFE.Utilities.Timers;
 
 namespace PFE.Gameplay.Entities
 {
     public struct CapacityContainerComponent : IEntityComponent
     {
-        public CompetenceData[] CompetenceData { get; private set; }
+        private CompetenceData[] competenceData;
         private CompetenceData currentCompetenceData;
+
+        public Timer Timer {  get; private set; }
+        
+        public bool CapacityRequest { get; private set; }
+
 
         public CapacityContainerComponent(CompetenceData[] competenceData)
         {
-            CompetenceData = competenceData;
+            this.competenceData = competenceData;
             currentCompetenceData = null;
+            CapacityRequest = false;
+            Timer = null;
         }
 
         public bool TryGetCurrentCompetence(out CompetenceData competenceData)
@@ -25,6 +33,7 @@ namespace PFE.Gameplay.Entities
             }
             
             competenceData = currentCompetenceData;
+            
             return true;
         }
 
@@ -32,7 +41,12 @@ namespace PFE.Gameplay.Entities
         public void SetCurrentCompetence(in CompetenceData newCompetence)
         {
             currentCompetenceData = newCompetence;
+            Timer = new Timer(currentCompetenceData.ChargeDuration);
         }
+        
+        
+        public void RequestInteract() => CapacityRequest = Timer.IsFinish;
+        public void ClearRequest() => CapacityRequest = false;
         
     }
 }

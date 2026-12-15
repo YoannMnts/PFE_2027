@@ -6,10 +6,12 @@ namespace PFE.Gameplay.Entities
     [UpdateSystem]
     public struct InteractSystem : ISystem
     {
+        //launcher => celui qui lance
         private static readonly EntityQuery InteractLauncherQuery = EntityQuery.Base
             .WithAll<PositionComponent>()
             .WithAll<InteractLauncherComponent>();
         
+        //cible => celui qui est interactible
         private static readonly EntityQuery InteractableQuery = EntityQuery.Base
             .WithAll<PositionComponent>()
             .WithAll<InteractableTagComponent>();
@@ -26,8 +28,8 @@ namespace PFE.Gameplay.Entities
                 
                 ref var interactLauncher = ref interactLauncherRef.GetValue();
                 
-                var nearestEntity = Entity.None;
-                var nearestSqrDistance = interactLauncher.interactRadius * interactLauncher.interactRadius;
+                Entity nearestEntity = Entity.None;
+                float nearestSqrDistance = interactLauncher.interactRadius * interactLauncher.interactRadius;
                 
                 foreach (var interactableAddress in world.Query(InteractableQuery, true))
                 {

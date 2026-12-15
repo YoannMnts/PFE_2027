@@ -13,6 +13,9 @@ namespace PFE.Core.Fight.Competences
         public string Description { get; private set; }
         
         [field : SerializeField]
+        public float ChargeDuration { get; private set; }
+        
+        [field : SerializeField]
         public bool IsDiscovered { get;  private set; }
     }
 }
