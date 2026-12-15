@@ -21,6 +21,14 @@ namespace PFE.Gameplay.Players.Default
             runtimePlayer.PlayAttack();
         }
 
+        public void PerformCompetence(InputAction.CallbackContext context)
+        {
+            if (!context.performed)
+                return;
+
+            runtimePlayer.LaunchCompetence();
+        }
+
         public void PerformDash(InputAction.CallbackContext context)
         {
             if (context.performed)

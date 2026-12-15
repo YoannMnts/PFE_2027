@@ -1,4 +1,4 @@
-﻿using CustomECS;
+using CustomECS;
 using Helteix.ChanneledProperties;
 using PFE.Core.Characters.Pilgrims;
 using PFE.Gameplay.Entities;
@@ -18,6 +18,7 @@ namespace PFE.Gameplay.Npcs.Pilgrims
             address.AddComponent(new FeYnnTagComponent());
             address.AddComponent(new AIMovementComponent());
             address.AddComponent(new FollowSplineComponent(data.TargetPositionDistance));
+            address.AddComponent(new CapacityContainerComponent(data.CompetenceData));
             address.AddComponent(new InteractableTagComponent());
         }
     }
