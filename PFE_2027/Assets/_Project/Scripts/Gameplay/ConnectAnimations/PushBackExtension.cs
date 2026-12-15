@@ -10,7 +10,9 @@ namespace PFE.Gameplay.ConnectAnimations
         public static void PushBackWithDamage<T>(this T target, int damage, in KnockbackRequest request) 
             where T : IRuntimeNpc
         {
-            target.TakeDamage(-damage);
+            // The one who started the series takes the blame: an enemy thrown by the player hurts the enemies it hits
+            var source = request.chain is { Length: > 0 } ? request.chain[0] : EntityAddress.None;
+            target.TakeDamage(source, -damage);
             
             PushBackNoDamage(target, request);
         }
@@ -23,9 +25,10 @@ namespace PFE.Gameplay.ConnectAnimations
 
         // One rule for every hit: strength = strength of the hitter * strength of the hitbox.
         // The hitter's strength is 1 for a regular attack (the hitbox decides alone), what is left of its slide
-        // for an NPC being knocked back. 'chain' is null for the player.
+        // for an NPC being knocked back. 'chain' starts with the one who started the series (the player's puppet
+        // for the player's hits).
         public static KnockbackRequest FromHit(Vector3 ownerPosition, in HitboxHit hit, Vector3 fallback,
-            float strengthScale = 1f, Entity[] chain = null)
+            float strengthScale = 1f, EntityAddress[] chain = null)
         {
             Vector3 direction = GetPushBackDirection(ownerPosition, hit.TargetPosition, fallback);
             return new KnockbackRequest(direction, strengthScale * hit.hitbox.Strength, chain);

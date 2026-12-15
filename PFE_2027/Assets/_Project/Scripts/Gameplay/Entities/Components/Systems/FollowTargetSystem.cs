@@ -23,10 +23,10 @@ namespace PFE.Gameplay.Entities
                 if(!address.TryGetComponentRef<AIMovementComponent>(out var aiMovementRef))
                     continue;
                 
-                if(!followTarget.HasTarget)
+                if(!followTarget.TryGetTarget(out var target))
                     continue;
                 
-                var targetAddress = new EntityAddress(world, followTarget.Target);
+                var targetAddress = new EntityAddress(world, target);
                 
                 if(!targetAddress.TryGetComponent<PositionComponent>(out var targetPosition))
                     continue;

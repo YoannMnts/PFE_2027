@@ -25,13 +25,13 @@ namespace PFE.Gameplay.Npcs
         protected bool WasPushedBy(IRuntimeNpc npc)
             => npc is IRuntimeCharacterEntity other
                && Address.TryGetComponent(out KnockbackComponent knockback)
-               && knockback.ChainContains(other.Address.entity);
+               && knockback.ChainContains(other.Address);
 
         // Chain sent with this NPC's hits: its own chain + itself (just itself when it isn't sliding)
-        private Entity[] ChainForMyHits()
+        private EntityAddress[] ChainForMyHits()
             => Address.TryGetComponent(out KnockbackComponent knockback)
-                ? knockback.ChainFor(Address.entity)
-                : new[] { Address.entity };
+                ? knockback.ChainFor(Address)
+                : new[] { Address };
 
         public virtual void ApplyKnockback(in KnockbackRequest request)
         {

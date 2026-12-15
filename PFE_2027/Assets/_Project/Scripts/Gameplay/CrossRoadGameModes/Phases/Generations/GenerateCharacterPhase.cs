@@ -81,6 +81,11 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Generations
             if (feYnnAddress.entity == Entity.None)
                 Debug.LogError($"[GenerateCharacterPhase] FeYnn entity not found");
             
+            if(!feYnnAddress.TryGetComponent<NpcTagComponent>(out var feYnnNpcTagComponent))
+                return base.Initialize(token);
+
+            var feYnnKey = feYnnNpcTagComponent.key;
+            
             foreach (var address in world.Query(enemyQuery))
             {
                 if(!address.TryGetComponent<PlayerAllyComponent>(out var playerAlly))
@@ -93,7 +98,7 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Generations
                     continue;
                 
                 ref var followTarget = ref followTargetRef.GetValue();
-                followTarget.AssignTarget(feYnnAddress.entity);
+                followTarget.AssignTarget(feYnnKey, feYnnAddress.entity);
             }
 
             foreach (var player in gameModeContext.gameMode.Players)
