@@ -1,3 +1,4 @@
+using System;
 using PFE.Core;
 using CustomECS;
 using Sirenix.OdinInspector;
@@ -65,8 +66,9 @@ namespace PFE.Gameplay.Players.Default
             InitializeFacing();
 
             var dashData = Player.Data.DefaultDash;
-            currentCharge = dashData.MaxCharge;
             dashCooldown = new Timer(dashData.Cooldown, Time.deltaTime);
+            dashCooldown.OnFinish += OnCooldownFinished;
+            currentCharge = dashData.MaxCharge;
         }
 
         protected override void OnDisconnected()
@@ -77,7 +79,8 @@ namespace PFE.Gameplay.Players.Default
                 characterMotor.Moving -= OnCharacterMoving;
             
             animationEvents.OnFootstepped -= OnFootstep;
-            
+            dashCooldown.OnFinish -= OnCooldownFinished;
+
             DisposeFacing();
         }
 

@@ -53,7 +53,17 @@ namespace PFE.Gameplay.Players.Default
             currentCharge--;
         }
 
-        private bool CanStartDash() => !IsDashing && dashCooldown.IsFinish
+        private void OnCooldownFinished()
+        {
+            if(currentCharge >= Player.Data.DefaultDash.MaxCharge)
+                return;
+            
+            currentCharge++;
+            dashCooldown.Run();
+            Debug.Log($"Start new cooldown");
+        }
+
+        private bool CanStartDash() => !IsDashing && currentCharge > 0
             && characterMotor != null && characterMotor.IsGrounded;
 
         private void OnDashHit(in HitboxHit hit)

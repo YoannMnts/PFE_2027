@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: DefaultPlayer
   m_EditorClassIdentifier: PFE.Core::PFE.Core.Players.PlayerData
   guidText: 12f3dca8-85c2-4226-a058-241f4e8511ea
+  <Name>k__BackingField: 
   <MaxHealth>k__BackingField: 100
+  <PushbackData>k__BackingField: {fileID: 0}
+  <InteractRadius>k__BackingField: 2
   <FocusRadius>k__BackingField: 10
   <FocusAngleWeight>k__BackingField: 0.7
   <FocusDistanceWeight>k__BackingField: 0.3
+  <SwitchFocusThreshold>k__BackingField: 0.7
+  <SwitchFocusReset>k__BackingField: 0.3
   <FootstepsSound>k__BackingField:
     _entity: {fileID: 11400000, guid: 37a91f1c0f790c34ebe73ed04fdc0c84, type: 2}
     ID: 0

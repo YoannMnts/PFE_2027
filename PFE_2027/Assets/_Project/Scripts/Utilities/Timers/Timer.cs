@@ -7,6 +7,7 @@ namespace PFE.Utilities.Timers
     public class Timer
     {
         public event Action<float> OnTick;
+        public event Action OnFinish;
         public bool IsFinish => elapsed >= duration;
         
         private readonly float duration;
@@ -48,6 +49,8 @@ namespace PFE.Utilities.Timers
                     elapsed += interval;
                     OnTick?.Invoke(elapsed);
                 }
+                
+                OnFinish?.Invoke();
             }
             catch (OperationCanceledException)
             {
