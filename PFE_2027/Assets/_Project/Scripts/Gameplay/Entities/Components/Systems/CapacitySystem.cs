@@ -2,49 +2,34 @@
 
 namespace PFE.Gameplay.Entities
 {
+    [UpdateSystem]
     public struct CapacitySystem : ISystem
     {
-        //launcher => celui qui lance
-        private static readonly EntityQuery CapacityLauncherQuery = EntityQuery.Base
-            .WithAll<PlayerTagComponent>();
-        
-        //cible => celui qui est interactible
         private static readonly EntityQuery CapacityContainerQuery = EntityQuery.Base
-            .WithAll<FeYnnTagComponent>()
             .WithAll<CapacityContainerComponent>();
-        
         
         public void OnUpdate(in WorldState worldState, float deltaTime)
         {
             var world = worldState.world;
-
-            foreach (var launcherAddress in world.Query(CapacityLauncherQuery))
+            
+            foreach (var owner in world.Query(CapacityContainerQuery))
             {
-                //douane de recheck
-                if(!launcherAddress.TryGetComponentRef<PlayerTagComponent>(out var capacityLauncherRef))
+                if (!owner.TryGetComponentRef<CapacityContainerComponent>(out ComponentRef<CapacityContainerComponent> containerRef))
                     continue;
                 
-                //LOGIC SUR LE PLAYER
-                //is input is press && timer = 1
+                ref var container = ref containerRef.GetValue();
 
-                Entity entity = capacityLauncherRef.entity;
-
-                foreach (var containerAddress in world.Query(CapacityContainerQuery))
+                if (!owner.TryGetComponent(out FeYnnTagComponent feYnn))
                 {
-                    if(!containerAddress.TryGetComponentRef<CapacityContainerComponent>(out var containerRef)
-                           || !containerAddress.TryGetComponentRef<FeYnnTagComponent>(out var ownerCapacityRef))
-                        continue;
-                    
-                    ref var capacityLauncher = ref containerRef.GetValue();
-                    Entity pilgrim = containerAddress.entity;
-                    
-                    if(!capacityLauncher.CapacityRequest)
-                        continue;
-                    
-                    capacityLauncher.Timer.Run();
-                    worldState.RegisterEvent(pilgrim, new InteractedEvent());
-                    capacityLauncher.ClearRequest();    
+                    container.RequestCapacity();
                 }
+                
+                if(!container.CapacityRequest)
+                    continue;
+                    
+                container.Timer.Run();
+                worldState.RegisterEvent(owner.entity, new CapacityEvent());
+                container.ClearRequest();    
             }
         }
     }

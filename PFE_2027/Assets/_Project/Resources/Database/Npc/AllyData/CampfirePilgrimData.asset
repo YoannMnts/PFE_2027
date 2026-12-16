@@ -21,3 +21,5 @@ MonoBehaviour:
   <AttackData>k__BackingField: {fileID: 0}
   <Prefab>k__BackingField: {fileID: 5948916770853213431, guid: f86ce3c5c859e404581a6f9950153b2a, type: 3}
   <TargetPositionDistance>k__BackingField: 0
+  <CompetenceData>k__BackingField:
+  - {fileID: 11400000, guid: e73eb0b3f52c5a04595c87cccb388c49, type: 2}

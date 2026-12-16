@@ -19,13 +19,8 @@ namespace PFE.Gameplay.Players.Default
                     continue;
 
                 var containerComponent = containerRef.GetValue();
-                containerComponent.RequestInteract();
-                
+                containerComponent.RequestCapacity();
             }
-            
-            
-            
-            
         }
         
     }
