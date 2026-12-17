@@ -1,5 +1,6 @@
 ﻿using CustomECS;
 using PFE.Gameplay.Entities;
+using UnityEngine;
 
 namespace PFE.Gameplay.Players.Default
 {
@@ -18,8 +19,10 @@ namespace PFE.Gameplay.Players.Default
                    || !launcherAddress.TryGetComponentRef<FeYnnTagComponent>(out var ownerCapacityRef))
                     continue;
 
-                var containerComponent = containerRef.GetValue();
+                ref var containerComponent = ref containerRef.GetValue();
                 containerComponent.RequestCapacity();
+                Debug.Log($"[RuntimePlayerCompetence] the capacity is requested for {ownerCapacityRef.GetValue()} or {containerRef.GetValue()} owner");
+
             }
         }
         

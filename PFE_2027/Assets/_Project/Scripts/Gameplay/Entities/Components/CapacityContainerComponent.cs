@@ -4,6 +4,7 @@ using PFE.Core.Characters.Pilgrims;
 using PFE.Core.Fight.Competences;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Utilities.Timers;
+using UnityEngine;
 
 namespace PFE.Gameplay.Entities
 {
@@ -41,9 +42,7 @@ namespace PFE.Gameplay.Entities
                 competenceData = null;
                 return false;
             }
-            
             competenceData = currentCompetenceData;
-            
             return true;
         }
 
@@ -58,8 +57,11 @@ namespace PFE.Gameplay.Entities
         {
             if (!TryGetCurrentCompetence(out CompetenceData competence))
             {
+                Debug.Log($"[CCC] the capacity was not found");
                 return;
             }
+            Debug.Log($"[CCC] the capacity was found");
+
             onCompetenceLaunch?.Invoke(competence);
         }
 

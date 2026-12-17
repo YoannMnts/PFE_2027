@@ -26,6 +26,8 @@ namespace PFE.Gameplay.Players.Default
             if (!context.performed)
                 return;
 
+            Debug.Log($"[CCE] input capacity pressed");
+
             runtimePlayer.LaunchCompetence();
         }
 

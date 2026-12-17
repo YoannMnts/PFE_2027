@@ -14,11 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: PFE.Core::PFE.Core.Fight.Competences.PilgrimCompetences.TempCompetenceData
   guidText: 20a0bdad-ecce-4138-8629-cc818d87a163
   <AnimationClip>k__BackingField: {fileID: 7400000, guid: cb28fd5e5f192d44983f1b4690daa7d3, type: 2}
-  flags: []
+  flags:
+  - rid: 1685276841429958656
   <AttackRange>k__BackingField: 0
   <Name>k__BackingField: 
   <Description>k__BackingField: 
-  <IsDiscovered>k__BackingField: 0
+  <ChargeDuration>k__BackingField: 2
+  <IsDiscovered>k__BackingField: 1
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 1685276841429958656
+      type: {class: MovementLock, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
+      data:
+        <Window>k__BackingField:
+          <Start>k__BackingField: 0
+          <End>k__BackingField: 1

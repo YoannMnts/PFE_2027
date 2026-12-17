@@ -14,7 +14,7 @@ namespace PFE.Gameplay.Entities
             
             foreach (var owner in world.Query(CapacityContainerQuery))
             {
-                if (!owner.TryGetComponentRef<CapacityContainerComponent>(out ComponentRef<CapacityContainerComponent> containerRef))
+                if (!owner.TryGetComponentRef<CapacityContainerComponent>(out var containerRef))
                     continue;
                 
                 ref var container = ref containerRef.GetValue();
