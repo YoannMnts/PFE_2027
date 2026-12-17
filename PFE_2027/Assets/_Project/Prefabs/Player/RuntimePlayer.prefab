@@ -1941,6 +1941,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   inventoryUIList: {fileID: 0}
+  canvasGroup: {fileID: 3240112987437856912}
 --- !u!1001 &1174158471521702574
 PrefabInstance:
   m_ObjectHideFlags: 0
