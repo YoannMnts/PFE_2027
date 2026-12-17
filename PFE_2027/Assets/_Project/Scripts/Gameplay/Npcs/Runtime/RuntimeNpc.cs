@@ -1,5 +1,6 @@
 ﻿using CustomECS;
 using PFE.Core.ConnectAnimations;
+using PFE.Core.Fight.Competences;
 using PrimeTween;
 using Sirenix.OdinInspector;
 using Unity.Behavior;
@@ -61,6 +62,9 @@ namespace PFE.Gameplay.Npcs
             
             if(Address.TryGetComponentRef<FocusableTagComponent>(out var focusableTagRef))
                 focusableTagRef.GetValue().SetFocusAction(SetFocusTarget);
+            
+            if(Address.TryGetComponentRef<CapacityContainerComponent>(out var capacityOwnerRef))
+                capacityOwnerRef.GetValue().SetCapacityAction(LaunchCapacity);
             
             if(Address.TryGetComponentRef<InteractableTagComponent>(out var interactableTagRef))
                 interactableTagRef.GetValue().SetInteraction(LaunchInteract);
@@ -160,6 +164,14 @@ namespace PFE.Gameplay.Npcs
             npc.PushBackWithDamage(hit.hitbox.Damage, request);
         }
         
+        //c'est le INVOKE qui le lance (dans CCC)
+        protected virtual void LaunchCapacity(CompetenceData data)
+        {
+            AnimationRunner.Begin(data, OnAttackHit);
+            Debug.Log("Launching capacity");
+        }
+        
+        
         private void LockMovementDuringAttack()
         {
             if (NavMeshAgent == null || !NavMeshAgent.isOnNavMesh)
@@ -201,5 +213,6 @@ namespace PFE.Gameplay.Npcs
         }
 
         public abstract void LaunchInteract();
+
     }
 }
