@@ -16,7 +16,8 @@ namespace PFE.Gameplay.Interactions
     {
         public override void LaunchInteract()
         {
-            var inventoryPhase = new InventoryPhase();
+            var world = Address.world;
+            var inventoryPhase = new InventoryPhase(world);
             inventoryPhase.RunAndForget();
         }
     }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using CustomECS;
 using PFE.Core.Characters.Pilgrims;
 using PFE.Core.Fight.Competences;
@@ -10,24 +11,26 @@ namespace PFE.Gameplay.Entities
 {
     public struct CapacityContainerComponent : IEntityComponent
     {
-        private CompetenceData[] competenceData;
+        private CompetenceData[] competenceDatas;
         private CompetenceData currentCompetenceData;
-
+        
         public Timer Timer {  get; private set; }
         public bool CapacityRequest { get; private set; }
 
         private Action<CompetenceData> onCompetenceLaunch;
+        
+        public IReadOnlyList<CompetenceData> CompetenceDatas => competenceDatas;
 
 
-        public CapacityContainerComponent(CompetenceData[] competenceData)
+        public CapacityContainerComponent(CompetenceData[] competenceDatas)
         {
-            this.competenceData = competenceData;
+            this.competenceDatas = competenceDatas;
             currentCompetenceData = null;
             Timer = null;
             CapacityRequest = false;
             onCompetenceLaunch = null;
             
-            SetCurrentCompetence(competenceData[0]);
+            SetCurrentCompetence(competenceDatas[0]);
         }
 
         public void SetCapacityAction(Action<CompetenceData> onCapacityEvent)
@@ -45,7 +48,7 @@ namespace PFE.Gameplay.Entities
             competenceData = currentCompetenceData;
             return true;
         }
-
+        
         //méthode pour le COFFRE
         public void SetCurrentCompetence(in CompetenceData newCompetence)
         {
