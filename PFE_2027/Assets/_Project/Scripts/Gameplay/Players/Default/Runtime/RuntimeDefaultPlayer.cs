@@ -115,8 +115,6 @@ namespace PFE.Gameplay.Players.Default
 
             animationRunner.LateTick();
             TryConsumeAttackRequest();
-            Debug.Log($"Charge {currentCharge}");
-            Debug.Log($"Combo {currentCombo}");
         }
 
 
