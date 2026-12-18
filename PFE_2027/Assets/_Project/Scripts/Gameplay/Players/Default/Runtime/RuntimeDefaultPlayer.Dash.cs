@@ -14,6 +14,7 @@ namespace PFE.Gameplay.Players.Default
     {
         private Timer dashCooldown;
         private int currentCharge;
+        private int currentCombo;
         public bool IsDashing => animationRunner != null && animationRunner.Current is DashData;
 
         public void StartCharging()
@@ -24,6 +25,7 @@ namespace PFE.Gameplay.Players.Default
             if (animationRunner == null || animationRunner.IsCharging || !CanStartDash())
                 return;
 
+            EndCombo();
             animationRunner.BeginCharge(Player.Data.DefaultDash);
         }
 
@@ -45,9 +47,7 @@ namespace PFE.Gameplay.Players.Default
             
             if (characterMotor == null || !characterMotor.IsGrounded)
                 return;
-
-            Debug.Log($"[Runtime player Dash] {dash.name}");
-
+            
             animationRunner.Begin(dash, OnDashHit);
             dashCooldown.Run();
             currentCharge--;
@@ -60,7 +60,6 @@ namespace PFE.Gameplay.Players.Default
             
             currentCharge++;
             dashCooldown.Run();
-            Debug.Log($"Start new cooldown");
         }
 
         private bool CanStartDash() => !IsDashing && currentCharge > 0
@@ -74,14 +73,27 @@ namespace PFE.Gameplay.Players.Default
             KnockbackRequest request = PushBackExtension.FromHit(mesh.transform.position, hit, mesh.forward, chain: new[] { Address });
             npc.PushBackWithDamage(hit.hitbox.Damage, request);
 
+            if (currentCharge <= 0)
+            {
+                EndCombo();
+                return;
+            }
+            
             AnimationData currentData = animationRunner.Current;
             if (currentData == null || !currentData.TryGetFlag(out ChargeOnHit chargeOnHit) || chargeOnHit.Charge == null)
                 return;
 
             bulletTimePhase = new BulletTimePhase();
+            currentCombo++;
             bulletTimePhase.RunAndForget();
             
             animationRunner.BeginChargeAt(chargeOnHit.Charge);
+        }
+
+        public void EndCombo()
+        {
+            currentCharge += currentCombo;
+            currentCombo = 0;
         }
     }
 }

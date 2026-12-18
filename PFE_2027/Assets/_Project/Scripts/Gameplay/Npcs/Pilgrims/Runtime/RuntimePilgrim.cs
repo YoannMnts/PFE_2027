@@ -28,10 +28,10 @@ namespace PFE.Gameplay.Npcs.Pilgrims
         protected CrossRoadGameModeContext gameModeContext;
 
         //--------------------------------------------------
-        
-        protected override void OnSetup(CrossRoadGameModeContext context)
+
+        public override void Bind(CrossRoadGameModeContext context, EntityAddress address)
         {
-            base.OnSetup(context);
+            base.Bind(context, address);
             gameModeContext = context;
         }
         

@@ -115,6 +115,8 @@ namespace PFE.Gameplay.Players.Default
 
             animationRunner.LateTick();
             TryConsumeAttackRequest();
+            Debug.Log($"Charge {currentCharge}");
+            Debug.Log($"Combo {currentCombo}");
         }
 
 
@@ -122,7 +124,6 @@ namespace PFE.Gameplay.Players.Default
         {
             var footstepsSound = Player.Data.FootstepsSound;
             GameController.SfxManager.PlaySfxOnOwner(footstepsSound, mesh);
-            Debug.Log($"[AnimationRunner] animation should play {footstepsSound}");
         }
         
         

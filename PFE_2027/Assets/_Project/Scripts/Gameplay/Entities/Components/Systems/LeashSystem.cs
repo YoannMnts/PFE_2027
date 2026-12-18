@@ -2,7 +2,6 @@ using CustomECS;
 
 namespace PFE.Gameplay.Entities
 {
-    // Centers every leash on the pilgrim (Fe-Ynn). No pilgrim in the World: every leash is released.
     [UpdateSystem]
     public struct LeashSystem : ISystem
     {

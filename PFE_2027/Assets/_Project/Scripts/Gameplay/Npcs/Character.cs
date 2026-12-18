@@ -4,7 +4,7 @@ using PFE.Gameplay.Scripts.NPCs;
 
 namespace PFE.Gameplay.Npcs
 {
-    public class Character<TData> : ICharacter<TData> 
+    public abstract class Character<TData> : ICharacter<TData> 
         where TData : CharacterData
     {
         public virtual void SetupEntity(TData data, EntitySetupContext context)

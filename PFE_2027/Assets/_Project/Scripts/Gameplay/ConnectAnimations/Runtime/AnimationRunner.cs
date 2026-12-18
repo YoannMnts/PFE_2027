@@ -243,7 +243,6 @@ namespace PFE.Gameplay.ConnectAnimations
                         {
                             currentSound = launcher.Clip;
                             GameController.SfxManager.PlaySfx(currentSound);
-                            Debug.Log($"[AnimationRunner] animation should play {currentSound}");
                         }
                     }
                 }

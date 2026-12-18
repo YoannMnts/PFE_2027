@@ -54,10 +54,118 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6092122613755518277, guid: f4c1b18d0c05645429923c02179173ff, type: 3}
       propertyPath: m_Name
-      value: RuntimePilgrimDummy
+      value: RoadPilgrimDummy
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6324848971521505041, guid: f4c1b18d0c05645429923c02179173ff, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6092122613755518277, guid: f4c1b18d0c05645429923c02179173ff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5518750195234419231}
   m_SourcePrefab: {fileID: 100100000, guid: f4c1b18d0c05645429923c02179173ff, type: 3}
+--- !u!114 &131746687063273735 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2315395614688979884, guid: f4c1b18d0c05645429923c02179173ff, type: 3}
+  m_PrefabInstance: {fileID: 2447142222294227627}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &736707785640847700 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3156092264247604223, guid: f4c1b18d0c05645429923c02179173ff, type: 3}
+  m_PrefabInstance: {fileID: 2447142222294227627}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1153328028712077268 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 3599659618857885055, guid: f4c1b18d0c05645429923c02179173ff, type: 3}
+  m_PrefabInstance: {fileID: 2447142222294227627}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1683210610868881021 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3940097458557099222, guid: f4c1b18d0c05645429923c02179173ff, type: 3}
+  m_PrefabInstance: {fileID: 2447142222294227627}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2120301127131599655 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4366569995308566924, guid: f4c1b18d0c05645429923c02179173ff, type: 3}
+  m_PrefabInstance: {fileID: 2447142222294227627}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5eb80d8e62d9d145bb50fb783c0f731, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineTargetGroup
+--- !u!195 &4892289766792266890 stripped
+NavMeshAgent:
+  m_CorrespondingSourceObject: {fileID: 7066457318964829729, guid: f4c1b18d0c05645429923c02179173ff, type: 3}
+  m_PrefabInstance: {fileID: 2447142222294227627}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7934006639898543223 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5759751950871256796, guid: f4c1b18d0c05645429923c02179173ff, type: 3}
+  m_PrefabInstance: {fileID: 2447142222294227627}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2aba86a10b643f3af1cfec23fe5cb11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PFE.Core::PFE.Core.ConnectAnimations.HitboxAnchors
+--- !u!1 &8466327356757280750 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6092122613755518277, guid: f4c1b18d0c05645429923c02179173ff, type: 3}
+  m_PrefabInstance: {fileID: 2447142222294227627}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5518750195234419231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8466327356757280750}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd092594d0884de183b528544604a2ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Npcs.Pilgrims.DummyRoadRuntimePilgrim
+  <Animator>k__BackingField: {fileID: 1153328028712077268}
+  runSpeedToValue:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  <NavMeshAgent>k__BackingField: {fileID: 4892289766792266890}
+  <Mesh>k__BackingField: {fileID: 1683210610868881021}
+  hitboxAnchors: {fileID: 7934006639898543223}
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 8
+  <DebugFocusModeUI>k__BackingField: {fileID: 736707785640847700}
+  targetCamera: {fileID: 131746687063273735}
+  targetGroup: {fileID: 2120301127131599655}

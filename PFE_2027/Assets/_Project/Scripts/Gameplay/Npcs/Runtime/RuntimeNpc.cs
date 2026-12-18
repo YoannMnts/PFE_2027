@@ -79,12 +79,8 @@ namespace PFE.Gameplay.Npcs
             
             var attackContext = new AnimationContext(ActionAnimator, hitboxAnchors, this, hitMask, OnAttackHit);
             AnimationRunner = new AnimationRunner(attackContext);
-            
-            OnSetup(context);
         }
         
-        protected virtual void OnSetup(CrossRoadGameModeContext context) { }
-
         public virtual void Unbind()
         {
             Address = EntityAddress.None;
