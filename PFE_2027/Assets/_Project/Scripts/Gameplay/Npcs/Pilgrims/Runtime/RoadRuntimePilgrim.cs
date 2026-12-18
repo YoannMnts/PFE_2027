@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace PFE.Gameplay.Npcs.Pilgrims
 {
-    public class DefaultRuntimePilgrim : RuntimePilgrim, IPhaseListener<ProtectPilgrimPhase>
+    public class RoadRuntimePilgrim : RuntimePilgrim, IPhaseListener<ProtectPilgrimPhase>
     {
         private ProtectPilgrimPhase protectPhase;
         
@@ -31,8 +31,8 @@ namespace PFE.Gameplay.Npcs.Pilgrims
             if(followSpline.Progression >= .98f)
                 protectPhase.SetResult(true);
         }
-        
-        public void OnPhaseBegin(ProtectPilgrimPhase phase)
+
+        void IPhaseListener<ProtectPilgrimPhase>.OnPhaseBegin(ProtectPilgrimPhase phase)
         {
             protectPhase =  phase;
         }

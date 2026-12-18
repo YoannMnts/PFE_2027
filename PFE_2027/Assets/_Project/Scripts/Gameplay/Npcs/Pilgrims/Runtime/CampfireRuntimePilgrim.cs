@@ -1,3 +1,4 @@
+using CustomECS;
 using Helteix.Tools.Phases;
 using PFE.Core.Area;
 using PFE.Core.Scripts.DataMapping;
@@ -28,11 +29,10 @@ namespace PFE.Gameplay.Npcs.Pilgrims
             base.OnDisable();
             this.Unregister();
         }
-        
-        protected override void OnSetup(CrossRoadGameModeContext context)
-        {
-            base.OnSetup(context);
 
+        public override void Bind(CrossRoadGameModeContext context, EntityAddress address)
+        {
+            base.Bind(context, address);
             if (!isCameraOnPilgrim)
                 targetCamera.Priority.Value = -1;
         }
