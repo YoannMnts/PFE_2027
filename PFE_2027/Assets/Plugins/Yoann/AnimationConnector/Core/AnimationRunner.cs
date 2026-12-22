@@ -9,6 +9,8 @@ namespace AnimationConnector
     // The owner ticks it from its own LateUpdate.
     public class AnimationRunner : IAnimationRunner
     {
+        public event Action<IReadOnlyList<FlagBinding>> OnFlagBounds;
+        
         private readonly ActionAnimator actionAnimator;
         private readonly object owner;
 
@@ -107,8 +109,8 @@ namespace AnimationConnector
                 IFlagHandler handler = flag != null && FlagHandlerRegistry.TryGet(flag.GetType(), out IFlagHandler found) ? found : null;
                 bindings.Add(new FlagBinding(flag, handler));
             }
-
-            bindings.Clear();
+            
+            OnFlagBounds?.Invoke(bindings);
         }
 
         private void Evaluate(float now)
