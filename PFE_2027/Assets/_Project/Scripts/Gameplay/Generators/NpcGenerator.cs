@@ -85,9 +85,7 @@ namespace PFE.Gameplay.Generators
                 return;
             }
 
-            Transform runtimeNpc = spawnPoint.Npc.Prefab.InstantiatePrefab();
-            runtimeNpc.SetPositionAndRotation(anchor.position, anchor.rotation);
-            runtimeNpc.SetParent(parent);
+            var runtimeNpc = Instantiate(spawnPoint.Npc.Prefab, anchor.position, anchor.rotation, parent);
 
             if (!runtimeNpc.TryGetComponent<IRuntimeCharacterEntity>(out var runtimeEntity))
             {
