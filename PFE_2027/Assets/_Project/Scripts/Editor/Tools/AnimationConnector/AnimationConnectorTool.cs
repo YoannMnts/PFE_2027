@@ -1,20 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
+using AnimationConnector.Editor;
 using UnityEditor;
-using UnityEditor.SceneManagement;
-using UnityEditor.UIElements;
-using UnityEngine;
 using UnityEngine.UIElements;
 using PFE.Core.ConnectAnimations;
-using PFE.Core.Fight;
-using PFE.Core.Fight.Pushbacks;
 using PFE.Editor.Tools.Animation;
 
 namespace PFE.Editor.Tools.AnimationConnector
 {
     // Animation Connector tab: one sub-tab per AnimationData type (Attack, Pushback...), each listing its assets with an
-    // "Edit" button. When a AnimationConnectorStage is open, the tab switches to edit mode: window tracks aligned with
-    // the playhead, then the hitboxes, windows and the fields specific to the edited type.
+    // "Edit" button. While a data is edited, the panel of the AnimationConnector package takes the place of the lists.
     public sealed class AnimationConnectorTool : IEditorTool
     {
         private const string BROWSER_STYLE_PATH = "Assets/_Project/Scripts/Editor/DatabaseBrowser/DatabaseBrowser.uss";
@@ -23,61 +18,20 @@ namespace PFE.Editor.Tools.AnimationConnector
         private const string SELECTED_CATEGORY_SESSION_KEY = "PFE.Editor.AnimationConnector.SelectedCategoryTitle";
         private const string PREVIEW_PROFILE_PREFS_KEY = "PFE.Editor.AnimationConnector.PreviewProfile.";
 
-        // Track color of an additional window, picked from the type of its flag
-        private static readonly Dictionary<string, Color> FlagColors = new()
-        {
-            { nameof(MovementLock), new Color(0.6f, 0.6f, 0.65f) },
-            { nameof(Combo), new Color(0.35f, 0.6f, 1f) },
-            { nameof(Displacement), new Color(0.85f, 0.45f, 0.75f) },
-            { nameof(SfxLauncher), new Color(0.95f, 0.65f, 0.2f) },
-        };
-
-        // Flags without a color of their own (VFX, SFX...) get one of these, always the same for a given type
-        private static readonly Color[] FallbackFlagColors =
-        {
-            new(0.75f, 0.55f, 0.35f),
-            new(0.4f, 0.8f, 0.45f),
-            new(0.95f, 0.85f, 0.3f),
-        };
-        private static readonly Color NoFlagColor = new(0.35f, 0.35f, 0.35f);
-
         public string DisplayName => "Animation Connector";
         public string Icon => "⚔";
         public int Order => 40;
 
-        // One sub-tab per type deriving directly from AnimationData, found automatically (see AnimationConnectorCategory)
+        // Found automatically: a new branch of AnimationData gets its tab without touching the tool
         private readonly AnimationConnectorCategory[] categories = AnimationConnectorCategory.CreateForEveryType();
 
         private readonly VisualElement root = new();
-        private VisualElement browserContent;
-        private VisualElement editPanel;
+        private readonly VisualElement browsers = new();
+        private readonly AnimationConnectorPanel panel = new();
 
-        // Sub-tabs
         private readonly List<Button> categoryButtons = new();
         private readonly List<VisualElement> categoryContents = new();
         private int selectedCategory;
-
-        // Editing
-        private SerializedObject serializedData;
-        private VisualElement trackContainer;
-        private readonly List<TimeWindowTrack> tracks = new();
-        // One marker track per IFrameFlag (SfxLauncher...): a single frame instead of a window
-        private readonly List<FrameEventTrack> frameTracks = new();
-        private readonly List<VisualElement> hitboxRows = new();
-        // Type of every flag when the tracks were built: a change rebuilds them (title, color, rows)
-        private readonly List<string> trackedFlagTypes = new();
-        private int totalFrames;
-
-        // Knockback redirect section (PushbackData only)
-        private VisualElement redirectSection;
-        private KnockbackRedirectData shownRedirect;
-
-        // Playhead
-        private SliderInt frameSlider;
-        private Label timeLabel;
-        private Button playButton;
-        private bool isPlaying;
-        private double lastTickTime;
 
         public VisualElement BuildUI()
         {
@@ -85,44 +39,36 @@ namespace PFE.Editor.Tools.AnimationConnector
             StyleSheetLoader.Load(root, BROWSER_STYLE_PATH);
             StyleSheetLoader.Load(root, STYLE_PATH);
 
-            browserContent = BuildBrowsers();
-            root.Add(browserContent);
+            BuildBrowsers();
+            root.Add(browsers);
 
-            editPanel = new VisualElement();
-            editPanel.AddToClassList("attack-edit");
-            root.Add(editPanel);
+            panel.OnEditingChanged += ShowPanel;
+            root.Add(panel);
 
-            root.RegisterCallback<AttachToPanelEvent>(_ => Subscribe());
-            root.RegisterCallback<DetachFromPanelEvent>(_ =>
-            {
-                Unsubscribe();
-                StopPlayback();
-            });
-
-            RefreshMode();
+            // The panel tells by itself if a data is already being edited (window reopened, recompile)
+            ShowPanel(false);
             return root;
         }
 
-        public void OnActivated()
+        public void OnActivated() => categories[selectedCategory].Reload();
+
+        public void OnDeactivated() => panel.StopPlayback();
+
+        private void ShowPanel(bool isEditing)
         {
-            if (categories.Length > 0)
-                categories[selectedCategory].Reload();
-
-            RefreshMode();
+            browsers.style.display = isEditing ? DisplayStyle.None : DisplayStyle.Flex;
+            panel.style.display = isEditing ? DisplayStyle.Flex : DisplayStyle.None;
         }
-
-        public void OnDeactivated() => StopPlayback();
 
         // ---------------------------------------------------------------- sub-tabs
 
-        private VisualElement BuildBrowsers()
+        private void BuildBrowsers()
         {
-            VisualElement container = new();
-            container.AddToClassList("hitbox-browsers");
+            browsers.AddToClassList("hitbox-browsers");
 
             VisualElement bar = new();
             bar.AddToClassList("hitbox-tabs");
-            container.Add(bar);
+            browsers.Add(bar);
 
             for (int i = 0; i < categories.Length; i++)
             {
@@ -134,18 +80,14 @@ namespace PFE.Editor.Tools.AnimationConnector
 
                 VisualElement content = categories[i].Build(BuildSelectionActions, SEARCH_ROOT);
                 content.AddToClassList("hitbox-category");
-                container.Add(content);
+                browsers.Add(content);
                 categoryContents.Add(content);
             }
-
-            if (categories.Length == 0)
-                return container;
 
             // Saved by title: a new type inserted in the alphabetical order doesn't shift the selected tab
             string savedTitle = SessionState.GetString(SELECTED_CATEGORY_SESSION_KEY, string.Empty);
             int savedIndex = Array.FindIndex(categories, category => category.Title == savedTitle);
-            SelectCategory(Mathf.Max(savedIndex, 0));
-            return container;
+            SelectCategory(Math.Max(savedIndex, 0));
         }
 
         private void SelectCategory(int index)
@@ -163,51 +105,26 @@ namespace PFE.Editor.Tools.AnimationConnector
             categories[index].Reload();
         }
 
-        // ---------------------------------------------------------------- stage
+        // ---------------------------------------------------------------- preview character
 
-        private void Subscribe()
-        {
-            Unsubscribe();
-            AnimationConnectorStage.OnOpened += OnStageOpened;
-            AnimationConnectorStage.OnClosed += OnStageClosed;
-            AnimationConnectorStage.OnSelectionChanged += OnSelectionChanged;
-        }
-
-        private void Unsubscribe()
-        {
-            AnimationConnectorStage.OnOpened -= OnStageOpened;
-            AnimationConnectorStage.OnClosed -= OnStageClosed;
-            AnimationConnectorStage.OnSelectionChanged -= OnSelectionChanged;
-        }
-
-        private void OnStageOpened(AnimationConnectorStage stage) => RefreshMode();
-
-        // The stage SerializedObject is about to be released: clear the panel right away (otherwise change
-        // tracking would read a released object), then check where we return to on the next frame.
-        private void OnStageClosed()
-        {
-            ClearEditPanel();
-            root.schedule.Execute(RefreshMode);
-        }
-
-        // Preview character chosen per asset (editor preference: the runtime data knows nothing about it)
+        // Above the inspector of the selected data: the character to preview it on, then "Edit".
+        // Chosen per asset and saved as an editor preference: the runtime data knows nothing about it
         private void BuildSelectionActions(AnimationData data, VisualElement container)
         {
-            List<AnimationProfile> profiles = FindAnimationProfiles();
+            List<AnimationProfile> profiles = FindProfiles();
             if (profiles.Count == 0)
             {
                 container.Add(new Label("No AnimationProfile: create one to preview this animation."));
                 return;
             }
 
-            string prefsKey = PREVIEW_PROFILE_PREFS_KEY + AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(data));
+            string prefsKey = PREVIEW_PROFILE_PREFS_KEY + GetGuid(data);
             string savedGuid = EditorPrefs.GetString(prefsKey, string.Empty);
-            AnimationProfile selected = profiles.Find(p => AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(p)) == savedGuid)
-                                        ?? profiles[0];
+            int savedIndex = profiles.FindIndex(profile => GetGuid(profile) == savedGuid);
 
-            PopupField<AnimationProfile> previewField = new("Preview", profiles, selected, p => p.name, p => p.name);
-            previewField.RegisterValueChangedCallback(evt =>
-                EditorPrefs.SetString(prefsKey, AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(evt.newValue))));
+            PopupField<AnimationProfile> previewField = new("Preview", profiles, Math.Max(savedIndex, 0),
+                profile => profile.name, profile => profile.name);
+            previewField.RegisterValueChangedCallback(evt => EditorPrefs.SetString(prefsKey, GetGuid(evt.newValue)));
             container.Add(previewField);
 
             Button editButton = new(() => AnimationConnectorStage.Open(data, previewField.value.Character)) { text = "Edit" };
@@ -215,451 +132,21 @@ namespace PFE.Editor.Tools.AnimationConnector
             container.Add(editButton);
         }
 
-        private static List<AnimationProfile> FindAnimationProfiles()
+        // Only the profiles that have a character to show
+        private static List<AnimationProfile> FindProfiles()
         {
             List<AnimationProfile> profiles = new();
-            foreach (string guid in AssetDatabase.FindAssets("t:AnimationProfile"))
+            foreach (string guid in AssetDatabase.FindAssets($"t:{nameof(AnimationProfile)}"))
             {
-                var profile = AssetDatabase.LoadAssetAtPath<AnimationProfile>(AssetDatabase.GUIDToAssetPath(guid));
+                AnimationProfile profile = AssetDatabase.LoadAssetAtPath<AnimationProfile>(AssetDatabase.GUIDToAssetPath(guid));
                 if (profile != null && profile.Character != null)
                     profiles.Add(profile);
             }
+
             return profiles;
         }
 
-        private void RefreshMode()
-        {
-            AnimationConnectorStage stage = AnimationConnectorStage.Current;
-            if (stage == null || stage.Data == null || stage.Data.AnimationClip == null)
-            {
-                ClearEditPanel();
-                browserContent.style.display = DisplayStyle.Flex;
-                editPanel.style.display = DisplayStyle.None;
-                return;
-            }
-
-            BuildEditPanel(stage);
-            browserContent.style.display = DisplayStyle.None;
-            editPanel.style.display = DisplayStyle.Flex;
-        }
-
-        private void ClearEditPanel()
-        {
-            StopPlayback();
-            editPanel.Clear();
-            tracks.Clear();
-            frameTracks.Clear();
-            hitboxRows.Clear();
-            trackedFlagTypes.Clear();
-            serializedData = null;
-            frameSlider = null;
-            timeLabel = null;
-            playButton = null;
-            redirectSection = null;
-            shownRedirect = null;
-        }
-
-        // ---------------------------------------------------------------- edit panel
-
-        private void BuildEditPanel(AnimationConnectorStage stage)
-        {
-            ClearEditPanel();
-            serializedData = stage.SerializedData;
-            serializedData.Update();
-
-            // Fresh container on every rebuild: its change tracking goes away with it.
-            // The whole panel scrolls (header, timeline and fields).
-            ScrollView content = new(ScrollViewMode.Vertical);
-            content.AddToClassList("attack-edit");
-            editPanel.Add(content);
-
-            content.Add(BuildHeader(stage));
-            content.Add(BuildTimeline(stage));
-            content.Add(BuildFields());
-
-            // Called on every change of the asset, wherever it comes from (fields, handles, tracks, Undo...)
-            content.TrackSerializedObjectValue(serializedData, OnDataChanged);
-        }
-
-        private static VisualElement BuildHeader(AnimationConnectorStage stage)
-        {
-            VisualElement header = new();
-            header.AddToClassList("attack-edit__header");
-
-            Label title = new($"Editing: {stage.Data.name}");
-            title.AddToClassList("attack-edit__title");
-            header.Add(title);
-
-            VisualElement buttons = new();
-            buttons.AddToClassList("attack-edit__header-buttons");
-            buttons.Add(new Button(() =>
-            {
-                if (AnimationConnectorStage.Current != null)
-                    AnimationConnectorStage.Current.SelectedHitbox = -1;
-            }) { text = "Deselect", tooltip = "Stop editing the selected hitbox (Esc in the Scene view)." });
-            buttons.Add(new Button(StageUtility.GoToMainStage) { text = "Back to Scene" });
-            header.Add(buttons);
-
-            return header;
-        }
-
-        private VisualElement BuildTimeline(AnimationConnectorStage stage)
-        {
-            AnimationClip clip = stage.Data.AnimationClip;
-            totalFrames = GetTotalFrames(clip);
-
-            VisualElement timeline = new();
-            timeline.AddToClassList("attack-timeline");
-
-            trackContainer = new VisualElement();
-            timeline.Add(trackContainer);
-            BuildTracks();
-
-            // Slider row: same structure as a track (fixed title + stretching area) for alignment
-            VisualElement sliderRow = new();
-            sliderRow.AddToClassList("attack-track-row");
-
-            Label frameTitle = new("Frame");
-            frameTitle.AddToClassList("attack-track-row__label");
-            sliderRow.Add(frameTitle);
-
-            frameSlider = new SliderInt(0, totalFrames);
-            frameSlider.AddToClassList("attack-timeline__slider");
-            frameSlider.SetValueWithoutNotify(GetFrame(stage));
-            frameSlider.RegisterValueChangedCallback(evt =>
-            {
-                StopPlayback();
-                AnimationConnectorStage.Current?.Sample(evt.newValue / clip.frameRate);
-                UpdateTimeLabel();
-            });
-            sliderRow.Add(frameSlider);
-            timeline.Add(sliderRow);
-
-            VisualElement controls = new();
-            controls.AddToClassList("attack-timeline__controls");
-            controls.Add(new Button(() => StepFrame(-1)) { text = "◀" });
-            playButton = new Button(TogglePlayback) { text = "Play" };
-            controls.Add(playButton);
-            controls.Add(new Button(() => StepFrame(+1)) { text = "▶" });
-
-            timeLabel = new Label();
-            timeLabel.AddToClassList("attack-timeline__label");
-            controls.Add(timeLabel);
-            timeline.Add(controls);
-
-            UpdateTimeLabel();
-            return timeline;
-        }
-
-        private void BuildTracks()
-        {
-            trackContainer.Clear();
-            tracks.Clear();
-            frameTracks.Clear();
-            hitboxRows.Clear();
-            trackedFlagTypes.Clear();
-
-            SerializedProperty flags = serializedData.FindProperty(AnimationConnectorPropertyPaths.Flags);
-            for (int i = 0; i < flags.arraySize; i++)
-            {
-                SerializedProperty flag = flags.GetArrayElementAtIndex(i);
-                string flagType = GetFlagTypeName(flag);
-                trackedFlagTypes.Add(flagType);
-
-                // Frame flags (SfxLauncher...) happen on a single frame: a marker instead of a window
-                SerializedProperty frameEvent = flag.FindPropertyRelative(AnimationConnectorPropertyPaths.Event);
-                if (frameEvent != null)
-                {
-                    AddFrameEventRow($"{GetWindowTitle(flagType)} #{i}", frameEvent, GetWindowColor(flagType));
-                    continue;
-                }
-
-                // Flags without window (LoopAnimation, ChargeUp...) apply to the whole action: no track
-                SerializedProperty window = flag.FindPropertyRelative(AnimationConnectorPropertyPaths.Window);
-                if (window == null)
-                    continue;
-
-                if (flagType == nameof(Hitbox))
-                    AddTrackRow($"Hitbox #{i}", window, HitboxDrawer.GetColor(i), i);
-                else
-                    AddTrackRow(GetWindowTitle(flagType), window, GetWindowColor(flagType), -1);
-            }
-
-            OnSelectionChanged(AnimationConnectorStage.Current != null ? AnimationConnectorStage.Current.SelectedHitbox : -1);
-
-            AnimationConnectorStage stage = AnimationConnectorStage.Current;
-            if (stage != null)
-                SetPlayheads(stage.NormalizedTime);
-        }
-
-        private void AddTrackRow(string title, SerializedProperty window, Color color, int hitboxIndex)
-        {
-            VisualElement row = new();
-            row.AddToClassList("attack-track-row");
-
-            Label label = new(title) { tooltip = title };
-            label.AddToClassList("attack-track-row__label");
-            row.Add(label);
-
-            if (hitboxIndex >= 0)
-            {
-                // Clicking a hitbox title selects it for the scene handles
-                label.AddToClassList("attack-track-row__label--selectable");
-                label.RegisterCallback<ClickEvent>(_ =>
-                {
-                    if (AnimationConnectorStage.Current != null)
-                        AnimationConnectorStage.Current.SelectedHitbox = hitboxIndex;
-                });
-                row.userData = hitboxIndex;
-                hitboxRows.Add(row);
-            }
-
-            TimeWindowTrack track = new(window, color, totalFrames);
-            row.Add(track);
-            tracks.Add(track);
-            trackContainer.Add(row);
-        }
-
-        // Same row layout as a window track (fixed title + stretching area): the marker lines up with the playhead
-        // and with the Frame slider below
-        private void AddFrameEventRow(string title, SerializedProperty frameEvent, Color color)
-        {
-            VisualElement row = new();
-            row.AddToClassList("attack-track-row");
-
-            Label label = new(title) { tooltip = title };
-            label.AddToClassList("attack-track-row__label");
-            row.Add(label);
-
-            FrameEventTrack track = new(frameEvent, color, totalFrames);
-            row.Add(track);
-            frameTracks.Add(track);
-            trackContainer.Add(row);
-        }
-
-        // Every field of the edited data, drawn by its regular inspector (Odin's): the type pickers of the
-        // [SerializeReference] flags (windows and Flags list) come with it, nothing to redo by hand here.
-        // The tool only adds what an inspector can't do: timeline, handles, preview and the shared redirect cone.
-        private VisualElement BuildFields()
-        {
-            VisualElement fields = new();
-            fields.AddToClassList("attack-edit__inspector");
-            fields.Add(new InspectorElement(serializedData.targetObject));
-
-            // The cone is a separate shared asset: its inspector is shown under the pushback fields
-            if (serializedData.targetObject is PushbackData)
-            {
-                redirectSection = new VisualElement();
-                redirectSection.AddToClassList("attack-edit__section");
-                fields.Add(redirectSection);
-                RefreshRedirectSection();
-            }
-
-            return fields;
-        }
-
-        private void OnDataChanged(SerializedObject _)
-        {
-            if (serializedData == null || trackContainer == null)
-                return;
-
-            // Structure changed (hitbox/window added or removed, flags edited): rebuild; otherwise just refresh the bars
-            if (HasTrackLayoutChanged())
-                BuildTracks();
-            else
-            {
-                foreach (TimeWindowTrack track in tracks)
-                    track.Refresh();
-                foreach (FrameEventTrack frameTrack in frameTracks)
-                    frameTrack.Refresh();
-            }
-
-            RefreshRedirectSection();
-
-            // Distances, curves or windows may have changed: put the character back where the playhead says
-            AnimationConnectorStage stage = AnimationConnectorStage.Current;
-            if (stage != null)
-                stage.Sample(stage.CurrentSeconds);
-
-            SceneView.RepaintAll();
-        }
-
-        // Rebuilt only when another cone asset is assigned (or removed)
-        private void RefreshRedirectSection()
-        {
-            if (redirectSection == null || serializedData.targetObject is not PushbackData pushback)
-                return;
-
-            KnockbackRedirectData redirect = pushback.Redirect;
-            if (redirect == shownRedirect && redirectSection.childCount > 0)
-                return;
-
-            shownRedirect = redirect;
-            redirectSection.Clear();
-
-            Label title = new("Knockback Redirect");
-            title.AddToClassList("attack-edit__section-title");
-            redirectSection.Add(title);
-
-            if (redirect == null)
-            {
-                redirectSection.Add(new HelpBox(
-                    "No cone assigned: the knockback goes straight. Assign a Knockback Redirect asset in the Redirect field above to edit it here and in the Scene view.",
-                    HelpBoxMessageType.Info));
-                return;
-            }
-
-            redirectSection.Add(new HelpBox(
-                $"Shared asset '{redirect.name}': changes apply to every pushback using it.", HelpBoxMessageType.None));
-            redirectSection.Add(new InspectorElement(redirect));
-        }
-
-        private bool HasTrackLayoutChanged()
-        {
-            SerializedProperty flags = serializedData.FindProperty(AnimationConnectorPropertyPaths.Flags);
-            if (flags.arraySize != trackedFlagTypes.Count)
-                return true;
-
-            for (int i = 0; i < flags.arraySize; i++)
-            {
-                if (GetFlagTypeName(flags.GetArrayElementAtIndex(i)) != trackedFlagTypes[i])
-                    return true;
-            }
-
-            return false;
-        }
-
-        // Short class name of a flag (empty when none), read from its managed reference type
-        // ("Assembly Namespace.Type"): no instance is created
-        private static string GetFlagTypeName(SerializedProperty flag)
-        {
-            string fullName = flag.managedReferenceFullTypename;
-            if (string.IsNullOrEmpty(fullName))
-                return string.Empty;
-
-            int separator = Mathf.Max(fullName.LastIndexOf('.'), fullName.LastIndexOf(' '));
-            return fullName.Substring(separator + 1);
-        }
-
-        private static string GetWindowTitle(string flagType) =>
-            string.IsNullOrEmpty(flagType) ? "(no flag)" : ObjectNames.NicifyVariableName(flagType);
-
-        private static Color GetWindowColor(string flagType)
-        {
-            if (string.IsNullOrEmpty(flagType))
-                return NoFlagColor;
-
-            if (FlagColors.TryGetValue(flagType, out Color color))
-                return color;
-
-            // Stable across sessions (string.GetHashCode isn't guaranteed to be)
-            int hash = 0;
-            foreach (char character in flagType)
-                hash = hash * 31 + character;
-
-            return FallbackFlagColors[(hash & int.MaxValue) % FallbackFlagColors.Length];
-        }
-
-        private void OnSelectionChanged(int selected)
-        {
-            foreach (VisualElement row in hitboxRows)
-                row.EnableInClassList("attack-track-row--selected", row.userData is int index && index == selected);
-        }
-
-        // ---------------------------------------------------------------- time helpers
-
-        private static int GetTotalFrames(AnimationClip clip) =>
-            Mathf.Max(1, Mathf.RoundToInt(clip.length * clip.frameRate));
-
-        private static int GetFrame(AnimationConnectorStage stage) =>
-            Mathf.RoundToInt(stage.CurrentSeconds * stage.Data.AnimationClip.frameRate);
-
-        private void StepFrame(int direction)
-        {
-            AnimationConnectorStage stage = AnimationConnectorStage.Current;
-            if (stage == null || frameSlider == null)
-                return;
-
-            StopPlayback();
-            AnimationClip clip = stage.Data.AnimationClip;
-            int frame = Mathf.Clamp(GetFrame(stage) + direction, 0, GetTotalFrames(clip));
-            stage.Sample(frame / clip.frameRate);
-            frameSlider.SetValueWithoutNotify(frame);
-            UpdateTimeLabel();
-        }
-
-        private void UpdateTimeLabel()
-        {
-            AnimationConnectorStage stage = AnimationConnectorStage.Current;
-            if (stage == null || timeLabel == null)
-                return;
-
-            AnimationClip clip = stage.Data.AnimationClip;
-            timeLabel.text =
-                $"{GetFrame(stage)} / {GetTotalFrames(clip)}   ·   t = {stage.NormalizedTime:0.00}   ·   {stage.CurrentSeconds:0.00}s";
-
-            SetPlayheads(stage.NormalizedTime);
-        }
-
-        private void SetPlayheads(float normalizedTime)
-        {
-            foreach (TimeWindowTrack track in tracks)
-                track.SetPlayhead(normalizedTime);
-            foreach (FrameEventTrack frameTrack in frameTracks)
-                frameTrack.SetPlayhead(normalizedTime);
-        }
-
-        // ---------------------------------------------------------------- playback
-
-        private void TogglePlayback()
-        {
-            if (isPlaying)
-                StopPlayback();
-            else
-                StartPlayback();
-        }
-
-        private void StartPlayback()
-        {
-            if (isPlaying)
-                return;
-
-            isPlaying = true;
-            lastTickTime = EditorApplication.timeSinceStartup;
-            EditorApplication.update += PlaybackTick;
-            if (playButton != null)
-                playButton.text = "Pause";
-        }
-
-        private void StopPlayback()
-        {
-            if (!isPlaying)
-                return;
-
-            isPlaying = false;
-            EditorApplication.update -= PlaybackTick;
-            if (playButton != null)
-                playButton.text = "Play";
-        }
-
-        private void PlaybackTick()
-        {
-            AnimationConnectorStage stage = AnimationConnectorStage.Current;
-            if (stage == null || stage.Data == null || stage.Data.AnimationClip == null || frameSlider == null)
-            {
-                StopPlayback();
-                return;
-            }
-
-            double now = EditorApplication.timeSinceStartup;
-            float delta = (float)(now - lastTickTime);
-            lastTickTime = now;
-
-            float length = stage.Data.AnimationClip.length;
-            stage.Sample(Mathf.Repeat(stage.CurrentSeconds + delta, length)); // loop
-
-            frameSlider.SetValueWithoutNotify(GetFrame(stage));
-            UpdateTimeLabel();
-        }
+        private static string GetGuid(UnityEngine.Object asset)
+            => AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(asset));
     }
 }

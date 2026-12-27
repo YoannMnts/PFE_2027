@@ -1,10 +1,10 @@
 
 
+using AnimationConnector;
 using PFE.Core.GameControllers;
 using Sirenix.OdinInspector;
 using TraversalPro;
 using UnityEngine;
-using PFE.Gameplay.Animations;
 using PFE.Gameplay.BulletTimes;
 using PFE.Gameplay.Npcs;
 

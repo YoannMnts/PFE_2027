@@ -1,5 +1,6 @@
 ﻿
 
+using AnimationConnector;
 using UnityEngine.AI;
 using PFE.Gameplay.ConnectAnimations;
 

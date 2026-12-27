@@ -1,0 +1,178 @@
+/* Default colors: a host can override these variables with a more specific selector */
+.connector-panel {
+    --connector-canvas: #1D1D1F;
+    --connector-card: #303035;
+    --connector-hairline: #3A3A3E;
+    --connector-accent: #5B9DFF;
+    --connector-text-strong: #F2F2F3;
+    --connector-text-soft: #C7C7CC;
+    --connector-text-muted: #8A8A90;
+}
+
+.connector-panel,
+.connector-panel__content {
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.connector-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background-color: var(--connector-card);
+    border-radius: 6px;
+}
+
+.connector-header__title {
+    -unity-font-style: bold;
+    font-size: 14px;
+    color: var(--connector-text-strong);
+    flex-shrink: 1;
+}
+
+.connector-header__buttons {
+    flex-direction: row;
+}
+
+/* ---------------------------------------------------------------- timeline */
+
+.connector-timeline {
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background-color: var(--connector-card);
+    border-radius: 6px;
+}
+
+.connector-timeline__slider {
+    flex-grow: 1;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.connector-timeline__controls {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.connector-timeline__label {
+    margin-left: 12px;
+    color: var(--connector-text-muted);
+    -unity-font-style: italic;
+}
+
+/* One row = fixed-width title + stretching area: tracks and slider are aligned */
+.connector-row {
+    flex-direction: row;
+    align-items: center;
+    height: 20px;
+    margin-bottom: 3px;
+}
+
+.connector-row__label {
+    width: 110px;
+    min-width: 110px;
+    -unity-text-align: middle-left;
+    color: var(--connector-text-soft);
+    overflow: hidden;
+}
+
+.connector-row__label--selectable:hover {
+    color: var(--connector-text-strong);
+}
+
+.connector-row--selected > .connector-row__label {
+    color: var(--connector-accent);
+    -unity-font-style: bold;
+}
+
+.connector-row--selected > .connector-track {
+    border-color: var(--connector-accent);
+}
+
+/* ---------------------------------------------------------------- tracks */
+
+.connector-track {
+    flex-grow: 1;
+    height: 16px;
+    position: relative;
+    background-color: var(--connector-canvas);
+    border-width: 1px;
+    border-color: var(--connector-hairline);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.connector-track__playhead {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--connector-text-strong);
+}
+
+.connector-track__bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    min-width: 12px; /* a very short window stays grabbable by both handles */
+    border-radius: 2px;
+    opacity: 0.85;
+    cursor: move-arrow;
+}
+
+.connector-track__bar:hover {
+    opacity: 1;
+}
+
+/* Edge handles: small light bars at both ends, resize cursor */
+.connector-track__grip {
+    position: absolute;
+    top: 1px;
+    bottom: 1px;
+    width: 5px;
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.55);
+    cursor: resize-horizontal;
+}
+
+.connector-track__grip:hover {
+    background-color: rgba(255, 255, 255, 0.95);
+}
+
+.connector-track__grip--start {
+    left: 0;
+}
+
+.connector-track__grip--end {
+    right: 0;
+}
+
+/* A flag on a single frame: a vertical marker, centered on it */
+.connector-track__marker {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    margin-left: -2px;
+    border-radius: 1px;
+    cursor: resize-horizontal;
+}
+
+.connector-track__marker:hover {
+    width: 6px;
+    margin-left: -3px;
+}
+
+/* One small tick per clip frame on a frame track: where the marker can land */
+.connector-track__frame-tick {
+    position: absolute;
+    top: 9px;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--connector-hairline);
+}

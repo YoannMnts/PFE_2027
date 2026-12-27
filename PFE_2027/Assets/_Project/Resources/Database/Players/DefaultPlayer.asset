@@ -28,5 +28,5 @@ MonoBehaviour:
     <DebugObject>k__BackingField: {fileID: 0}
   <BasicAttack>k__BackingField: {fileID: 11400000, guid: 3d366dab21af43043877e7bda598769b, type: 2}
   <AttackInputBuffer>k__BackingField: 0.25
-  <DefaultDash>k__BackingField: {fileID: 11400000, guid: d1c9795ea2ab4d641a328b1172a9bd81, type: 2}
-  <MaxDashSequency>k__BackingField: 0
+  <DefaultDashCharge>k__BackingField: {fileID: 11400000, guid: ec80254443b003048b284ea36cdf2f8d, type: 2}
+  <MaxDashSequency>k__BackingField: 6

@@ -1,9 +1,9 @@
 
 
+using AnimationConnector;
 using PFE.Core.GameControllers;
 using Sirenix.OdinInspector;
 using UnityEngine;
-using PFE.Gameplay.Animations;
 using PFE.Gameplay.BulletTimes;
 
 namespace PFE.Gameplay.Npcs

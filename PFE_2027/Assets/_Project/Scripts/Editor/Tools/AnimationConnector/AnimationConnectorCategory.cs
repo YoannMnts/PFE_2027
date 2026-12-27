@@ -17,6 +17,9 @@ namespace PFE.Editor.Tools.AnimationConnector
     {
         protected const string ANIMATIONS_FOLDER = "Assets/_Project/Resources/Database/Animations";
 
+        // Private field of GameDatabaseObject: nameof() is not usable from the editor assembly
+        protected const string GUID_FIELD = "guidText";
+
         public string Title { get; }
 
         protected AnimationConnectorCategory(string title) => Title = title;
@@ -62,7 +65,7 @@ namespace PFE.Editor.Tools.AnimationConnector
             return browser.Build();
         }
 
-        public override void Reload() => browser?.Reload();
+        public override void Reload() => browser.Reload();
 
         // ---------------------------------------------------------------- creation
 
@@ -85,10 +88,8 @@ namespace PFE.Editor.Tools.AnimationConnector
             // Several concrete types: let the user pick which one to create
             GenericMenu menu = new();
             foreach (Type type in types)
-            {
-                Type captured = type;
-                menu.AddItem(new GUIContent(ObjectNames.NicifyVariableName(type.Name)), false, () => Create(captured));
-            }
+                menu.AddItem(new GUIContent(ObjectNames.NicifyVariableName(type.Name)), false, () => Create(type));
+
             menu.ShowAsContext();
         }
 
@@ -97,9 +98,8 @@ namespace PFE.Editor.Tools.AnimationConnector
             IEnumerable<Type> types = TypeCache.GetTypesDerivedFrom<T>().Append(typeof(T));
 
             return types
-                .Where(t => !t.IsAbstract && !t.IsGenericTypeDefinition)
-                .Distinct()
-                .OrderBy(t => t.Name, StringComparer.Ordinal)
+                .Where(type => !type.IsAbstract && !type.IsGenericTypeDefinition)
+                .OrderBy(type => type.Name, StringComparer.Ordinal)
                 .ToList();
         }
 
@@ -112,9 +112,7 @@ namespace PFE.Editor.Tools.AnimationConnector
                 .OrderBy(path => path, StringComparer.Ordinal)
                 .FirstOrDefault();
 
-            return string.IsNullOrEmpty(firstPath)
-                ? ANIMATIONS_FOLDER
-                : Path.GetDirectoryName(firstPath)?.Replace('\\', '/') ?? ANIMATIONS_FOLDER;
+            return firstPath != null ? Path.GetDirectoryName(firstPath).Replace('\\', '/') : ANIMATIONS_FOLDER;
         }
 
         private void Create(Type type)
@@ -132,7 +130,7 @@ namespace PFE.Editor.Tools.AnimationConnector
 
             // CreateInstance does not run OnValidate: assign the database id right away
             SerializedObject serialized = new(asset);
-            serialized.FindProperty(AnimationConnectorPropertyPaths.GuidText).stringValue = Guid.NewGuid().ToString();
+            serialized.FindProperty(GUID_FIELD).stringValue = Guid.NewGuid().ToString();
             serialized.ApplyModifiedPropertiesWithoutUndo();
 
             AssetDatabase.SaveAssets();

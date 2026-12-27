@@ -16,13 +16,33 @@ MonoBehaviour:
   <AnimationClip>k__BackingField: {fileID: 7400000, guid: 8b6371cca38713a4d9cdd4d638bd1397, type: 2}
   flags:
   - rid: 4376917799354236950
+  - rid: 425731322295353387
   - rid: 4376917844571979785
-  - rid: 4376917799354237014
   - rid: 1685276661182365840
+  - rid: 425731322295353389
   <AttackRange>k__BackingField: 2
   references:
     version: 2
     RefIds:
+    - rid: 425731322295353387
+      type: {class: Hitbox, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
+      data:
+        <Window>k__BackingField:
+          <Start>k__BackingField: 0.4
+          <End>k__BackingField: 0.76
+        <Anchor>k__BackingField: {fileID: 11400000, guid: 29ac3e895ae28ad4a8040379fc099d33, type: 2}
+        <Shape>k__BackingField: 0
+        <Offset>k__BackingField: {x: 0, y: 0, z: 0}
+        <Size>k__BackingField: {x: 0.2, y: 0.5, z: 0.2}
+        <Rotation>k__BackingField: {x: 0, y: 0, z: 0}
+        <Damage>k__BackingField: 10
+        <Strength>k__BackingField: 0.2
+    - rid: 425731322295353389
+      type: {class: MovementLock, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
+      data:
+        <Window>k__BackingField:
+          <Start>k__BackingField: 0.08
+          <End>k__BackingField: 1
     - rid: 1685276661182365840
       type: {class: SfxLauncher, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:
@@ -45,12 +65,6 @@ MonoBehaviour:
         <Rotation>k__BackingField: {x: 0, y: 0, z: 0}
         <Damage>k__BackingField: 10
         <Strength>k__BackingField: 0.2
-    - rid: 4376917799354237014
-      type: {class: MovementLock, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
-      data:
-        <Window>k__BackingField:
-          <Start>k__BackingField: 0.16666667
-          <End>k__BackingField: 1
     - rid: 4376917844571979785
       type: {class: Combo, ns: PFE.Core.ConnectAnimations, asm: PFE.Core}
       data:

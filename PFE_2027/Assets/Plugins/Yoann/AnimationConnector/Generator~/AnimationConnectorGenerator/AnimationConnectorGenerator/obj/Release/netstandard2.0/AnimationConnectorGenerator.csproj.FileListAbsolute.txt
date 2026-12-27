@@ -1,0 +1,11 @@
+C:\GitHub\PFE_2027\PFE_2027\Assets\Plugins\Yoann\AnimationConnector\Generator~\AnimationConnectorGenerator\AnimationConnectorGenerator\bin\Release\netstandard2.0\AnimationConnectorGenerator.deps.json
+C:\GitHub\PFE_2027\PFE_2027\Assets\Plugins\Yoann\AnimationConnector\Generator~\AnimationConnectorGenerator\AnimationConnectorGenerator\bin\Release\netstandard2.0\AnimationConnectorGenerator.dll
+C:\GitHub\PFE_2027\PFE_2027\Assets\Plugins\Yoann\AnimationConnector\Generator~\AnimationConnectorGenerator\AnimationConnectorGenerator\bin\Release\netstandard2.0\AnimationConnectorGenerator.pdb
+C:\GitHub\PFE_2027\PFE_2027\Assets\Plugins\Yoann\AnimationConnector\Generator~\AnimationConnectorGenerator\AnimationConnectorGenerator\obj\Release\netstandard2.0\AnimationConnectorGenerator.csproj.AssemblyReference.cache
+C:\GitHub\PFE_2027\PFE_2027\Assets\Plugins\Yoann\AnimationConnector\Generator~\AnimationConnectorGenerator\AnimationConnectorGenerator\obj\Release\netstandard2.0\AnimationConnectorGenerator.GeneratedMSBuildEditorConfig.editorconfig
+C:\GitHub\PFE_2027\PFE_2027\Assets\Plugins\Yoann\AnimationConnector\Generator~\AnimationConnectorGenerator\AnimationConnectorGenerator\obj\Release\netstandard2.0\AnimationConnectorGenerator.AssemblyInfoInputs.cache
+C:\GitHub\PFE_2027\PFE_2027\Assets\Plugins\Yoann\AnimationConnector\Generator~\AnimationConnectorGenerator\AnimationConnectorGenerator\obj\Release\netstandard2.0\AnimationConnectorGenerator.AssemblyInfo.cs
+C:\GitHub\PFE_2027\PFE_2027\Assets\Plugins\Yoann\AnimationConnector\Generator~\AnimationConnectorGenerator\AnimationConnectorGenerator\obj\Release\netstandard2.0\AnimationConnectorGenerator.csproj.CoreCompileInputs.cache
+C:\GitHub\PFE_2027\PFE_2027\Assets\Plugins\Yoann\AnimationConnector\Generator~\AnimationConnectorGenerator\AnimationConnectorGenerator\obj\Release\netstandard2.0\AnimationConnectorGenerator.sourcelink.json
+C:\GitHub\PFE_2027\PFE_2027\Assets\Plugins\Yoann\AnimationConnector\Generator~\AnimationConnectorGenerator\AnimationConnectorGenerator\obj\Release\netstandard2.0\AnimationConnectorGenerator.dll
+C:\GitHub\PFE_2027\PFE_2027\Assets\Plugins\Yoann\AnimationConnector\Generator~\AnimationConnectorGenerator\AnimationConnectorGenerator\obj\Release\netstandard2.0\AnimationConnectorGenerator.pdb

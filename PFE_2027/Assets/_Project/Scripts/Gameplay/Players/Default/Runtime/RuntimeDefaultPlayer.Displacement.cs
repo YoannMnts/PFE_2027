@@ -1,5 +1,6 @@
 
 
+using AnimationConnector;
 using TraversalPro;
 using UnityEngine;
 using PFE.Core.Curves;
@@ -18,7 +19,7 @@ namespace PFE.Gameplay.Players.Default
 
         public bool IsDisplaced { get; private set; }
 
-        private AnimationData displacementSource;      // Action that opened it: replaced by another one = stopped
+        private IAnimationData displacementSource;      // Action that opened it: replaced by another one = stopped
         private AnimationCurve displacementCurve;
         private Vector3 displacementDirection;
         private float displacementDistance;
@@ -27,12 +28,9 @@ namespace PFE.Gameplay.Players.Default
         private float displacementElapsed;
         private bool isEndingDisplacement;          // The step right after hands the velocity back to the input
 
-        // AnimationContext.onWindowEnter: a Displacement window opens, the player moves where it faces
-        private void OnWindowEnter(ITimedFlag flag, float duration)
+        // DisplacementHandler.OnStarted: a Displacement window opens, the player moves where it faces
+        private void BeginDisplacement(Displacement displacement, float duration)
         {
-            if (flag is not Displacement displacement)
-                return;
-
             float curveDuration = displacement.ProgressOverWindow.GetProgressDuration();
             if (curveDuration <= 0f || duration <= 0f || displacement.Distance <= 0f)
                 return;

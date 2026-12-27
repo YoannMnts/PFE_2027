@@ -58,7 +58,7 @@ namespace PFE.Gameplay.Npcs
 
             // Replaces the current attack; its animation lasts as long as the curve (PlayDuration),
             // a new hit restarts both
-            AnimationRunner?.Begin(pushback);
+            AnimationRunner?.Play(pushback);
 
             NavMeshAgent.ResetPath();
             NavMeshAgent.velocity = Vector3.zero;

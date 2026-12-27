@@ -1,4 +1,5 @@
 using System;
+using AnimationConnector;
 using PFE.Core;
 using CustomECS;
 using Sirenix.OdinInspector;
@@ -6,8 +7,10 @@ using TraversalPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using PFE.Core.ConnectAnimations;
+using PFE.Core.Fight.Dashes;
 using PFE.Core.GameControllers;
 using PFE.Gameplay.ConnectAnimations;
+using PFE.Gameplay.ConnectAnimations.Handlers;
 using PFE.Gameplay.BulletTimes;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.Entities;
@@ -60,15 +63,24 @@ namespace PFE.Gameplay.Players.Default
             InitializeAnimation();
             animationEvents.OnFootstepped += OnFootstep;
             
-            var context = new AnimationContext(actionAnimator, hitboxAnchors, this, hitMask, OnDefaultHit, OnWindowEnter);
-            animationRunner = new AnimationRunner(context);
+            animationRunner = new AnimationRunner(actionAnimator);
+
+            // What the player's actions do: hits (OnHit picks the reaction of the action), displacements
+            if (animationRunner.TryGetHandler(out HitboxHandler hitboxes))
+            {
+                hitboxes.Setup(hitboxAnchors, this, hitMask);
+                hitboxes.OnHit += OnHit;
+            }
+
+            if (animationRunner.TryGetHandler(out DisplacementHandler displacements))
+                displacements.OnStarted += BeginDisplacement;
             
             InitializeFacing();
-
-            var dashData = Player.Data.DefaultDash;
-            dashCooldown = new Timer(dashData.Cooldown, Time.deltaTime);
+            
+            
+            dashCooldown = new Timer(Player.Data.DefaultDashCharge.Cooldown, Time.deltaTime);
             dashCooldown.OnFinish += OnCooldownFinished;
-            currentCharge = dashData.MaxCharge;
+            currentCharge = Player.Data.MaxDashSequency;
         }
 
         protected override void OnDisconnected()
@@ -113,7 +125,7 @@ namespace PFE.Gameplay.Players.Default
             if (animationRunner == null)
                 return;
 
-            animationRunner.LateTick();
+            animationRunner.LateUpdate();
             TryConsumeAttackRequest();
         }
 
@@ -156,7 +168,7 @@ namespace PFE.Gameplay.Players.Default
 
         private void LockMovementDuringAttack(ICharacterMotor motor)
         {
-            if (animationRunner == null || !animationRunner.Has<MovementLock>(out _))
+            if (animationRunner == null || !animationRunner.TryGetFlag<MovementLock>(out _))
                 return;
             
             motor.MoveInput = Vector3.zero;
