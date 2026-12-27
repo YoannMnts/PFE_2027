@@ -1,43 +1,31 @@
 using System;
+using AnimationConnector;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PFE.Core.Databases;
 
 namespace PFE.Core.ConnectAnimations
 {
-    // Data synchronised with an animation clip: one list of flags, timed ones (Hitbox, Combo, Displacement...)
-    // over its normalized time, the others (LoopAnimation, ChargeUp...) for the whole action.
+    // Data synchronised with an animation clip: one list of flags, each active during its Window: a part of the clip
+    // (Hitbox, Combo, Displacement...) or a single moment (SfxLauncher, ChargeUp).
     // The clip is played directly (ActionAnimator), it doesn't need any state in the Animator.
-    public abstract class AnimationData : GameDatabaseObject
+    public abstract class AnimationData : GameDatabaseObject, IAnimationData
     {
         [field: SerializeField, BoxGroup("Animation")]
         public AnimationClip AnimationClip { get; private set; }
 
         [SerializeReference, BoxGroup("Flags")]
-        private IAnimationFlag[] flags = Array.Empty<IAnimationFlag>();
+        private IConnectorFlag[] flags = Array.Empty<IConnectorFlag>();
 
-        public ReadOnlySpan<IAnimationFlag> Flags => flags;
-
-        // True if the data has a flag of this type (timed or not); gives the first one back to read its values
-        public bool TryGetFlag<TFlag>(out TFlag flag) where TFlag : IAnimationFlag
-        {
-            for (int i = 0; i < flags.Length; i++)
-            {
-                if (flags[i] is not TFlag compatible)
-                    continue;
-
-                flag = compatible;
-                return true;
-            }
-
-            flag = default;
-            return false;
-        }
+        public ReadOnlySpan<IConnectorFlag> Flags => flags;
 
         // Real duration of the animation in seconds; negative = length of the clip
         public virtual float PlayDuration => -1f;
 
         // Real duration of the animation in seconds: PlayDuration, or the clip length
         public float PlaySeconds => PlayDuration > 0f ? PlayDuration : AnimationClip != null ? AnimationClip.length : 0f;
+
+        // What the clip does at its end (IAnimationData): stops by default
+        public virtual AnimationEnd EndMode => AnimationEnd.Stop;
     }
 }

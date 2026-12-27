@@ -3,6 +3,7 @@ using System;
 using Unity.Behavior;
 using UnityEngine;
 using Unity.Properties;
+using AnimationConnector;
 using PFE.Core.Fight;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Gameplay.Npcs;
@@ -26,7 +27,7 @@ public partial class PerformAttackAction : Unity.Behavior.Action
         runner = npc.AnimationRunner;
         started = attack.Value;
 
-        runner.Begin(started);
+        runner.Play(started);
         return Status.Running;
     }
 

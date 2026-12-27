@@ -1,6 +1,7 @@
 ﻿using Ami.BroAudio;
 using PFE.Core.Databases;
 using PFE.Core.Fight.BasicAttacks;
+using PFE.Core.Fight.Charges;
 using PFE.Core.Fight.Dashes;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -40,9 +41,9 @@ namespace PFE.Core.Characters.Players
         public float AttackInputBuffer { get; private set; } = 0.25f;
         
         [field: SerializeField, BoxGroup("Dash")]
-        public DashData DefaultDash { get; private set; }
-        
-        [field: SerializeField, BoxGroup("Dash")]
-        public int MaxDashSequency { get; private set; }
+        public ChargeData DefaultDashCharge { get; private set; }
+
+        [field: SerializeField, Range(0, 20), BoxGroup("Dash")]
+        public int MaxDashSequency { get; private set; } = 6;
     }
 }

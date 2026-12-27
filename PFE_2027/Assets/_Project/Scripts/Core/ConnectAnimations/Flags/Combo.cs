@@ -1,4 +1,5 @@
 using System;
+using AnimationConnector;
 using UnityEngine;
 using PFE.Core.Fight;
 
@@ -6,7 +7,7 @@ namespace PFE.Core.ConnectAnimations
 {
     // While its window is open, an attack request chains into NextAttack
     [Serializable]
-    public struct Combo : ITimedFlag
+    public class Combo : IConnectorFlag
     {
         [field: SerializeField]
         public TimeWindow Window { get; private set; }

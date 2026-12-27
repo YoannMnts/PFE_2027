@@ -350,7 +350,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6584424271493264204}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6f1b2e600d432c488283da32b850049, type: 3}
+  m_Script: {fileID: 11500000, guid: 019263568aec47849a2c8ba07b03b83b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PFE.Gameplay::PFE.Gameplay.Animations.ActionAnimator
 --- !u!1001 &6413126583526175165

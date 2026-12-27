@@ -2,6 +2,7 @@ using Helteix.Tools.Phases;
 using UnityEngine;
 using PFE.Core.ConnectAnimations;
 using PFE.Gameplay.ConnectAnimations;
+using PFE.Core.Fight.Charges;
 using PFE.Core.Fight.Dashes;
 using PFE.Core.GameControllers;
 using PFE.Gameplay.BulletTimes;
@@ -17,16 +18,22 @@ namespace PFE.Gameplay.Players.Default
         private int currentCombo;
         public bool IsDashing => animationRunner != null && animationRunner.Current is DashData;
 
+        // A charge level is playing (its ChargeUp flags lead from one level to the next)
+        private bool IsCharging => animationRunner != null && animationRunner.Current is ChargeData;
+
         public void StartCharging()
         {
             if(currentCharge <= 0)
                 return;
             
-            if (animationRunner == null || animationRunner.IsCharging || !CanStartDash())
+            if (animationRunner == null || IsCharging || !CanStartDash())
                 return;
 
             EndCombo();
-            animationRunner.BeginCharge(Player.Data.DefaultDash);
+
+            // The first charge level: the dash itself only comes out on release
+            if (Player.Data.DefaultDashCharge != null)
+                animationRunner.Play(Player.Data.DefaultDashCharge);
         }
 
         public void Dash()
@@ -34,7 +41,14 @@ namespace PFE.Gameplay.Players.Default
             if(currentCharge <= 0)
                 return;
             
-            if (animationRunner == null || !animationRunner.TryReleaseCharge(out AnimationData released) || released == null)
+            // Releasing the input ends the charge: what its current level announces comes out
+            if (animationRunner == null || animationRunner.Current is not ChargeData level)
+                return;
+
+            animationRunner.End();
+
+            AnimationData released = level.Release;
+            if (released == null)
                 return;
 
             if (released is not DashData dash)
@@ -48,14 +62,14 @@ namespace PFE.Gameplay.Players.Default
             if (characterMotor == null || !characterMotor.IsGrounded)
                 return;
             
-            animationRunner.Begin(dash, OnDashHit);
+            animationRunner.Play(dash);
             dashCooldown.Run();
             currentCharge--;
         }
 
         private void OnCooldownFinished()
         {
-            if(currentCharge >= Player.Data.DefaultDash.MaxCharge)
+            if(currentCharge >= Player.Data.MaxDashSequency)
                 return;
             
             currentCharge++;
@@ -79,15 +93,15 @@ namespace PFE.Gameplay.Players.Default
                 return;
             }
             
-            AnimationData currentData = animationRunner.Current;
-            if (currentData == null || !currentData.TryGetFlag(out ChargeOnHit chargeOnHit) || chargeOnHit.Charge == null)
+            // The dash that hit chains once: after the first target, the charge level is already playing
+            if (animationRunner.Current is not DashData hitDash || hitDash.ChargeOnHit == null)
                 return;
 
             bulletTimePhase = new BulletTimePhase();
             currentCombo++;
             bulletTimePhase.RunAndForget();
             
-            animationRunner.BeginChargeAt(chargeOnHit.Charge);
+            animationRunner.Play(hitDash.ChargeOnHit);
         }
 
         public void EndCombo()

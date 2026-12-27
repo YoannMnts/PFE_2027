@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using AnimationConnector;
 using PFE.Core.ConnectAnimations;
 
 namespace PFE.Gameplay.ConnectAnimations
@@ -10,16 +11,18 @@ namespace PFE.Gameplay.ConnectAnimations
         public readonly Collider collider;
         public readonly Hitbox hitbox;
         public readonly Vector3 hitboxCenter;   // World position of the hitbox when it touched
+        public readonly IAnimationData action;  // The action that hit (what its runner was playing when it touched)
 
         // Root position of the target (its component), the touched collider otherwise
         public Vector3 TargetPosition => target is Component component ? component.transform.position : collider.transform.position;
 
-        public HitboxHit(IDamageable target, Collider collider, in Hitbox hitbox, Vector3 hitboxCenter)
+        public HitboxHit(IDamageable target, Collider collider, Hitbox hitbox, Vector3 hitboxCenter, IAnimationData action)
         {
             this.target = target;
             this.collider = collider;
             this.hitbox = hitbox;
             this.hitboxCenter = hitboxCenter;
+            this.action = action;
         }
     }
 

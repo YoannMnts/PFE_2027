@@ -9,7 +9,7 @@ namespace AnimationConnector
 
     // What a handler implements: only the moments it needs. The bridge turns the clip time into these moments
     // from the flag's own Window (stateless: previous time vs current time), once for every handler
-    public interface IFlagHandler<in TFlag> : IFlagHandler where TFlag : IConnectorFlag
+    public interface IFlagHandler<in TFlag> : IFlagHandler where TFlag : class, IConnectorFlag
     {
         void IFlagHandler.Update(IConnectorFlag flag, in FlagContext context)
         {

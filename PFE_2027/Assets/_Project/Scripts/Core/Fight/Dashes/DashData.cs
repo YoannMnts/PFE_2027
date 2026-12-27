@@ -3,6 +3,7 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PFE.Core.ConnectAnimations;
+using PFE.Core.Fight.Charges;
 
 namespace PFE.Core.Fight.Dashes
 {
@@ -14,13 +15,12 @@ namespace PFE.Core.Fight.Dashes
         // Real duration of the dash in seconds (the clip is sped up or slowed down), 0 = length of the clip
         [field: SerializeField, BoxGroup("Dash"), Min(0f)]
         public float Duration { get; private set; }
-
-        // Time (in seconds) after the end of the dash before the next one is allowed
-        [field: SerializeField, BoxGroup("Dash"), Min(0f)]
-        public float Cooldown { get; private set; } = 0.4f;
-
-        [field: SerializeField, BoxGroup("Dash"), Min(0f)]
-        public int MaxCharge { get; private set; } = 6;
+        
+        
+        // Charge level the player goes straight into when this dash hits: its Release comes out on the next release
+        // (empty: a hit doesn't chain)
+        [field: SerializeField, BoxGroup("Charge")]
+        public ChargeData ChargeOnHit { get; private set; }
         
         public override float PlayDuration => Duration > 0f ? Duration : -1f;
     }

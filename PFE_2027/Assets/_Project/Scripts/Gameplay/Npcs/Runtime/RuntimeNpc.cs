@@ -1,4 +1,5 @@
-﻿using CustomECS;
+﻿using AnimationConnector;
+using CustomECS;
 using PFE.Core.ConnectAnimations;
 using PFE.Core.Fight.Competences;
 using PrimeTween;
@@ -7,6 +8,7 @@ using Unity.Behavior;
 using UnityEngine;
 using UnityEngine.AI;
 using PFE.Gameplay.ConnectAnimations;
+using PFE.Gameplay.ConnectAnimations.Handlers;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.Entities;
 using PFE.Gameplay.Interactions;
@@ -77,8 +79,14 @@ namespace PFE.Gameplay.Npcs
             behaviorGraphAgent.SetVariableValue(BEHAVIOR_SELF_NPC, this);
             behaviorGraphAgent.SetVariableValue(BEHAVIOR_ATTACK_DATA, npcTagComponent.npcData.AttackData);
             
-            var attackContext = new AnimationContext(ActionAnimator, hitboxAnchors, this, hitMask, OnAttackHit);
-            AnimationRunner = new AnimationRunner(attackContext);
+            AnimationRunner = new AnimationRunner(ActionAnimator);
+
+            // Its actions hit through its hitboxes: every hit goes to OnAttackHit
+            if (AnimationRunner.TryGetHandler(out HitboxHandler hitboxes))
+            {
+                hitboxes.Setup(hitboxAnchors, this, hitMask);
+                hitboxes.OnHit += OnAttackHit;
+            }
         }
         
         public virtual void Unbind()
@@ -126,7 +134,7 @@ namespace PFE.Gameplay.Npcs
             if(Address.TryGetComponent<AIMovementComponent>(out var aiMovementComponent))
                 behaviorGraphAgent.SetVariableValue(BEHAVIOR_TARGET_POSITION, aiMovementComponent.TargetPosition);
 
-            AnimationRunner?.LateTick();
+            AnimationRunner?.LateUpdate();
         }
         
         // The body leaves with its area: its entity leaves the World with it, so no ghost stays in the queries
@@ -163,7 +171,7 @@ namespace PFE.Gameplay.Npcs
         //c'est le INVOKE qui le lance (dans CCC)
         protected virtual void LaunchCapacity(CompetenceData data)
         {
-            AnimationRunner.Begin(data, OnAttackHit);
+            AnimationRunner.Play(data);
             Debug.Log("Launching capacity");
         }
         
@@ -176,7 +184,7 @@ namespace PFE.Gameplay.Npcs
             bool isLocked = 
                 !IsKnockedBack 
                 && AnimationRunner != null 
-                && AnimationRunner.Has<MovementLock>(out _);
+                && AnimationRunner.TryGetFlag<MovementLock>(out _);
             
             NavMeshAgent.isStopped = isLocked;
 

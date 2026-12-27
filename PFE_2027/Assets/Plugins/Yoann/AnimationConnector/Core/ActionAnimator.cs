@@ -28,7 +28,7 @@ namespace AnimationConnector
             public float fadeOutDuration;
             public float speed;             // Playback speed of the clip (1 = its own length)
             public int playId;
-            public bool loop;               // Starts again from the beginning at the end, until Stop
+            public AnimationEnd end;        // At the end of the clip: stop, start again, or hold the last frame
         }
 
         private readonly Slot[] slots = new Slot[SLOT_COUNT];
@@ -113,9 +113,9 @@ namespace AnimationConnector
         // Starts the clip in the free slot. Returns the id of this play (or -1 without clip): pass it to
         // TryGetNormalizedTime / Stop to know whether this play is still the current action.
         // duration: real duration in seconds (the clip is sped up or slowed down), negative for the clip length.
-        // loop: the clip starts again each time it finishes and never ends on its own, until Stop.
+        // end: Stop fades out at the end; Loop starts again and Hold stays on the last frame, both until Stop.
         public int Play(AnimationClip clip, float fadeIn = DEFAULT_FADE_IN, float fadeOut = DEFAULT_FADE_OUT,
-            float duration = -1f, bool loop = false)
+            float duration = -1f, AnimationEnd end = AnimationEnd.Stop)
         {
             EnsureInitialized();
             if (clip == null)
@@ -146,7 +146,7 @@ namespace AnimationConnector
             slot.fadeSpeed = fadeSpeed;
             slot.fadeOutDuration = fadeOut;
             slot.playId = ++nextPlayId;
-            slot.loop = loop;
+            slot.end = end;
 
             // The previous action fades out while the new one fades in
             if (activeSlot != NO_SLOT)
@@ -211,10 +211,21 @@ namespace AnimationConnector
             double length = active.clip.length;
 
             // Looping: no fade out nor end, back to the start each time the clip finishes (only Stop ends it)
-            if (active.loop)
+            if (active.end == AnimationEnd.Loop)
             {
                 if (time >= length && length > 0d)
                     active.playable.SetTime(time % length);
+                return;
+            }
+
+            // Holding: no fade out nor end, frozen on the last frame once reached (only Stop ends it)
+            if (active.end == AnimationEnd.Hold)
+            {
+                if (time >= length)
+                {
+                    active.playable.SetTime(length);
+                    active.playable.SetSpeed(0d);
+                }
                 return;
             }
 

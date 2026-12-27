@@ -1,10 +1,12 @@
 
 
+using AnimationConnector;
 using PFE.Core.Characters.Players;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PFE.Core.ConnectAnimations;
 using PFE.Core.Fight;
+using PFE.Core.Fight.Dashes;
 using PFE.Core.GameControllers;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Gameplay.BulletTimes;
@@ -46,19 +48,29 @@ namespace PFE.Gameplay.Players.Default
             if (!animationRunner.IsRunning)
                 attack = data.BasicAttack;
             
-            else if (animationRunner.Has<Combo>(out var combo) 
+            else if (animationRunner.TryGetFlag<Combo>(out var combo) 
                      && combo.NextAttack != null)
                 attack = combo.NextAttack;
             
             else
                 return; // Keep the request buffered until the combo window opens or it expires
             
-            animationRunner.Begin(attack);
+            animationRunner.Play(attack);
             attackRequestTime = float.NegativeInfinity;
         }
 
+        // Every hit of the player's actions (HitboxHandler.OnHit): the dash has its own reaction, the rest hits
+        // like an attack
+        private void OnHit(in HitboxHit hit)
+        {
+            if (hit.action is DashData)
+                OnDashHit(in hit);
+            else
+                OnAttackHit(in hit);
+        }
+
         // What the player's attacks do to what they touch: pushed away from the player, base strength
-        private void OnDefaultHit(in HitboxHit hit)
+        private void OnAttackHit(in HitboxHit hit)
         {
             if (hit.target is not IRuntimeNpc npc)
                 return;

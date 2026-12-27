@@ -14,6 +14,7 @@ public sealed class FlagHandlerGenerator : IIncrementalGenerator
 {
     private const string HANDLER_NAMESPACE = "AnimationConnector";
     private const string HANDLER_INTERFACE = "IFlagHandler";
+    private const string FLAG_INTERFACE = "IConnectorFlag";
     private const string REGISTRY = "global::AnimationConnector.FlagHandlerRegistry";
     private const string CATEGORY = "AnimationConnector";
 
@@ -35,6 +36,15 @@ public sealed class FlagHandlerGenerator : IIncrementalGenerator
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
+    private static readonly DiagnosticDescriptor NOT_CLASS_RULE = new(
+        id: "ACF004",
+        title: "Flag handler must be a class",
+        messageFormat:
+        "'{0}' implements IFlagHandler but is a struct: each AnimationRunner creates its own handler, it must be a class",
+        category: CATEGORY,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
     private static readonly DiagnosticDescriptor DUPLICATE_FLAG_RULE = new(
         id: "ACF003",
         title: "One handler per flag type",
@@ -42,6 +52,32 @@ public sealed class FlagHandlerGenerator : IIncrementalGenerator
         category: CATEGORY,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
+
+    private static readonly DiagnosticDescriptor STRUCT_FLAG_RULE = new(
+        id: "ACF005",
+        title: "Flag must be a class",
+        messageFormat:
+        "'{0}' implements IConnectorFlag but is a struct: flags are read through their interface, a struct would be copied and boxed again",
+        category: CATEGORY,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
+    // A flag declared as a struct: what ACF005 needs to point at it
+    private readonly struct StructFlagModel : IEquatable<StructFlagModel>
+    {
+        public readonly string DisplayName;
+        public readonly Location Location;
+
+        public StructFlagModel(string displayName, Location location)
+        {
+            DisplayName = displayName;
+            Location = location;
+        }
+
+        public bool Equals(StructFlagModel other) => DisplayName == other.DisplayName && Equals(Location, other.Location);
+        public override bool Equals(object obj) => obj is StructFlagModel other && Equals(other);
+        public override int GetHashCode() => DisplayName?.GetHashCode() ?? 0;
+    }
 
     // What the pipeline carries between compilations: strings and a location, so Roslyn can compare and cache it
     private readonly struct HandlerModel : IEquatable<HandlerModel>
@@ -89,6 +125,33 @@ public sealed class FlagHandlerGenerator : IIncrementalGenerator
 
         context.RegisterSourceOutput(handlers.Collect().Combine(assemblyName),
             static (spc, input) => Emit(spc, input.Left, input.Right));
+
+        // Every struct implementing IConnectorFlag: an error on each (ACF005)
+        IncrementalValuesProvider<StructFlagModel> structFlags = context.SyntaxProvider
+            .CreateSyntaxProvider(
+                predicate: static (node, _) => node is StructDeclarationSyntax type && type.BaseList != null,
+                transform: static (ctx, _) => ToStructFlag(ctx))
+            .Where(static model => model.HasValue)
+            .Select(static (model, _) => model.Value);
+
+        context.RegisterSourceOutput(structFlags,
+            static (spc, flag) => spc.ReportDiagnostic(Diagnostic.Create(STRUCT_FLAG_RULE, flag.Location, flag.DisplayName)));
+    }
+
+    // A struct implementing IConnectorFlag, directly or through another interface (IFrameFlag...)
+    private static StructFlagModel? ToStructFlag(GeneratorSyntaxContext ctx)
+    {
+        if (ctx.SemanticModel.GetDeclaredSymbol(ctx.Node) is not INamedTypeSymbol type)
+            return null;
+
+        foreach (INamedTypeSymbol iface in type.AllInterfaces)
+        {
+            if (iface.Name == FLAG_INTERFACE && iface.Arity == 0
+                                             && iface.ContainingNamespace.ToDisplayString() == HANDLER_NAMESPACE)
+                return new StructFlagModel(type.ToDisplayString(), ((TypeDeclarationSyntax)ctx.Node).Identifier.GetLocation());
+        }
+
+        return null;
     }
 
     // Slower, semantic (only on the candidates): does it implement IFlagHandler<TFlag>, for which flag,
@@ -107,6 +170,8 @@ public sealed class FlagHandlerGenerator : IIncrementalGenerator
             DiagnosticDescriptor error = null;
             if (!IsReachable(type))
                 error = NOT_REACHABLE_RULE;
+            else if (type.IsValueType)
+                error = NOT_CLASS_RULE;
             else if (!IsConstructible(type))
                 error = NOT_CONSTRUCTIBLE_RULE;
 
@@ -143,14 +208,11 @@ public sealed class FlagHandlerGenerator : IIncrementalGenerator
         return true;
     }
 
-    // A struct always has its parameterless constructor; a class needs an accessible one
+    // The generated factory calls its parameterless constructor: it must be accessible
     private static bool IsConstructible(INamedTypeSymbol type)
     {
         if (type.IsStatic)
             return false;
-
-        if (type.IsValueType)
-            return true;
 
         foreach (IMethodSymbol constructor in type.InstanceConstructors)
         {
@@ -229,14 +291,14 @@ public sealed class FlagHandlerGenerator : IIncrementalGenerator
         sb.AppendLine("{");
         sb.AppendLine($"    internal static class {className}");
         sb.AppendLine("    {");
-        sb.AppendLine("        // Before any scene: every handler is known when the first AnimationRunner plays");
+        sb.AppendLine("        // Before any scene: every runner can create its own handlers from its first Play");
         sb.AppendLine(
             "        [global::UnityEngine.RuntimeInitializeOnLoadMethod(global::UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]");
         sb.AppendLine("        private static void Register()");
         sb.AppendLine("        {");
 
         foreach (HandlerModel handler in registered)
-            sb.AppendLine($"            {REGISTRY}.Register<{handler.FlagName}>(new {handler.HandlerName}());");
+            sb.AppendLine($"            {REGISTRY}.Register<{handler.FlagName}, {handler.HandlerName}>(static () => new {handler.HandlerName}());");
 
         sb.AppendLine("        }");
         sb.AppendLine("    }");

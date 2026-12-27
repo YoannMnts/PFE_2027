@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AnimationConnectorGenerator")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4ea1a6352adfa564ebf76b4d187df445c31e6421")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7d8c01bbc836a3bb5a3bfdab83ef947e6f08c8a9")]
 [assembly: System.Reflection.AssemblyProductAttribute("AnimationConnectorGenerator")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AnimationConnectorGenerator")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
