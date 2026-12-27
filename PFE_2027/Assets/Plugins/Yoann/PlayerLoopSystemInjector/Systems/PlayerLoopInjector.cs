@@ -53,7 +53,7 @@ namespace PlayerLoopSystemInjector.Systems
 
         public static void InjectManually(Action<float> updateAction, LoopType loopType = LoopType.Update)
         {
-            hooks.Add(new PlayerLoopHook(typeof(PlayerLoopInjector), loopType, () => updateAction(Time.deltaTime)));
+            hooks.Add(new PlayerLoopHook(updateAction.Method.DeclaringType, loopType, () => updateAction(Time.deltaTime)));
         }
 
         // 'entries' is already sorted: keeps its order

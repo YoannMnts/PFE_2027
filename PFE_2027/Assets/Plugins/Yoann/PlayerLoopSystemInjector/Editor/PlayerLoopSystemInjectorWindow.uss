@@ -1,0 +1,59 @@
+.player-loop {
+    padding: 8px;
+}
+
+/* Title on the left, button on the right */
+.player-loop__header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.player-loop__title {
+    flex-grow: 1;
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+/* One card per phase */
+.phase {
+    padding: 6px;
+    margin-bottom: 6px;
+    background-color: var(--unity-colors-helpbox-background);
+    border-left-width: 3px;
+    border-left-color: #5B9DFF;
+    border-radius: 4px;
+}
+
+/* Name on the left, assembly on the right */
+.system-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.system-row:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.system-row__assembly {
+    opacity: 0.6;
+}
+
+.system-row__name {
+    flex-grow: 1;
+}
+
+.play-badge{
+    padding: 2px 8px;
+    border-radius: 8px;
+    background-color: rgba(128, 128, 128, 0.25);
+    color: #9A9A9A;
+    font-size: 11px;
+}
+
+.play-badge--active{
+    background-color: rgba(80, 200, 120, 0.25);
+    color: #50C878;
+}
