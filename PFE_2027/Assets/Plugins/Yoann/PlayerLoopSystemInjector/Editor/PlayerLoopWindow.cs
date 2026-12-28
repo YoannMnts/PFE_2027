@@ -1,10 +1,8 @@
 using System;
-using System.Collections.Generic;
 using PlayerLoopSystemInjector.Core;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UIElements;
 
 namespace PlayerLoopSystemInjector.Editor

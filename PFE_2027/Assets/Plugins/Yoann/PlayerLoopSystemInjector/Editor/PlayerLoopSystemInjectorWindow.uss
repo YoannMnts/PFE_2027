@@ -30,33 +30,35 @@
     border-radius: 4px;
 }
 
-/* Name on the left, assembly on the right */
+/* Name on the left, button and time on the right */
 .system-row {
     flex-direction: row;
     align-items: center;
     padding: 2px 4px;
     border-radius: 3px;
-    cursor: link;
 }
 
 .system-row:hover {
     background-color: rgba(255, 255, 255, 0.08);
 }
 
-/* A system run by the one above it */
-.system-row--sub {
-    margin-left: 16px;
-}
-
 /* Fixed width, aligned on the right: the numbers line up from one row to the next */
 .system-row__time {
     width: 70px;
+    margin-left: 0;
+    padding-left: 2px;
     -unity-text-align: middle-right;
-    cursor: link;
 }
 
 .system-row__time--warning{
     color: darkorange;
+}
+
+/* Margins and paddings are explicit: Unity changes those of the texts placed in a foldout header */
+.system-row__open-button {
+    margin: 1px 3px;
+    padding: 1px 6px;
+    cursor: link;
 }
 
 /* The system threw at least one exception since it was plugged */
@@ -64,14 +66,31 @@
     background-color: rgba(230, 70, 70, 0.25);
 }
 
-.system-row__assembly {
-    opacity: 0.6;
-    cursor: link;
-}
-
 .system-row__name {
     flex-grow: 1;
-    cursor: link;
+    margin-left: 0;
+    padding-left: 2px;
+}
+
+/* No margin on the right: the columns line up with the rows below */
+.hook-foldout > .unity-foldout__toggle {
+    margin-right: 0;
+    border-radius: 3px;
+}
+
+/* On the whole header: the arrow is next to the row, not inside it */
+.hook-foldout > .unity-foldout__toggle:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* The arrow keeps its own size, the row takes the rest of the header */
+.hook-foldout > .unity-foldout__toggle > .unity-foldout__input {
+    flex-grow: 0;
+}
+
+.hook-foldout > .unity-foldout__toggle > .system-row {
+    flex-grow: 1;
+    background-color: transparent;
 }
 
 .play-badge{

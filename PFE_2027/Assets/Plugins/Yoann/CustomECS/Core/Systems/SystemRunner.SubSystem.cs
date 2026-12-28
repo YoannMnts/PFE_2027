@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using System.Collections.Generic;
 using PlayerLoopSystemInjector.Core;
 
@@ -18,3 +19,4 @@ namespace CustomECS
         }
     }
 }
+#endif

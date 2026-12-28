@@ -30,8 +30,6 @@ namespace CustomECS
                 new PlayerLoopHook(typeof(SystemRunner), LoopType.Update, Tick),
                 //new PlayerLoopHook(typeof(SystemRunner), LoopType.LateUpdate, TickLateUpdateGroup),
             };
-
-            Track(this);
         }
 
         private void CreateRegisteredSystem()
@@ -64,8 +62,6 @@ namespace CustomECS
         {
             foreach (var hook in hooks)
                 hook.Dispose();
-
-            Untrack(this);
         }
     }
 }

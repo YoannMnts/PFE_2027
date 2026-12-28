@@ -35,7 +35,7 @@ namespace PlayerLoopSystemInjector.Core
 #endif
         }
 
-        // LoopType -> Unity PlayerLoop phase (also used by the Systems editor tool)
+        // LoopType -> Unity PlayerLoop phase (also used by the Player Loop window)
         public static Type GetPhase(LoopType loopType) => loopType switch
             {
                 LoopType.FixedUpdate => typeof(FixedUpdate),

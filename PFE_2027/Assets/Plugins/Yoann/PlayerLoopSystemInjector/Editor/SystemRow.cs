@@ -1,7 +1,4 @@
 using System;
-using PlayerLoopSystemInjector.Core;
-using UnityEngine;
-using UnityEngine.LowLevel;
 using UnityEngine.UIElements;
 
 namespace PlayerLoopSystemInjector.Editor
@@ -24,15 +21,17 @@ namespace PlayerLoopSystemInjector.Editor
             nameLabel.AddToClassList("system-row__name");
             Add(nameLabel);
 
-            Label assemblyLabel = new(type.Assembly.GetName().Name);
-            assemblyLabel.AddToClassList("system-row__assembly");
-            Add(assemblyLabel);
+            var openScriptButton = new Button(() => ScriptOpener.Open(type))
+            {
+                text = "Open"
+            };
+            
+            openScriptButton.AddToClassList("system-row__open-button");
+            Add(openScriptButton);
 
             timeLabel = new Label("-");
             timeLabel.AddToClassList("system-row__time");
             Add(timeLabel);
-
-            RegisterCallback<ClickEvent>(_ => ScriptOpener.Open(type));
         }
 
         public void ShowStats(double averageMilliseconds, int errorCount)

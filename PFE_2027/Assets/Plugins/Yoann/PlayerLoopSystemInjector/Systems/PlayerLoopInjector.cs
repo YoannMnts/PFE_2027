@@ -6,8 +6,7 @@ using UnityEngine.Pool;
 
 namespace PlayerLoopSystemInjector.Systems
 {
-    // Sorts the registered phases when Play starts and plugs them into the PlayerLoop:
-    // one hook per LoopType that has at least one system, none for the others
+    // Sorts the registered systems when Play starts and plugs them into the PlayerLoop, one hook per system and phase
     public static class PlayerLoopInjector
     {
         private static readonly List<PlayerLoopHook> Hooks = new();

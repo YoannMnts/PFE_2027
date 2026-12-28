@@ -3,14 +3,13 @@ using System.Diagnostics;
 
 namespace CustomECS
 {
-    // Per-system timings and errors, read by the Systems editor tool.
+    // Per-system timings and errors, read by the Player Loop window.
     // The calls are stripped outside the Editor: only an empty list remains.
     public sealed partial class SystemGroup
     {
         public struct SystemStats
         {
-            public double lastMilliseconds;
-            public double averageMilliseconds;   // smoothed, readable while the last value flickers
+            public double averageMilliseconds;   // smoothed, readable while the real value flickers
             public int errorCount;
         }
 
@@ -31,9 +30,10 @@ namespace CustomECS
         [Conditional("UNITY_EDITOR")]
         private void EndSample(int index)
         {
+            double milliseconds = (Stopwatch.GetTimestamp() - sampleStart) * 1000.0 / Stopwatch.Frequency;
+
             var sample = stats[index];
-            sample.lastMilliseconds = (Stopwatch.GetTimestamp() - sampleStart) * 1000.0 / Stopwatch.Frequency;
-            sample.averageMilliseconds += (sample.lastMilliseconds - sample.averageMilliseconds) * AVERAGE_WEIGHT;
+            sample.averageMilliseconds += (milliseconds - sample.averageMilliseconds) * AVERAGE_WEIGHT;
             stats[index] = sample;
         }
 

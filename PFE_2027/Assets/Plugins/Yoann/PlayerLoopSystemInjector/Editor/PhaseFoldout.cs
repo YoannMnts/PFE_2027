@@ -1,8 +1,6 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using PlayerLoopSystemInjector.Core;
-using UnityEngine.LowLevel;
 using UnityEngine.UIElements;
 
 namespace PlayerLoopSystemInjector.Editor
