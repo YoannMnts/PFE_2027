@@ -7,9 +7,9 @@ namespace PlayerLoopSystemInjector.Editor
 {
     internal static class PlayerLoopReader
     {
-        public static List<Type> GetSystems(LoopType loopType)
+        public static List<PlayerLoopHook> GetHooks(LoopType loopType)
         {
-            List<Type> systems = new();
+            List<PlayerLoopHook> hooks = new();
             Type phaseType = PlayerLoopHook.GetPhase(loopType);
 
             foreach (PlayerLoopSystem phase in PlayerLoop.GetCurrentPlayerLoop().subSystemList)
@@ -19,12 +19,12 @@ namespace PlayerLoopSystemInjector.Editor
 
                 foreach (PlayerLoopSystem system in phase.subSystemList)
                 {
-                    if (system.updateDelegate != null)
-                        systems.Add(system.type);
+                    if (system.updateDelegate?.Target is PlayerLoopHook hook)
+                        hooks.Add(hook);
                 }
             }
 
-            return systems;
+            return hooks;
         }
     }
 }

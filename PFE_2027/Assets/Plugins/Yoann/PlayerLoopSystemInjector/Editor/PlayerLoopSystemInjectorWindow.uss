@@ -9,6 +9,11 @@
     margin-bottom: 8px;
 }
 
+.player-loop__search {
+    width: auto;
+    margin: 0 0 8px 0;
+}
+
 .player-loop__title {
     flex-grow: 1;
     font-size: 16px;
@@ -31,18 +36,42 @@
     align-items: center;
     padding: 2px 4px;
     border-radius: 3px;
+    cursor: link;
 }
 
 .system-row:hover {
     background-color: rgba(255, 255, 255, 0.08);
 }
 
+/* A system run by the one above it */
+.system-row--sub {
+    margin-left: 16px;
+}
+
+/* Fixed width, aligned on the right: the numbers line up from one row to the next */
+.system-row__time {
+    width: 70px;
+    -unity-text-align: middle-right;
+    cursor: link;
+}
+
+.system-row__time--warning{
+    color: darkorange;
+}
+
+/* The system threw at least one exception since it was plugged */
+.system-row--error {
+    background-color: rgba(230, 70, 70, 0.25);
+}
+
 .system-row__assembly {
     opacity: 0.6;
+    cursor: link;
 }
 
 .system-row__name {
     flex-grow: 1;
+    cursor: link;
 }
 
 .play-badge{

@@ -50,10 +50,11 @@ namespace CustomECS
 
         private void Tick()
         {
+            var deltaTime = Time.deltaTime;
             foreach (var (worldUpdateStage, systemGroup) in groups)
             {
                 WorldState worldState = new WorldState(World, worldUpdateStage);
-                systemGroup.Update(in worldState, Time.deltaTime);
+                systemGroup.Update(in worldState, deltaTime);
             }
 
             World.Commands.Playback(World);

@@ -8,17 +8,23 @@ using UnityEditor;
 
 namespace PlayerLoopSystemInjector.Core
 {
-    public sealed class PlayerLoopHook : IDisposable
+    public sealed partial class PlayerLoopHook : IDisposable
     {
+        public Type Owner { get; private set; }
+        
+        private readonly Action action;
         private readonly PlayerLoopSystem.UpdateFunction tick;
         private bool isDisposed = false;
 
-        public PlayerLoopHook(Type owner, LoopType updateType, Action tick)
+        public PlayerLoopHook(Type owner, LoopType updateType, Action action)
         {
-            this.tick = new PlayerLoopSystem.UpdateFunction(tick);
+            this.Owner = owner;
+            this.action = action;
+            
+            tick = Run;
             
             var loop = PlayerLoop.GetCurrentPlayerLoop();
-            var system = new PlayerLoopSystem{type = owner, updateDelegate = this.tick};
+            var system = new PlayerLoopSystem{type = owner, updateDelegate = tick};
             if(!PlayerLoopUtility.Insert(ref loop, GetPhase(updateType), system))
                 throw new InvalidOperationException($"[PlayerLoopHook] Phase {updateType} not found in the PlayerLoop.");
 
@@ -45,6 +51,24 @@ namespace PlayerLoopSystemInjector.Core
         }
 #endif
 
+        private void Run()
+        {
+            BeginSample();
+            try
+            {
+                action();
+            }
+            catch (Exception e)
+            {
+                RecordError();
+                UnityEngine.Debug.LogException(e);
+            }
+            finally
+            {
+                EndSample();
+            }
+        }
+        
         public void Dispose()
         {
             if(isDisposed)

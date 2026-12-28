@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using PlayerLoopSystemInjector.Core;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UIElements;
@@ -23,6 +24,7 @@ namespace PlayerLoopSystemInjector.Editor
             rootVisualElement.styleSheets.Add(styleSheet);
             rootVisualElement.AddToClassList("player-loop");
             rootVisualElement.Add(CreateHeader());
+            rootVisualElement.Add(CreateSearchField());
 
             foreach (LoopType loopType in Enum.GetValues(typeof(LoopType)))
                 rootVisualElement.Add(new PhaseFoldout(loopType));
@@ -39,6 +41,16 @@ namespace PlayerLoopSystemInjector.Editor
             
             header.Add(new PlayModeBadge());
             return header;
+        }
+        
+        private VisualElement CreateSearchField()
+        {
+            ToolbarSearchField search = new();
+            search.AddToClassList("player-loop__search");
+
+            search.RegisterValueChangedCallback(evt =>
+                rootVisualElement.Query<PhaseFoldout>().ForEach(phase => phase.SetFilter(evt.newValue)));
+            return search;
         }
     }
 }
