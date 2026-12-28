@@ -1,0 +1,18 @@
+{
+    "name": "PlayerLoopSystemInjector.Editor",
+    "rootNamespace": "PlayerLoopSystemInjector.Editor",
+    "references": [
+        "GUID:69c3572db0bba5443b66954e42a3ea35"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

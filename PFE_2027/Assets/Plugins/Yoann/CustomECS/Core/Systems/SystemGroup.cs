@@ -8,7 +8,7 @@ namespace CustomECS
     {
         private List<ISystem> systems = new();
 
-        // Execution order of the group (read by the Systems editor tool)
+        // Execution order of the group (read by the Player Loop window)
         public IReadOnlyList<ISystem> Systems => systems;
 
         public SystemGroup Add(ISystem system)

@@ -6,15 +6,10 @@ using UnityEngine.Pool;
 
 namespace PlayerLoopSystemInjector.Systems
 {
-    // Sorts the registered phases when Play starts and plugs them into the PlayerLoop:
-    // one hook per LoopType that has at least one system, none for the others
+    // Sorts the registered systems when Play starts and plugs them into the PlayerLoop, one hook per system and phase
     public static class PlayerLoopInjector
     {
-        private static Action<float>[] fixedUpdates = Array.Empty<Action<float>>();
-        private static Action<float>[] updates = Array.Empty<Action<float>>();
-        private static Action<float>[] lateUpdates = Array.Empty<Action<float>>();
-
-        private static readonly List<PlayerLoopHook> hooks = new();
+        private static readonly List<PlayerLoopHook> Hooks = new();
 
         // After SubsystemRegistration (where the generated bootstraps fill the registry), before the first scene
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
@@ -30,59 +25,25 @@ namespace PlayerLoopSystemInjector.Systems
                     ? a.order.CompareTo(b.order)
                     : string.CompareOrdinal(a.type.FullName, b.type.FullName));
 
-                fixedUpdates = Collect(entries, LoopType.FixedUpdate);
-                updates = Collect(entries, LoopType.Update);
-                lateUpdates = Collect(entries, LoopType.LateUpdate);
+                // A hook is added at the end of its phase: the sorted order is the execution order
+                foreach (var entry in entries)
+                    Plug(entry.type, entry.loopType, entry.tick);
             }
-
-            if (fixedUpdates.Length > 0)
-                hooks.Add(new PlayerLoopHook(typeof(PlayerLoopInjector), LoopType.FixedUpdate, () => Tick(fixedUpdates, Time.fixedDeltaTime)));
-            if (updates.Length > 0)
-                hooks.Add(new PlayerLoopHook(typeof(PlayerLoopInjector), LoopType.Update, () => Tick(updates, Time.deltaTime)));
-            if (lateUpdates.Length > 0)
-                hooks.Add(new PlayerLoopHook(typeof(PlayerLoopInjector), LoopType.LateUpdate, () => Tick(lateUpdates, Time.deltaTime)));
         }
 
         private static void Stop()
         {
             // Already disposed at the end of the previous Play in the Editor: Dispose does nothing twice
-            foreach (var hook in hooks)
+            foreach (var hook in Hooks)
                 hook.Dispose();
-            hooks.Clear();
+            Hooks.Clear();
         }
 
         public static void InjectManually(Action<float> updateAction, LoopType loopType = LoopType.Update)
-        {
-            hooks.Add(new PlayerLoopHook(typeof(PlayerLoopInjector), loopType, () => updateAction(Time.deltaTime)));
-        }
+            => Plug(updateAction.Method.DeclaringType, loopType, updateAction);
 
-        // 'entries' is already sorted: keeps its order
-        private static Action<float>[] Collect(List<InjectedSystemRegistry.Entry> entries, LoopType loopType)
-        {
-            using (ListPool<Action<float>>.Get(out var ticks))
-            {
-                foreach (var entry in entries)
-                {
-                    if (entry.loopType == loopType)
-                        ticks.Add(entry.tick);
-                }
-                return ticks.ToArray();
-            }
-        }
-
-        private static void Tick(Action<float>[] ticks, float deltaTime)
-        {
-            foreach (var tick in ticks)
-            {
-                try
-                {
-                    tick(deltaTime);
-                }
-                catch (Exception e)
-                {
-                    Debug.LogException(e);
-                }
-            }
-        }
+        // Time.deltaTime is already the fixed one during FixedUpdate
+        private static void Plug(Type owner, LoopType loopType, Action<float> tick)
+            => Hooks.Add(new PlayerLoopHook(owner, loopType, () => tick(Time.deltaTime)));
     }
 }

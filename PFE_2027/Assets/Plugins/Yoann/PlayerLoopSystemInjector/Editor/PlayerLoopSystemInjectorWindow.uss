@@ -1,0 +1,107 @@
+.player-loop {
+    padding: 8px;
+}
+
+/* Title on the left, button on the right */
+.player-loop__header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.player-loop__search {
+    width: auto;
+    margin: 0 0 8px 0;
+}
+
+.player-loop__title {
+    flex-grow: 1;
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+/* One card per phase */
+.phase {
+    padding: 6px;
+    margin-bottom: 6px;
+    background-color: var(--unity-colors-helpbox-background);
+    border-left-width: 3px;
+    border-left-color: #5B9DFF;
+    border-radius: 4px;
+}
+
+/* Name on the left, button and time on the right */
+.system-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.system-row:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Fixed width, aligned on the right: the numbers line up from one row to the next */
+.system-row__time {
+    width: 70px;
+    margin-left: 0;
+    padding-left: 2px;
+    -unity-text-align: middle-right;
+}
+
+.system-row__time--warning{
+    color: darkorange;
+}
+
+/* Margins and paddings are explicit: Unity changes those of the texts placed in a foldout header */
+.system-row__open-button {
+    margin: 1px 3px;
+    padding: 1px 6px;
+    cursor: link;
+}
+
+/* The system threw at least one exception since it was plugged */
+.system-row--error {
+    background-color: rgba(230, 70, 70, 0.25);
+}
+
+.system-row__name {
+    flex-grow: 1;
+    margin-left: 0;
+    padding-left: 2px;
+}
+
+/* No margin on the right: the columns line up with the rows below */
+.hook-foldout > .unity-foldout__toggle {
+    margin-right: 0;
+    border-radius: 3px;
+}
+
+/* On the whole header: the arrow is next to the row, not inside it */
+.hook-foldout > .unity-foldout__toggle:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* The arrow keeps its own size, the row takes the rest of the header */
+.hook-foldout > .unity-foldout__toggle > .unity-foldout__input {
+    flex-grow: 0;
+}
+
+.hook-foldout > .unity-foldout__toggle > .system-row {
+    flex-grow: 1;
+    background-color: transparent;
+}
+
+.play-badge{
+    padding: 2px 8px;
+    border-radius: 8px;
+    background-color: rgba(128, 128, 128, 0.25);
+    color: #9A9A9A;
+    font-size: 11px;
+}
+
+.play-badge--active{
+    background-color: rgba(80, 200, 120, 0.25);
+    color: #50C878;
+}
