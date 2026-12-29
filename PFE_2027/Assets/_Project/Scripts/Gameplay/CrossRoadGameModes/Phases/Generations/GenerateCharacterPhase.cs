@@ -107,7 +107,7 @@ namespace PFE.Gameplay.CrossRoadGameModes.Phases.Generations
                 if(!characterManager.TryCreate(playerData, out var playerAddress))
                     continue;
                 
-                player.SetPuppet(playerAddress.entity);
+                player.SetPuppet(playerAddress);
             }
             
             return base.Initialize(token);

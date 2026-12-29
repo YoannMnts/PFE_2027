@@ -1,19 +1,19 @@
-using System;
 using CustomECS;
 using Helteix.ChanneledProperties.Priorities;
 using PFE.Core.Characters.Players;
+using PFE.Utilities.Timers;
 using UnityEngine;
 
 namespace PFE.Gameplay.Players.Default
 {
-    public class DefaultPlayer : IPlayer
+    // What the player is and decides, kept from one area to the next. Its body (animation, movement) is the RuntimeDefaultPlayer
+    public partial class DefaultPlayer : IPlayer
     {
         public PlayerData Data { get; private set; }
         public Inventory Inventory { get;  private set; }
         public float CurrentHealth { get; private set; }
-        public float MaxHealth => Data != null ? Data.MaxHealth : 0f;
         public Priority<bool> ShowUI { get; private set; }
-        public Entity Puppet { get; private set; }
+        public EntityAddress Puppet { get; private set; }
 
         public DefaultPlayer(PlayerData data)
         {
@@ -22,15 +22,21 @@ namespace PFE.Gameplay.Players.Default
 
             Data = data;
             Inventory = new Inventory();
-            CurrentHealth = MaxHealth;
+            CurrentHealth = data.MaxHealth;
             ShowUI = new Priority<bool>(false);
+
+            // One single tick, the whole cooldown: nothing listens to its progress
+            float cooldown = Data.DefaultDashCharge.Cooldown;
+            dashCooldown = new Timer(cooldown, cooldown);
+            dashCooldown.OnFinish += OnCooldownFinished;
+            currentCharge = Data.MaxDashSequency;
         }
         
-        public void SetPuppet(Entity puppet) => Puppet = puppet;
+        public void SetPuppet(EntityAddress puppet) => Puppet = puppet;
         
         public void SetHealth(float amount)
         {
-            CurrentHealth = Mathf.Clamp(amount, 0f, MaxHealth);
+            CurrentHealth = Mathf.Clamp(amount, 0f, Data.MaxHealth);
         }
     }
 }

@@ -7,14 +7,11 @@ using TraversalPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using PFE.Core.ConnectAnimations;
-using PFE.Core.Fight.Dashes;
 using PFE.Core.GameControllers;
 using PFE.Gameplay.ConnectAnimations;
 using PFE.Gameplay.ConnectAnimations.Handlers;
-using PFE.Gameplay.BulletTimes;
 using PFE.Gameplay.CrossRoadGameModes;
 using PFE.Gameplay.Entities;
-using PFE.Utilities.Timers;
 
 namespace PFE.Gameplay.Players.Default
 {
@@ -45,9 +42,6 @@ namespace PFE.Gameplay.Players.Default
         
         public World World => Address.world;
         
-        private CrossRoadGameModeContext gameModeContext;
-        private BulletTimePhase bulletTimePhase;
-        
         protected override void OnConnected()
         {
             rigidBody.constraints = RigidbodyConstraints.FreezeAll;
@@ -76,11 +70,6 @@ namespace PFE.Gameplay.Players.Default
                 displacements.OnStarted += BeginDisplacement;
             
             InitializeFacing();
-            
-            
-            dashCooldown = new Timer(Player.Data.DefaultDashCharge.Cooldown, Time.deltaTime);
-            dashCooldown.OnFinish += OnCooldownFinished;
-            currentCharge = Player.Data.MaxDashSequency;
         }
 
         protected override void OnDisconnected()
@@ -91,9 +80,14 @@ namespace PFE.Gameplay.Players.Default
                 characterMotor.Moving -= OnCharacterMoving;
             
             animationEvents.OnFootstepped -= OnFootstep;
-            dashCooldown.OnFinish -= OnCooldownFinished;
+
+            // The time scale is global: it would stay slowed down after the game mode
+            Player.EndBulletTime(false);
 
             DisposeFacing();
+
+            // No Player anymore: LateUpdate must not read it
+            animationRunner = null;
         }
 
         protected override void OnBound(CrossRoadGameModeContext context)

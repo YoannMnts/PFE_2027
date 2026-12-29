@@ -58,7 +58,7 @@ namespace PFE.Gameplay.Players.Default
             rigidBody.position = playerSpawn == null ? Vector3.zero : playerSpawn.position;
             rigidBody.constraints = RigidbodyConstraints.FreezeRotation;
 
-            phase.gameModeContext.CharacterManager.Bind(Player.Puppet, this);
+            phase.gameModeContext.CharacterManager.Bind(Player.Puppet.entity, this);
         }
 
         void IPhaseListener<GenerateCharacterPhase>.OnPhaseEnd(GenerateCharacterPhase phase)

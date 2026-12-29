@@ -28,7 +28,7 @@ namespace PFE.Gameplay.Players.Default
 
             Debug.Log($"[CCE] input capacity pressed");
 
-            runtimePlayer.LaunchCompetence();
+            runtimePlayer.Player.LaunchCompetence();
         }
 
         public void PerformDash(InputAction.CallbackContext context)
@@ -49,7 +49,7 @@ namespace PFE.Gameplay.Players.Default
             if (!context.performed)
                 return;
             
-            runtimePlayer.Interact();
+            runtimePlayer.Player.Interact();
         }
 
         public void PerformFocus(InputAction.CallbackContext context)
@@ -57,7 +57,7 @@ namespace PFE.Gameplay.Players.Default
             if(!context.performed)
                 return;
             
-            runtimePlayer.Focus();
+            runtimePlayer.Player.Focus();
         }
 
         public void PerformSwitchFocus(InputAction.CallbackContext context)
