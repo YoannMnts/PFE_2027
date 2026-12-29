@@ -1,19 +1,15 @@
-
-
 using AnimationConnector;
-using PFE.Core.Characters.Players;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using PFE.Core.ConnectAnimations;
 using PFE.Core.Fight;
 using PFE.Core.Fight.Dashes;
-using PFE.Core.GameControllers;
 using PFE.Gameplay.ConnectAnimations;
-using PFE.Gameplay.BulletTimes;
 using PFE.Gameplay.Npcs;
 
 namespace PFE.Gameplay.Players.Default
 {
+    // Plays the attacks the Player asks for, when the current action allows it
     public partial class RuntimeDefaultPlayer
     {
         [SerializeField, BoxGroup("Attack", true, false, -1f)] 
@@ -24,39 +20,37 @@ namespace PFE.Gameplay.Players.Default
 
         private AnimationRunner animationRunner;
         
-        private float attackRequestTime = float.NegativeInfinity;
-        
         public void PlayAttack()
         {
-            attackRequestTime = Time.time;
+            Player.RequestAttack();
             TryConsumeAttackRequest();
         }
 
+        // Also called every LateUpdate: a buffered request comes out as soon as it can
         private void TryConsumeAttackRequest()
         {
-            // Moveset and input buffer come from the character data
-            PlayerData data = Player?.Data;
-            if (data == null || data.BasicAttack == null)
+            if (!Player.HasAttackRequest)
                 return;
 
-            if (Time.time - attackRequestTime > data.AttackInputBuffer)
+            Player.EndBulletTime(false);
+
+            // Kept buffered until the combo window opens or the request expires
+            if (!TryGetNextAttack(out AttackData attack))
                 return;
 
-            bulletTimePhase?.SetResult(false);
-            
-            AttackData attack;
-            if (!animationRunner.IsRunning)
-                attack = data.BasicAttack;
-            
-            else if (animationRunner.TryGetFlag<Combo>(out var combo) 
-                     && combo.NextAttack != null)
-                attack = combo.NextAttack;
-            
-            else
-                return; // Keep the request buffered until the combo window opens or it expires
-            
             animationRunner.Play(attack);
-            attackRequestTime = float.NegativeInfinity;
+            Player.ConsumeAttackRequest();
+        }
+
+        // The basic attack when nothing plays, the next one of the combo while its window is open
+        private bool TryGetNextAttack(out AttackData attack)
+        {
+            if (!animationRunner.IsRunning)
+                attack = Player.Data.BasicAttack;
+            else
+                attack = animationRunner.TryGetFlag<Combo>(out var combo) ? combo.NextAttack : null;
+
+            return attack != null;
         }
 
         // Every hit of the player's actions (HitboxHandler.OnHit): the dash has its own reaction, the rest hits
@@ -78,6 +72,5 @@ namespace PFE.Gameplay.Players.Default
             KnockbackRequest request = PushBackExtension.FromHit(mesh.transform.position, hit, mesh.forward, chain: new[] { Address });
             npc.PushBackWithDamage(hit.hitbox.Damage, request);
         }
-        
     }
 }
